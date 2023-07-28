@@ -1,0 +1,10 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/fe_to_mont.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fe_to_mont
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module karatsuba32
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module karatsuba64
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sim_1/new/fe_to_mont_tb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fe_to_mont_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

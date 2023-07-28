@@ -1,0 +1,37 @@
+//TESTBENCH FOR MONTGOMERY MULTIPLIER
+module mont_mult384_ws_tb();
+    
+parameter CLK_PERIOD = 10;
+
+reg   [383:0]    iX, iY;
+reg   [383:0]    oO_ref;
+wire   [383:0]    oO;
+
+reg  ap_clk, ap_rst, ap_ce, ap_start, ap_continue;
+wire ap_idle, ap_done, ap_ready, oO_valid;
+
+always #(CLK_PERIOD/2) ap_clk = ~ap_clk;
+
+initial begin
+        #0 ap_clk = 0; ap_rst = 1; ap_start = 0; ap_continue = 0; ap_ce = 1;
+        #(CLK_PERIOD) ap_rst = 0; 
+                    iX     = 384'h14962FD97EC63D4CED9C4058C31782F21E3C01D65692F22D235664D97AAAA38325161FD16F864FCB6CCD29E427AF6005;
+                    iY     = 384'h11988fe592cae3aa9a793e85b519952d67eb88a9939d83c08de5476c4c95b6d50a76e6a609d104f1f4df1f341c341746;
+                    oO_ref = 384'h0D447CE29CB5923C505ED1427730BB5D8A7535B98BD3E9154BF819B573331B78B93D68FF2E725C9339C13E272FAAD997;  
+        #(CLK_PERIOD) ap_start = 1;
+        #(CLK_PERIOD*500) ap_continue = 1; 
+                    iX     = 384'h40C0FEEEDAE57E52C0DE2E774A0A2C9B9A9E30E75961CBFBBE9B5EE4D660858B67A1CD99521A90228E9FDDA5BE210A3;
+                    iY     = 384'h11988fe592cae3aa9a793e85b519952d67eb88a9939d83c08de5476c4c95b6d50a76e6a609d104f1f4df1f341c341746;
+                    oO_ref = 384'h04C7C800D03360746099061DD7A74C399DAB66943A8AC7A7EEF8172C7C4CDF789970CE8B46B03AF1927F49D9B9C23855;  
+        #(CLK_PERIOD*500); ap_continue = 0; ap_start = 1;
+        $finish;
+        
+end
+
+mont_mult384_ws DUT(ap_clk, ap_rst, 
+                    ap_ce, ap_start, ap_continue,
+                    iX, iY,
+                    ap_idle, ap_done, ap_ready,
+                    oO, oO_valid);
+
+endmodule
