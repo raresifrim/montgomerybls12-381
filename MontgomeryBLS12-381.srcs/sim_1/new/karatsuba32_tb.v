@@ -1,7 +1,7 @@
 //TESTBENCH FOR KARATSUBA MULTIPLIER
 module karat32_mult_tb();
 
-parameter wI = 32;
+parameter wI = 34;
 parameter wO = 2 * wI;
 parameter CLK_PERIOD = 10;
 
@@ -15,7 +15,7 @@ logic   [wO-1:0]    oO;
 logic   [wI-1:0]    iX, iY;
 logic   [wO-1:0]    oO_ref;
 logic   [wO-1:0]    oO;
-assign  #(CLK_PERIOD * 4) oO_ref = iX * iY; //we add a delay to compare real and expected value
+assign  #(CLK_PERIOD * 12) oO_ref = iX * iY; //we add a delay to compare real and expected value
                                              // this does not work properly if start/ready signals are not active all time
                                              //but for initial testing of correct output is enough
 
@@ -39,7 +39,7 @@ begin: sim_ctrl
     //#(CLK_PERIOD) iX = 64'h235664d97aaaa383;
     //              iY = 64'hf4df1f341c341746;
     #(CLK_PERIOD*10);ap_start = 0;
-    #(CLK_PERIOD*10);ap_start = 1;
+    #(CLK_PERIOD*15);ap_start = 1;
     #(CLK_PERIOD*100);
     $finish;
 end

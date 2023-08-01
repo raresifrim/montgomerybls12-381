@@ -45,15 +45,28 @@ module mont_mult384_ws(
     wire [127:0] limb_result;
     
     karatsuba64 k64(ap_clk, ap_rst, 
-                         karat_start, 
-                         limb_a, limb_b, 
-                         karat_done,
-                         limb_result);
+                    karat_start, 
+                    limb_a, limb_b, 
+                    karat_done,
+                    limb_result);
     //wire [127:0] limb_expected; assign limb_expected = limb_a * limb_b;
     
-    //use pre-adder to not waste another cycle
-    wire [64:0] carry;
-    assign carry = temp[i_plus_k] + carry_next;
+    wire [128:0] carry;
+    //assign carry = temp[i_plus_k] + carry_next;
+    
+   carry_save_adder#(.WIDTH(128)) csa(
+                    limb_result,
+                    {{64{1'b0}},temp[i_plus_k]},
+                    {{64{1'b0}},carry_next},
+                    carry
+    );
+    
+    wire [64:0] last_carry;
+    carry_lookahead_adder#(.WIDTH(64)) cla(
+                    temp[i_plus_6],
+                    carry_next,
+                    last_carry
+    );
       
     always@(posedge ap_clk) begin
         if(ap_rst) begin
@@ -100,7 +113,7 @@ module mont_mult384_ws(
                         //second reads back all outputs in advance
                         if(counter_k < 4'h6) begin
                             if(karat_done) begin
-                                {carry_next, temp[i_plus_k]} <= limb_result + carry;
+                                {carry_next, temp[i_plus_k]} <= carry;
                                 counter_k <= counter_k + 1'b1;
                             end 
                             else begin
@@ -122,7 +135,7 @@ module mont_mult384_ws(
                             counter_j <= 0;
                             counter_k <= 0;
                             carry_next <= 0;
-                            temp[i_plus_6] <= temp[i_plus_6] + carry_next;
+                            temp[i_plus_6] <= last_carry;
                         end
                     end
                 end
@@ -150,7 +163,7 @@ module mont_mult384_ws(
                         
                         //wait for results to be outputed one by one 
                         if(karat_done) begin
-                            {carry_next, temp[i_plus_k]} <= limb_result + carry;
+                            {carry_next, temp[i_plus_k]} <= carry;
                             counter_k <= counter_k + 1'b1;
                         end 
                         else begin
@@ -164,7 +177,7 @@ module mont_mult384_ws(
                         counter_k <= 0;
                         counter_i <= counter_i + 1'b1;
                         carry_next <= 0;
-                        temp[i_plus_6] <= temp[i_plus_6] + carry_next;
+                        temp[i_plus_6] <= last_carry;
                     end 
                 end
               

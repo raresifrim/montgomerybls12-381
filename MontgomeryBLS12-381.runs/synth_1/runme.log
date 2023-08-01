@@ -1,6 +1,6 @@
 
 *** Running vivado
-    with args -log mont_to_fe.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_to_fe.tcl
+    with args -log mont_mult384_ws.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_mult384_ws.tcl
 
 
 ****** Vivado v2022.2 (64-bit)
@@ -10,74 +10,252 @@
 
 Sourcing tcl script '/tools/Xilinx/Vivado/2022.2/scripts/Vivado_init.tcl'
 0 Beta devices matching pattern found, 0 enabled.
-source mont_to_fe.tcl -notrace
+source mont_mult384_ws.tcl -notrace
 Command: read_checkpoint -auto_incremental -incremental /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/utils_1/imports/synth_1/fe_to_mont.dcp
 INFO: [Vivado 12-5825] Read reference checkpoint from /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/utils_1/imports/synth_1/fe_to_mont.dcp for incremental synthesis
 INFO: [Vivado 12-7989] Please ensure there are no constraint changes
-Command: synth_design -top mont_to_fe -part xcu250-figd2104-2L-e
+Command: synth_design -top mont_mult384_ws -part xcu55n-fsvh2892-2L-e
 Starting synth_design
-Attempting to get a license for feature 'Synthesis' and/or device 'xcu250'
-INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcu250'
-INFO: [Vivado_Tcl 4-1810] synth_design options have changed between reference and incremental; A full resynthesis will be run
+Attempting to get a license for feature 'Synthesis' and/or device 'xcu55n'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcu55n'
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 2288867
+INFO: [Synth 8-7075] Helper process launched with PID 720242
 INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [/tools/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
 ---------------------------------------------------------------------------------
-Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2099.750 ; gain = 382.707 ; free physical = 2878 ; free virtual = 218217
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1526.133; parent = 1317.885; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3066.723; parent = 2099.754; children = 966.969
+Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2101.406 ; gain = 384.676 ; free physical = 10653 ; free virtual = 215508
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1527.573; parent = 1321.382; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3080.184; parent = 2101.410; children = 978.773
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-6157] synthesizing module 'mont_to_fe' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe.v:5]
+INFO: [Synth 8-6157] synthesizing module 'mont_mult384_ws' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384.v:4]
 INFO: [Synth 8-6157] synthesizing module 'karatsuba64' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:3]
+INFO: [Synth 8-6157] synthesizing module 'adder' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:5]
+	Parameter width bound to: 32 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'adder_16bit' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:215]
+INFO: [Synth 8-6155] done synthesizing module 'adder_16bit' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:215]
+INFO: [Synth 8-6155] done synthesizing module 'adder' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:5]
+INFO: [Synth 8-6157] synthesizing module 'pipeline' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 64 - type: integer 
+	Parameter length bound to: 2 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline_single' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+	Parameter width bound to: 64 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline_single' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+INFO: [Synth 8-6155] done synthesizing module 'pipeline' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
 INFO: [Synth 8-6157] synthesizing module 'karatsuba32' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:5]
+INFO: [Synth 8-6157] synthesizing module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:5]
+	Parameter width bound to: 48 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 0 - type: integer 
+	Parameter num_adders bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 16 - type: integer 
+	Parameter length bound to: 0 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized0' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 16 - type: integer 
+	Parameter length bound to: 2 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline_single__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+	Parameter width bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline_single__parameterized0' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized1' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 1 - type: integer 
+	Parameter num_adders bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized2' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 16 - type: integer 
+	Parameter length bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized2' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized0' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 2 - type: integer 
+	Parameter num_adders bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized1' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6155] done synthesizing module 'adder__parameterized0' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:5]
+WARNING: [Synth 8-689] width (80) of port connection 'a_i' does not match port width (48) of module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:43]
+WARNING: [Synth 8-689] width (80) of port connection 'b_i' does not match port width (48) of module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:44]
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized3' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 34 - type: integer 
+	Parameter length bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline_single__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+	Parameter width bound to: 34 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline_single__parameterized1' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized3' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized4' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 64 - type: integer 
+	Parameter length bound to: 6 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized4' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+WARNING: [Synth 8-689] width (82) of port connection 'a_i' does not match port width (48) of module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:71]
+WARNING: [Synth 8-689] width (49) of port connection 'b_i' does not match port width (48) of module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:72]
+WARNING: [Synth 8-689] width (34) of port connection 'out_o' does not match port width (49) of module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:73]
+INFO: [Synth 8-6157] synthesizing module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:5]
+	Parameter width bound to: 80 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized2' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 0 - type: integer 
+	Parameter num_adders bound to: 5 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized5' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 16 - type: integer 
+	Parameter length bound to: 4 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized5' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized2' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized3' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 1 - type: integer 
+	Parameter num_adders bound to: 5 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized6' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 16 - type: integer 
+	Parameter length bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized6' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized3' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized4' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 2 - type: integer 
+	Parameter num_adders bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized4' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized5' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 3 - type: integer 
+	Parameter num_adders bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized5' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized6' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 4 - type: integer 
+	Parameter num_adders bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized6' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6155] done synthesizing module 'adder__parameterized1' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:5]
+WARNING: [Synth 8-689] width (144) of port connection 'a_i' does not match port width (80) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:84]
+WARNING: [Synth 8-689] width (130) of port connection 'b_i' does not match port width (80) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:85]
+WARNING: [Synth 8-689] width (80) of port connection 'out_o' does not match port width (81) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:86]
 INFO: [Synth 8-6155] done synthesizing module 'karatsuba32' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:5]
 INFO: [Synth 8-6157] synthesizing module 'karatsuba32__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:5]
 	Parameter wI bound to: 34 - type: integer 
+WARNING: [Synth 8-689] width (82) of port connection 'a_i' does not match port width (48) of module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:43]
+WARNING: [Synth 8-689] width (82) of port connection 'b_i' does not match port width (48) of module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:44]
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized7' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 36 - type: integer 
+	Parameter length bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline_single__parameterized2' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+	Parameter width bound to: 36 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline_single__parameterized2' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized7' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized8' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 68 - type: integer 
+	Parameter length bound to: 6 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline_single__parameterized3' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+	Parameter width bound to: 68 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline_single__parameterized3' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized8' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+WARNING: [Synth 8-689] width (84) of port connection 'a_i' does not match port width (48) of module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:71]
+WARNING: [Synth 8-689] width (49) of port connection 'b_i' does not match port width (48) of module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:72]
+WARNING: [Synth 8-689] width (36) of port connection 'out_o' does not match port width (49) of module 'adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:73]
+WARNING: [Synth 8-689] width (148) of port connection 'a_i' does not match port width (80) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:84]
+WARNING: [Synth 8-689] width (133) of port connection 'b_i' does not match port width (80) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:85]
+WARNING: [Synth 8-689] width (80) of port connection 'out_o' does not match port width (81) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:86]
 INFO: [Synth 8-6155] done synthesizing module 'karatsuba32__parameterized0' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:5]
-WARNING: [Synth 8-689] width (66) of port connection 'oO' does not match port width (68) of module 'karatsuba32__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:51]
+WARNING: [Synth 8-689] width (66) of port connection 'oO' does not match port width (68) of module 'karatsuba32__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:84]
+WARNING: [Synth 8-689] width (144) of port connection 'a_i' does not match port width (80) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:94]
+WARNING: [Synth 8-689] width (144) of port connection 'b_i' does not match port width (80) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:95]
+WARNING: [Synth 8-689] width (80) of port connection 'out_o' does not match port width (81) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:96]
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized9' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 66 - type: integer 
+	Parameter length bound to: 5 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline_single__parameterized4' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+	Parameter width bound to: 66 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline_single__parameterized4' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized9' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+WARNING: [Synth 8-689] width (146) of port connection 'a_i' does not match port width (80) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:112]
+WARNING: [Synth 8-689] width (66) of port connection 'out_o' does not match port width (81) of module 'adder__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:114]
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized10' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 128 - type: integer 
+	Parameter length bound to: 10 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline_single__parameterized5' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+	Parameter width bound to: 128 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline_single__parameterized5' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:200]
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized10' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6157] synthesizing module 'adder__parameterized2' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:5]
+	Parameter width bound to: 128 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized7' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 0 - type: integer 
+	Parameter num_adders bound to: 8 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized11' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 16 - type: integer 
+	Parameter length bound to: 7 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized11' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized7' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized8' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 1 - type: integer 
+	Parameter num_adders bound to: 8 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized12' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 16 - type: integer 
+	Parameter length bound to: 6 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized12' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized8' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized9' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 2 - type: integer 
+	Parameter num_adders bound to: 8 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'pipeline__parameterized13' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+	Parameter width bound to: 16 - type: integer 
+	Parameter length bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pipeline__parameterized13' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:172]
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized9' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized10' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 3 - type: integer 
+	Parameter num_adders bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized10' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized11' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 4 - type: integer 
+	Parameter num_adders bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized11' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized12' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 5 - type: integer 
+	Parameter num_adders bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized12' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized13' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 6 - type: integer 
+	Parameter num_adders bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized13' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6157] synthesizing module 'adder_pipeline__parameterized14' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+	Parameter length bound to: 7 - type: integer 
+	Parameter num_adders bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'adder_pipeline__parameterized14' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:113]
+INFO: [Synth 8-6155] done synthesizing module 'adder__parameterized2' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v:5]
+WARNING: [Synth 8-689] width (226) of port connection 'b_i' does not match port width (128) of module 'adder__parameterized2' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:133]
 INFO: [Synth 8-6155] done synthesizing module 'karatsuba64' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:3]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe.v:70]
-INFO: [Synth 8-6155] done synthesizing module 'mont_to_fe' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe.v:5]
-WARNING: [Synth 8-6014] Unused sequential element X_reg_reg was removed.  [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:66]
-WARNING: [Synth 8-6014] Unused sequential element Y_reg_reg was removed.  [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:67]
-WARNING: [Synth 8-6014] Unused sequential element X_reg_reg was removed.  [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:66]
-WARNING: [Synth 8-6014] Unused sequential element Y_reg_reg was removed.  [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v:67]
+INFO: [Synth 8-6157] synthesizing module 'carry_save_adder' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sim_1/new/carry_save_adder.v:5]
+	Parameter WIDTH bound to: 128 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'full_adder' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/full_adder.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'full_adder' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/full_adder.v:1]
+INFO: [Synth 8-6157] synthesizing module 'carry_lookahead_adder' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/carry_lookahead_adder.v:5]
+	Parameter WIDTH bound to: 129 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'carry_lookahead_adder' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/carry_lookahead_adder.v:5]
+WARNING: [Synth 8-689] width (129) of port connection 'o_result' does not match port width (130) of module 'carry_lookahead_adder' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sim_1/new/carry_save_adder.v:37]
+INFO: [Synth 8-6155] done synthesizing module 'carry_save_adder' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sim_1/new/carry_save_adder.v:5]
+INFO: [Synth 8-6157] synthesizing module 'carry_lookahead_adder__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/carry_lookahead_adder.v:5]
+	Parameter WIDTH bound to: 64 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'carry_lookahead_adder__parameterized0' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/carry_lookahead_adder.v:5]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384.v:85]
+INFO: [Synth 8-6155] done synthesizing module 'mont_mult384_ws' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384.v:4]
+WARNING: [Synth 8-7129] Port clk_i in module pipeline__parameterized0 is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 2172.719 ; gain = 455.676 ; free physical = 2960 ; free virtual = 218301
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1526.133; parent = 1317.885; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3139.691; parent = 2172.723; children = 966.969
+Finished Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2186.375 ; gain = 469.645 ; free physical = 10718 ; free virtual = 215574
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1527.573; parent = 1321.382; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3165.152; parent = 2186.379; children = 978.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2190.531 ; gain = 473.488 ; free physical = 2953 ; free virtual = 218295
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1526.133; parent = 1317.885; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3157.504; parent = 2190.535; children = 966.969
+Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 2204.188 ; gain = 487.457 ; free physical = 10721 ; free virtual = 215577
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1527.573; parent = 1321.382; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3182.965; parent = 2204.191; children = 978.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
-Loading part: xcu250-figd2104-2L-e
+Loading part: xcu55n-fsvh2892-2L-e
 INFO: [Synth 8-6742] Reading net delay rules and data
+INFO: [Device 21-403] Loading part xcu55n-fsvh2892-2L-e
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2207.441 ; gain = 490.398 ; free physical = 2953 ; free virtual = 218295
-INFO: [Device 21-403] Loading part xcu250-figd2104-2L-e
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1526.133; parent = 1317.885; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3174.414; parent = 2207.445; children = 966.969
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 2221.098 ; gain = 504.367 ; free physical = 10721 ; free virtual = 215577
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1527.573; parent = 1321.382; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3199.875; parent = 2221.102; children = 978.773
 ---------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Preparing Guide Design
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Doing Graph Differ : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 2207.441 ; gain = 490.398 ; free physical = 2900 ; free virtual = 218243
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1526.133; parent = 1317.885; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3174.414; parent = 2207.445; children = 966.969
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Preparing Guide Design : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 2207.441 ; gain = 490.398 ; free physical = 2891 ; free virtual = 218234
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1526.133; parent = 1317.885; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3174.414; parent = 2207.445; children = 966.969
----------------------------------------------------------------------------------
-INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'mont_to_fe'
+INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'mont_mult384_ws'
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -87,64 +265,50 @@ INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in modul
             N_PRIME_STEP |                            01000 |                             0010
                   LOOP_2 |                            10000 |                             0011
 ---------------------------------------------------------------------------------------------------
-INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using encoding 'one-hot' in module 'mont_to_fe'
+INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using encoding 'one-hot' in module 'mont_mult384_ws'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 2215.449 ; gain = 498.406 ; free physical = 2802 ; free virtual = 218146
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1615.063; parent = 1407.046; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3182.422; parent = 2215.453; children = 966.969
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 2310.645 ; gain = 593.914 ; free physical = 10453 ; free virtual = 215311
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1732.771; parent = 1526.718; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3289.422; parent = 2310.648; children = 978.773
 ---------------------------------------------------------------------------------
-
-
-Incremental Synthesis Report Summary:
-
-1. Incremental synthesis run: no
-
-   Reason for not running incremental synthesis : synth_design options have changed between reference and incremental
-
-
-INFO: [Synth 8-7130] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 No constraint files found.
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---Adders : 
-	   3 Input  128 Bit       Adders := 2     
-	   3 Input   68 Bit       Adders := 1     
-	   4 Input   66 Bit       Adders := 1     
-	   3 Input   64 Bit       Adders := 2     
-	   2 Input   64 Bit       Adders := 1     
-	   2 Input   33 Bit       Adders := 2     
-	   2 Input   18 Bit       Adders := 2     
-	   2 Input   17 Bit       Adders := 2     
+	   3 Input   17 Bit       Adders := 55    
 	   2 Input    5 Bit       Adders := 1     
 	   2 Input    4 Bit       Adders := 1     
 	   2 Input    3 Bit       Adders := 2     
++---XORs : 
+	   2 Input      1 Bit         XORs := 642   
 +---Registers : 
-	              128 Bit    Registers := 1     
-	               68 Bit    Registers := 1     
-	               66 Bit    Registers := 1     
-	               64 Bit    Registers := 20    
-	               34 Bit    Registers := 2     
-	               33 Bit    Registers := 2     
-	               32 Bit    Registers := 8     
-	               18 Bit    Registers := 2     
+	              384 Bit    Registers := 2     
+	              128 Bit    Registers := 10    
+	               68 Bit    Registers := 6     
+	               66 Bit    Registers := 5     
+	               64 Bit    Registers := 32    
+	               36 Bit    Registers := 3     
+	               34 Bit    Registers := 6     
 	               17 Bit    Registers := 2     
-	               16 Bit    Registers := 4     
+	               16 Bit    Registers := 353   
+	                8 Bit    Registers := 1     
+	                5 Bit    Registers := 5     
 	                4 Bit    Registers := 3     
-	                1 Bit    Registers := 16    
+	                3 Bit    Registers := 6     
+	                1 Bit    Registers := 66    
 +---Muxes : 
 	   2 Input  384 Bit        Muxes := 1     
-	   2 Input   64 Bit        Muxes := 2     
-	   5 Input   64 Bit        Muxes := 10    
+	   2 Input   64 Bit        Muxes := 5     
+	   5 Input   64 Bit        Muxes := 5     
 	   2 Input   35 Bit        Muxes := 1     
 	   5 Input    5 Bit        Muxes := 1     
 	   2 Input    5 Bit        Muxes := 1     
 	   5 Input    4 Bit        Muxes := 3     
-	   2 Input    3 Bit        Muxes := 2     
-	   2 Input    1 Bit        Muxes := 15    
+	   2 Input    1 Bit        Muxes := 33    
 	   3 Input    1 Bit        Muxes := 6     
-	   5 Input    1 Bit        Muxes := 20    
+	   5 Input    1 Bit        Muxes := 21    
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -152,8 +316,8 @@ Finished RTL Component Statistics
 Start Part Resource Summary
 ---------------------------------------------------------------------------------
 Part Resources:
-DSPs: 12288 (col length:96)
-BRAMs: 5376 (col length: RAMB18 384 RAMB36 192)
+DSPs: 5952 (col length:93)
+BRAMs: 2688 (col length: RAMB18 192 RAMB36 96)
 ---------------------------------------------------------------------------------
 Finished Part Resource Summary
 ---------------------------------------------------------------------------------
@@ -162,71 +326,74 @@ No constraint files found.
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
-DSP Report: Generating DSP kom1/t_reg, operation Mode is: ((D+A2)*B2)'.
-DSP Report: register kom1/s_reg is absorbed into DSP kom1/t_reg.
-DSP Report: register kom1/t_reg is absorbed into DSP kom1/t_reg.
-DSP Report: register kom1/t_reg is absorbed into DSP kom1/t_reg.
-DSP Report: register kom1/r_reg is absorbed into DSP kom1/t_reg.
-DSP Report: operator kom1/t0 is absorbed into DSP kom1/t_reg.
-DSP Report: operator kom1/r0 is absorbed into DSP kom1/t_reg.
-DSP Report: Generating DSP kom1/q1_reg, operation Mode is: (A2*B2)'.
-DSP Report: register kom1/Y_lo_reg is absorbed into DSP kom1/q1_reg.
-DSP Report: register kom1/X_lo_reg is absorbed into DSP kom1/q1_reg.
-DSP Report: register kom1/q1_reg is absorbed into DSP kom1/q1_reg.
-DSP Report: operator kom1/q10 is absorbed into DSP kom1/q1_reg.
-DSP Report: Generating DSP kom1/p1_reg, operation Mode is: (A2*B2)'.
-DSP Report: register kom1/Y_hi_reg is absorbed into DSP kom1/p1_reg.
-DSP Report: register kom1/X_hi_reg is absorbed into DSP kom1/p1_reg.
-DSP Report: register kom1/p1_reg is absorbed into DSP kom1/p1_reg.
-DSP Report: operator kom1/p10 is absorbed into DSP kom1/p1_reg.
-DSP Report: Generating DSP kom1/u_reg, operation Mode is: (PCIN-A:B-C)'.
-DSP Report: register kom1/u_reg is absorbed into DSP kom1/u_reg.
-DSP Report: operator kom1/u0 is absorbed into DSP kom1/u_reg.
-DSP Report: Generating DSP kom2/t_reg, operation Mode is: ((D+A2)*B2)'.
-DSP Report: register kom2/s_reg is absorbed into DSP kom2/t_reg.
-DSP Report: register kom2/t_reg is absorbed into DSP kom2/t_reg.
-DSP Report: register kom2/t_reg is absorbed into DSP kom2/t_reg.
-DSP Report: register kom2/r_reg is absorbed into DSP kom2/t_reg.
-DSP Report: operator kom2/t0 is absorbed into DSP kom2/t_reg.
-DSP Report: operator kom2/r0 is absorbed into DSP kom2/t_reg.
-DSP Report: Generating DSP kom2/q1_reg, operation Mode is: (A2*B2)'.
-DSP Report: register kom2/Y_lo_reg is absorbed into DSP kom2/q1_reg.
-DSP Report: register kom2/X_lo_reg is absorbed into DSP kom2/q1_reg.
-DSP Report: register kom2/q1_reg is absorbed into DSP kom2/q1_reg.
-DSP Report: operator kom2/q10 is absorbed into DSP kom2/q1_reg.
-DSP Report: Generating DSP kom2/p1_reg, operation Mode is: (A2*B2)'.
-DSP Report: register kom2/Y_hi_reg is absorbed into DSP kom2/p1_reg.
-DSP Report: register kom2/X_hi_reg is absorbed into DSP kom2/p1_reg.
-DSP Report: register kom2/p1_reg is absorbed into DSP kom2/p1_reg.
-DSP Report: operator kom2/p10 is absorbed into DSP kom2/p1_reg.
-DSP Report: Generating DSP kom2/u_reg, operation Mode is: (PCIN-A:B-C)'.
-DSP Report: register kom2/u_reg is absorbed into DSP kom2/u_reg.
-DSP Report: operator kom2/u0 is absorbed into DSP kom2/u_reg.
-DSP Report: Generating DSP kom3/t_reg, operation Mode is: (C+(D+A2)*B2)'.
-DSP Report: register kom3/s_reg is absorbed into DSP kom3/t_reg.
-DSP Report: register r_reg is absorbed into DSP kom3/t_reg.
-DSP Report: register kom3/t_reg is absorbed into DSP kom3/t_reg.
-DSP Report: register kom3/r_reg is absorbed into DSP kom3/t_reg.
-DSP Report: operator kom3/t0 is absorbed into DSP kom3/t_reg.
-DSP Report: operator kom3/t0 is absorbed into DSP kom3/t_reg.
-DSP Report: operator kom3/r0 is absorbed into DSP kom3/t_reg.
-DSP Report: Generating DSP kom3/q1_reg, operation Mode is: (A2*B2)'.
-DSP Report: register kom3/Y_lo_reg is absorbed into DSP kom3/q1_reg.
-DSP Report: register kom3/X_lo_reg is absorbed into DSP kom3/q1_reg.
-DSP Report: register kom3/q1_reg is absorbed into DSP kom3/q1_reg.
-DSP Report: operator kom3/q10 is absorbed into DSP kom3/q1_reg.
-DSP Report: Generating DSP kom3/p1_reg, operation Mode is: (A2*B2)'.
-DSP Report: register kom3/Y_hi_reg is absorbed into DSP kom3/p1_reg.
-DSP Report: register kom3/X_hi_reg is absorbed into DSP kom3/p1_reg.
-DSP Report: register kom3/p1_reg is absorbed into DSP kom3/p1_reg.
-DSP Report: operator kom3/p10 is absorbed into DSP kom3/p1_reg.
-DSP Report: Generating DSP kom3/u_reg, operation Mode is: (PCIN-A:B-C)'.
-DSP Report: register kom3/u_reg is absorbed into DSP kom3/u_reg.
-DSP Report: operator kom3/u0 is absorbed into DSP kom3/u_reg.
+DSP Report: Generating DSP q1_reg, operation Mode is: (A2*B2)'.
+DSP Report: register Y_lo_reg is absorbed into DSP q1_reg.
+DSP Report: register X_lo_reg is absorbed into DSP q1_reg.
+DSP Report: register q1_reg is absorbed into DSP q1_reg.
+DSP Report: operator q10 is absorbed into DSP q1_reg.
+DSP Report: Generating DSP p1_reg, operation Mode is: (A2*B2)'.
+DSP Report: register Y_hi_reg is absorbed into DSP p1_reg.
+DSP Report: register X_hi_reg is absorbed into DSP p1_reg.
+DSP Report: register p1_reg is absorbed into DSP p1_reg.
+DSP Report: operator p10 is absorbed into DSP p1_reg.
+DSP Report: Generating DSP s_reg, operation Mode is: (C+(A:0x0):B)'.
+DSP Report: register s_reg is absorbed into DSP s_reg.
+DSP Report: operator s0 is absorbed into DSP s_reg.
+DSP Report: Generating DSP t1_reg, operation Mode is: ((D+A)*B)'.
+DSP Report: register t1_reg is absorbed into DSP t1_reg.
+DSP Report: register r_reg is absorbed into DSP t1_reg.
+DSP Report: operator t10 is absorbed into DSP t1_reg.
+DSP Report: operator r0 is absorbed into DSP t1_reg.
+DSP Report: Generating DSP q1_reg, operation Mode is: (A2*B2)'.
+DSP Report: register Y_lo_reg is absorbed into DSP q1_reg.
+DSP Report: register X_lo_reg is absorbed into DSP q1_reg.
+DSP Report: register q1_reg is absorbed into DSP q1_reg.
+DSP Report: operator q10 is absorbed into DSP q1_reg.
+DSP Report: Generating DSP p1_reg, operation Mode is: (A2*B2)'.
+DSP Report: register Y_hi_reg is absorbed into DSP p1_reg.
+DSP Report: register X_hi_reg is absorbed into DSP p1_reg.
+DSP Report: register p1_reg is absorbed into DSP p1_reg.
+DSP Report: operator p10 is absorbed into DSP p1_reg.
+DSP Report: Generating DSP s_reg, operation Mode is: (C+(A:0x0):B)'.
+DSP Report: register s_reg is absorbed into DSP s_reg.
+DSP Report: operator s0 is absorbed into DSP s_reg.
+DSP Report: Generating DSP t1_reg, operation Mode is: ((D+A)*B)'.
+DSP Report: register t1_reg is absorbed into DSP t1_reg.
+DSP Report: register r_reg is absorbed into DSP t1_reg.
+DSP Report: operator t10 is absorbed into DSP t1_reg.
+DSP Report: operator r0 is absorbed into DSP t1_reg.
+DSP Report: Generating DSP q1_reg, operation Mode is: (A2*B2)'.
+DSP Report: register Y_lo_reg is absorbed into DSP q1_reg.
+DSP Report: register X_lo_reg is absorbed into DSP q1_reg.
+DSP Report: register q1_reg is absorbed into DSP q1_reg.
+DSP Report: operator q10 is absorbed into DSP q1_reg.
+DSP Report: Generating DSP p1_reg, operation Mode is: (A2*B2)'.
+DSP Report: register Y_hi_reg is absorbed into DSP p1_reg.
+DSP Report: register X_hi_reg is absorbed into DSP p1_reg.
+DSP Report: register p1_reg is absorbed into DSP p1_reg.
+DSP Report: operator p10 is absorbed into DSP p1_reg.
+DSP Report: Generating DSP r_reg, operation Mode is: (C+(A:0x0):B)'.
+DSP Report: register r_reg is absorbed into DSP r_reg.
+DSP Report: operator r0 is absorbed into DSP r_reg.
+DSP Report: Generating DSP s_reg, operation Mode is: (C+(A:0x0):B)'.
+DSP Report: register s_reg is absorbed into DSP s_reg.
+DSP Report: operator s0 is absorbed into DSP s_reg.
+DSP Report: Generating DSP t1_reg, operation Mode is: (C+(D+A)*B)'.
+DSP Report: register t1_reg is absorbed into DSP t1_reg.
+DSP Report: register r_reg is absorbed into DSP t1_reg.
+DSP Report: operator t10 is absorbed into DSP t1_reg.
+DSP Report: operator t10 is absorbed into DSP t1_reg.
+DSP Report: operator r0 is absorbed into DSP t1_reg.
+WARNING: [Synth 8-7129] Port clk_i in module pipeline__parameterized0__8 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port clk_i in module pipeline__parameterized0__7 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port clk_i in module pipeline__parameterized0__3 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port clk_i in module pipeline__parameterized0__2 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port clk_i in module pipeline__parameterized0__1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port clk_i in module pipeline__parameterized0 is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:25 ; elapsed = 00:00:30 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2807 ; free virtual = 217148
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2615.839; parent = 2407.923; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4203.625; parent = 3236.656; children = 966.969
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:37 ; elapsed = 00:00:42 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9440 ; free virtual = 214304
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2804.726; parent = 2598.774; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4371.578; parent = 3392.805; children = 978.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -236,18 +403,19 @@ DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding R
 +------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
 |Module Name | DSP Mapping    | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
 +------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|karatsuba32 | ((D+A2)*B2)'   | 16     | 17     | -      | 16     | 34     | 1    | 1    | -    | 0    | 1     | 1    | 0    | 
 |karatsuba32 | (A2*B2)'       | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 1    | 0    | 
 |karatsuba32 | (A2*B2)'       | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 1    | 0    | 
-|karatsuba32 | (PCIN-A:B-C)'  | 14     | 18     | 32     | -      | -1     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
-|karatsuba32 | ((D+A2)*B2)'   | 16     | 17     | -      | 16     | 34     | 1    | 1    | -    | 0    | 1     | 1    | 0    | 
+|karatsuba32 | (C+(A:0x0):B)' | 30     | 16     | 16     | -      | 17     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
+|karatsuba32 | ((D+A)*B)'     | 16     | 17     | -      | 16     | 34     | 0    | 0    | -    | 0    | 1     | 1    | 0    | 
 |karatsuba32 | (A2*B2)'       | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 1    | 0    | 
 |karatsuba32 | (A2*B2)'       | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 1    | 0    | 
-|karatsuba32 | (PCIN-A:B-C)'  | 14     | 18     | 32     | -      | -1     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
-|karatsuba64 | (C+(D+A2)*B2)' | 16     | 17     | 35     | 17     | 36     | 1    | 1    | 0    | 0    | 1     | 0    | 1    | 
+|karatsuba32 | (C+(A:0x0):B)' | 30     | 16     | 16     | -      | 17     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
+|karatsuba32 | ((D+A)*B)'     | 16     | 17     | -      | 16     | 34     | 0    | 0    | -    | 0    | 1     | 1    | 0    | 
 |karatsuba32 | (A2*B2)'       | 17     | 17     | -      | -      | 34     | 1    | 1    | -    | -    | -     | 1    | 0    | 
-|karatsuba32 | (A2*B2)'       | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 1    | 0    | 
-|karatsuba32 | (PCIN-A:B-C)'  | 16     | 18     | 34     | -      | -1     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
+|karatsuba32 | (A2*B2)'       | 17     | 17     | -      | -      | 34     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|karatsuba32 | (C+(A:0x0):B)' | 30     | 17     | 17     | -      | 18     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
+|karatsuba32 | (C+(A:0x0):B)' | 30     | 17     | 17     | -      | 18     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
+|karatsuba32 | (C+(D+A)*B)'   | 17     | 17     | 35     | 17     | 36     | 0    | 0    | 0    | 0    | 1     | 0    | 1    | 
 +------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
 
 Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
@@ -259,17 +427,17 @@ No constraint files found.
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:25 ; elapsed = 00:00:31 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2807 ; free virtual = 217149
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2615.839; parent = 2407.923; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4203.625; parent = 3236.656; children = 966.969
+Finished Timing Optimization : Time (s): cpu = 00:00:40 ; elapsed = 00:00:46 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9442 ; free virtual = 214306
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2804.726; parent = 2598.774; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4371.578; parent = 3392.805; children = 978.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:26 ; elapsed = 00:00:32 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2811 ; free virtual = 217153
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2615.839; parent = 2407.923; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4203.625; parent = 3236.656; children = 966.969
+Finished Technology Mapping : Time (s): cpu = 00:00:45 ; elapsed = 00:00:54 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9446 ; free virtual = 214310
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2804.726; parent = 2598.774; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4371.578; parent = 3392.805; children = 978.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -287,71 +455,94 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:30 ; elapsed = 00:00:36 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2807 ; free virtual = 217153
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2615.839; parent = 2407.923; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4203.625; parent = 3236.656; children = 966.969
+Finished IO Insertion : Time (s): cpu = 00:00:49 ; elapsed = 00:00:58 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9440 ; free virtual = 214304
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2804.726; parent = 2598.774; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4371.578; parent = 3392.805; children = 978.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:30 ; elapsed = 00:00:36 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2806 ; free virtual = 217152
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2615.839; parent = 2407.923; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4203.625; parent = 3236.656; children = 966.969
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:49 ; elapsed = 00:00:59 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9441 ; free virtual = 214305
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2804.726; parent = 2598.774; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4371.578; parent = 3392.805; children = 978.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:30 ; elapsed = 00:00:36 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2806 ; free virtual = 217152
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2615.839; parent = 2407.923; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4203.625; parent = 3236.656; children = 966.969
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:50 ; elapsed = 00:00:59 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9441 ; free virtual = 214305
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2804.726; parent = 2598.774; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4371.578; parent = 3392.805; children = 978.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:31 ; elapsed = 00:00:37 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2806 ; free virtual = 217152
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2615.839; parent = 2407.923; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4203.625; parent = 3236.656; children = 966.969
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:50 ; elapsed = 00:00:59 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9441 ; free virtual = 214305
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2804.726; parent = 2598.774; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4371.578; parent = 3392.805; children = 978.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:31 ; elapsed = 00:00:37 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2798 ; free virtual = 217145
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2615.839; parent = 2407.923; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4203.625; parent = 3236.656; children = 966.969
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:50 ; elapsed = 00:01:00 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9441 ; free virtual = 214305
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2804.726; parent = 2598.774; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4371.578; parent = 3392.805; children = 978.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:31 ; elapsed = 00:00:37 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2798 ; free virtual = 217145
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2615.839; parent = 2407.923; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4203.625; parent = 3236.656; children = 966.969
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:50 ; elapsed = 00:01:00 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9441 ; free virtual = 214305
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2804.726; parent = 2598.774; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4371.578; parent = 3392.805; children = 978.773
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++----------------+-----------------------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name     | RTL Name                                                              | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++----------------+-----------------------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|adder           | shift_register_reg[2]                                                 | 3      | 4     | NO           | NO                 | YES               | 4      | 0       | 
+|adder           | shift_register_reg[4]                                                 | 5      | 2     | NO           | NO                 | YES               | 2      | 0       | 
+|mont_mult384_ws | k64/kom3/oO_adder/shift_register_reg[4]                               | 11     | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|mont_mult384_ws | k64/kom3/t1_pipe/genblk1[2].pipeline_inst/out_o_reg[35]               | 3      | 36    | NO           | NO                 | YES               | 36     | 0       | 
+|mont_mult384_ws | k64/kom3/pq_pipe/genblk1[5].pipeline_inst/out_o_reg[65]               | 6      | 66    | NO           | NO                 | YES               | 66     | 0       | 
+|mont_mult384_ws | k64/oO_adder/shift_register_reg[7]                                    | 18     | 1     | NO           | NO                 | YES               | 0      | 1       | 
+|mont_mult384_ws | k64/t1_pipe/genblk1[4].pipeline_inst/out_o_reg[65]                    | 5      | 66    | NO           | NO                 | YES               | 66     | 0       | 
+|mont_mult384_ws | k64/pq_pipe/genblk1[9].pipeline_inst/out_o_reg[127]                   | 10     | 112   | NO           | NO                 | YES               | 112    | 0       | 
+|mont_mult384_ws | k64/oO_adder/genblk1[0].adder_pipeline_inst/adder_inst1/out_o_reg[15] | 11     | 16    | NO           | NO                 | YES               | 16     | 0       | 
++----------------+-----------------------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
 ---------------------------------------------------------------------------------
 
 DSP Final Report (the ' indicates corresponding REG is set)
-+------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|Module Name | DSP Mapping        | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
-+------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|karatsuba32 | ((D+A')'*B')'      | 16     | 17     | -      | 16     | 0      | 1    | 1    | -    | 1    | 1     | 0    | 1    | 
-|karatsuba32 | (A'*B')'           | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
-|karatsuba32 | (A'*B')'           | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
-|karatsuba32 | (not(PCIN+A:B+C))' | 14     | 18     | -      | -      | 34     | 0    | 0    | -    | -    | -     | 0    | 1    | 
-|karatsuba32 | ((D+A')'*B')'      | 16     | 17     | -      | 16     | 0      | 1    | 1    | -    | 1    | 1     | 0    | 1    | 
-|karatsuba32 | (A'*B')'           | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
-|karatsuba32 | (A'*B')'           | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
-|karatsuba32 | (not(PCIN+A:B+C))' | 14     | 18     | -      | -      | 34     | 0    | 0    | -    | -    | -     | 0    | 1    | 
-|karatsuba64 | Dynamic            | -      | -      | -      | -      | 0      | -    | -    | -    | -    | 1     | 0    | 1    | 
-|karatsuba32 | (A'*B')'           | 17     | 17     | -      | -      | 34     | 1    | 1    | -    | -    | -     | 0    | 1    | 
-|karatsuba32 | (A'*B')'           | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
-|karatsuba32 | (not(PCIN+A:B+C))' | 14     | 18     | -      | -      | 36     | 0    | 0    | -    | -    | -     | 0    | 1    | 
-+------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|karatsuba32 | (A'*B')'    | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|karatsuba32 | (A'*B')'    | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|karatsuba32 | (C+A:B)'    | 0      | 16     | 16     | -      | 17     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
+|karatsuba32 | ((D+A)'*B)' | 16     | 17     | -      | 16     | 34     | 0    | 0    | -    | 0    | 1     | 1    | 0    | 
+|karatsuba32 | (A'*B')'    | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|karatsuba32 | (A'*B')'    | 16     | 16     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|karatsuba32 | (C+A:B)'    | 0      | 16     | 16     | -      | 17     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
+|karatsuba32 | ((D+A)'*B)' | 16     | 17     | -      | 16     | 34     | 0    | 0    | -    | 0    | 1     | 1    | 0    | 
+|karatsuba32 | (A'*B')'    | 17     | 17     | -      | -      | 34     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|karatsuba32 | (A'*B')'    | 16     | 16     | -      | -      | 34     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|karatsuba32 | (C+A:B)'    | 0      | 17     | 16     | -      | 18     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
+|karatsuba32 | (C+A:B)'    | 0      | 17     | 16     | -      | 18     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
+|karatsuba32 | Dynamic     | -      | -      | -      | -      | 36     | -    | -    | -    | -    | 1     | 0    | 1    | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
 
 
 Report BlackBoxes: 
@@ -365,75 +556,584 @@ Report Cell Usage:
 |      |Cell            |Count |
 +------+----------------+------+
 |1     |BUFG            |     1|
-|2     |CARRY8          |    89|
-|3     |DSP_ALU         |    12|
-|4     |DSP_A_B_DATA    |    12|
-|5     |DSP_C_DATA      |    12|
-|6     |DSP_MULTIPLIER  |    12|
-|7     |DSP_M_DATA      |    12|
-|8     |DSP_OUTPUT      |    12|
-|9     |DSP_PREADD      |    12|
-|10    |DSP_PREADD_DATA |    12|
-|11    |LUT1            |     3|
-|12    |LUT2            |   701|
-|13    |LUT3            |   202|
-|14    |LUT4            |   213|
-|15    |LUT5            |   605|
-|16    |LUT6            |   734|
-|17    |FDRE            |  1914|
-|18    |FDSE            |    11|
-|19    |IBUF            |   389|
-|20    |OBUF            |   388|
+|2     |CARRY8          |   143|
+|3     |DSP_ALU         |    13|
+|4     |DSP_A_B_DATA    |    13|
+|5     |DSP_C_DATA      |    13|
+|6     |DSP_MULTIPLIER  |    13|
+|7     |DSP_M_DATA      |    13|
+|8     |DSP_OUTPUT      |    13|
+|9     |DSP_PREADD      |    13|
+|10    |DSP_PREADD_DATA |    13|
+|11    |LUT1            |   163|
+|12    |LUT2            |  1055|
+|13    |LUT3            |   344|
+|14    |LUT4            |    75|
+|15    |LUT5            |   374|
+|16    |LUT6            |  1009|
+|17    |MUXF7           |   132|
+|18    |MUXF8           |    11|
+|19    |SRL16E          |   303|
+|20    |SRLC32E         |     1|
+|21    |FDRE            |  7492|
+|22    |FDSE            |    19|
+|23    |IBUF            |   773|
+|24    |OBUF            |   388|
 +------+----------------+------+
 
 Report Instance Areas: 
-+------+-------------+----------------------------+------+
-|      |Instance     |Module                      |Cells |
-+------+-------------+----------------------------+------+
-|1     |top          |                            |  5346|
-|2     |  k64        |karatsuba64                 |  1644|
-|3     |    kom1     |karatsuba32                 |   384|
-|4     |      t_reg  |\k64/kom2/t_reg_funnel__1   |     8|
-|5     |      q1_reg |\k64/kom3/q1_reg_funnel__4  |     8|
-|6     |      p1_reg |\k64/kom3/q1_reg_funnel__2  |     8|
-|7     |      u_reg  |\k64/kom3/u_reg_funnel__2   |     8|
-|8     |    kom2     |karatsuba32_0               |   243|
-|9     |      t_reg  |\k64/kom2/t_reg_funnel      |     8|
-|10    |      q1_reg |\k64/kom3/q1_reg_funnel__1  |     8|
-|11    |      p1_reg |\k64/kom3/q1_reg_funnel__5  |     8|
-|12    |      u_reg  |\k64/kom3/u_reg_funnel__1   |     8|
-|13    |    kom3     |karatsuba32__parameterized0 |   250|
-|14    |      t_reg  |\k64/kom3/t_reg_funnel      |     8|
-|15    |      q1_reg |\k64/kom3/q1_reg_funnel     |     8|
-|16    |      p1_reg |\k64/kom3/q1_reg_funnel__3  |     8|
-|17    |      u_reg  |\k64/kom3/u_reg_funnel      |     8|
-+------+-------------+----------------------------+------+
++------+-----------------------------------------+------------------------------------+------+
+|      |Instance                                 |Module                              |Cells |
++------+-----------------------------------------+------------------------------------+------+
+|1     |top                                      |                                    | 12387|
+|2     |  k64                                    |karatsuba64                         |  7449|
+|3     |    ix_pipe                              |pipeline                            |   128|
+|4     |      \genblk1[0].pipeline_inst          |pipeline_single_461                 |    64|
+|5     |      \genblk1[1].pipeline_inst          |pipeline_single_462                 |    64|
+|6     |    iy_pipe                              |pipeline_0                          |   128|
+|7     |      \genblk1[0].pipeline_inst          |pipeline_single_459                 |    64|
+|8     |      \genblk1[1].pipeline_inst          |pipeline_single_460                 |    64|
+|9     |    kom1                                 |karatsuba32                         |  1312|
+|10    |      q1_reg                             |\k64/kom3/p1_reg_funnel__1          |     8|
+|11    |      p1_reg                             |\k64/kom3/p1_reg_funnel__5          |     8|
+|12    |      s_reg                              |\k64/kom1/s_reg_funnel              |     8|
+|13    |      t1_reg                             |\k64/kom1/t1_reg_funnel             |     8|
+|14    |      oO_adder                           |adder__parameterized1_369           |   437|
+|15    |        \genblk1[0].adder_pipeline_inst  |adder_pipeline__parameterized2_419  |    98|
+|16    |          adder_inst1                    |adder_16bit_453                     |    16|
+|17    |          pipeline_out                   |pipeline__parameterized5_454        |    82|
+|18    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_455 |    16|
+|19    |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_456 |    16|
+|20    |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_457 |    16|
+|21    |            \genblk1[3].pipeline_inst    |pipeline_single__parameterized0_458 |    34|
+|22    |        \genblk1[1].adder_pipeline_inst  |adder_pipeline__parameterized3_420  |   115|
+|23    |          adder_inst1                    |adder_16bit_444                     |    17|
+|24    |          pipeline_a_int                 |pipeline__parameterized2_445        |    34|
+|25    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_452 |    34|
+|26    |          pipeline_b_int                 |pipeline__parameterized2_446        |    16|
+|27    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_451 |    16|
+|28    |          pipeline_out                   |pipeline__parameterized6_447        |    48|
+|29    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_448 |    16|
+|30    |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_449 |    16|
+|31    |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_450 |    16|
+|32    |        \genblk1[2].adder_pipeline_inst  |adder_pipeline__parameterized4_421  |   132|
+|33    |          adder_inst1                    |adder_16bit_434                     |    17|
+|34    |          pipeline_a_int                 |pipeline__parameterized1_435        |    51|
+|35    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_442 |    16|
+|36    |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_443 |    35|
+|37    |          pipeline_b_int                 |pipeline__parameterized1_436        |    32|
+|38    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_440 |    16|
+|39    |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_441 |    16|
+|40    |          pipeline_out                   |pipeline__parameterized1_437        |    32|
+|41    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_438 |    16|
+|42    |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_439 |    16|
+|43    |        \genblk1[3].adder_pipeline_inst  |adder_pipeline__parameterized5_422  |    90|
+|44    |          adder_inst1                    |adder_16bit_423                     |    16|
+|45    |          pipeline_a_int                 |pipeline__parameterized6_424        |    52|
+|46    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_431 |    16|
+|47    |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_432 |    16|
+|48    |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_433 |    20|
+|49    |          pipeline_b_int                 |pipeline__parameterized6_425        |     6|
+|50    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_428 |     2|
+|51    |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_429 |     2|
+|52    |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_430 |     2|
+|53    |          pipeline_out                   |pipeline__parameterized2_426        |    16|
+|54    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_427 |    16|
+|55    |      pq_adder                           |adder__parameterized0_370           |   154|
+|56    |        \genblk1[0].adder_pipeline_inst  |adder_pipeline_404                  |    67|
+|57    |          adder_inst1                    |adder_16bit_415                     |    35|
+|58    |          pipeline_out                   |pipeline__parameterized1_416        |    32|
+|59    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_417 |    16|
+|60    |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_418 |    16|
+|61    |        \genblk1[1].adder_pipeline_inst  |adder_pipeline__parameterized0_405  |    84|
+|62    |          adder_inst1                    |adder_16bit_408                     |    17|
+|63    |          pipeline_a_int                 |pipeline__parameterized2_409        |    35|
+|64    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_414 |    35|
+|65    |          pipeline_b_int                 |pipeline__parameterized2_410        |    16|
+|66    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_413 |    16|
+|67    |          pipeline_out                   |pipeline__parameterized2_411        |    16|
+|68    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_412 |    16|
+|69    |        \genblk1[2].adder_pipeline_inst  |adder_pipeline__parameterized1_406  |     1|
+|70    |          adder_inst1                    |adder_16bit_407                     |     1|
+|71    |      pq_pipe                            |pipeline__parameterized4_371        |   384|
+|72    |        \genblk1[0].pipeline_inst        |pipeline_single_398                 |    64|
+|73    |        \genblk1[1].pipeline_inst        |pipeline_single_399                 |    64|
+|74    |        \genblk1[2].pipeline_inst        |pipeline_single_400                 |    64|
+|75    |        \genblk1[3].pipeline_inst        |pipeline_single_401                 |    64|
+|76    |        \genblk1[4].pipeline_inst        |pipeline_single_402                 |    64|
+|77    |        \genblk1[5].pipeline_inst        |pipeline_single_403                 |    64|
+|78    |      t1_pipe                            |pipeline__parameterized3_372        |   120|
+|79    |        \genblk1[0].pipeline_inst        |pipeline_single__parameterized1_395 |    34|
+|80    |        \genblk1[1].pipeline_inst        |pipeline_single__parameterized1_396 |    34|
+|81    |        \genblk1[2].pipeline_inst        |pipeline_single__parameterized1_397 |    52|
+|82    |      u_adder                            |adder__parameterized0_373           |   148|
+|83    |        \genblk1[0].adder_pipeline_inst  |adder_pipeline_374                  |    49|
+|84    |          adder_inst1                    |adder_16bit_391                     |    17|
+|85    |          pipeline_out                   |pipeline__parameterized1_392        |    32|
+|86    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_393 |    16|
+|87    |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_394 |    16|
+|88    |        \genblk1[1].adder_pipeline_inst  |adder_pipeline__parameterized0_375  |    84|
+|89    |          adder_inst1                    |adder_16bit_384                     |    17|
+|90    |          pipeline_a_int                 |pipeline__parameterized2_385        |    35|
+|91    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_390 |    35|
+|92    |          pipeline_b_int                 |pipeline__parameterized2_386        |    16|
+|93    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_389 |    16|
+|94    |          pipeline_out                   |pipeline__parameterized2_387        |    16|
+|95    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_388 |    16|
+|96    |        \genblk1[2].adder_pipeline_inst  |adder_pipeline__parameterized1_376  |    13|
+|97    |          adder_inst1                    |adder_16bit_377                     |     2|
+|98    |          pipeline_a_int                 |pipeline__parameterized1_378        |     7|
+|99    |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_382 |     2|
+|100   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_383 |     5|
+|101   |          pipeline_b_int                 |pipeline__parameterized1_379        |     4|
+|102   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_380 |     2|
+|103   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_381 |     2|
+|104   |    kom2                                 |karatsuba32_1                       |  1296|
+|105   |      q1_reg                             |\k64/kom3/p1_reg_funnel__3          |     8|
+|106   |      p1_reg                             |\k64/kom3/p1_reg_funnel__2          |     8|
+|107   |      s_reg                              |\k64/kom1/s_reg_funnel__1           |     8|
+|108   |      t1_reg                             |\k64/kom1/t1_reg_funnel__1          |     8|
+|109   |      oO_adder                           |adder__parameterized1_283           |   419|
+|110   |        \genblk1[0].adder_pipeline_inst  |adder_pipeline__parameterized2_329  |    80|
+|111   |          adder_inst1                    |adder_16bit_363                     |    16|
+|112   |          pipeline_out                   |pipeline__parameterized5_364        |    64|
+|113   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_365 |    16|
+|114   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_366 |    16|
+|115   |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_367 |    16|
+|116   |            \genblk1[3].pipeline_inst    |pipeline_single__parameterized0_368 |    16|
+|117   |        \genblk1[1].adder_pipeline_inst  |adder_pipeline__parameterized3_330  |   115|
+|118   |          adder_inst1                    |adder_16bit_354                     |    17|
+|119   |          pipeline_a_int                 |pipeline__parameterized2_355        |    34|
+|120   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_362 |    34|
+|121   |          pipeline_b_int                 |pipeline__parameterized2_356        |    16|
+|122   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_361 |    16|
+|123   |          pipeline_out                   |pipeline__parameterized6_357        |    48|
+|124   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_358 |    16|
+|125   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_359 |    16|
+|126   |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_360 |    16|
+|127   |        \genblk1[2].adder_pipeline_inst  |adder_pipeline__parameterized4_331  |   132|
+|128   |          adder_inst1                    |adder_16bit_344                     |    17|
+|129   |          pipeline_a_int                 |pipeline__parameterized1_345        |    51|
+|130   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_352 |    16|
+|131   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_353 |    35|
+|132   |          pipeline_b_int                 |pipeline__parameterized1_346        |    32|
+|133   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_350 |    16|
+|134   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_351 |    16|
+|135   |          pipeline_out                   |pipeline__parameterized1_347        |    32|
+|136   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_348 |    16|
+|137   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_349 |    16|
+|138   |        \genblk1[3].adder_pipeline_inst  |adder_pipeline__parameterized5_332  |    90|
+|139   |          adder_inst1                    |adder_16bit_333                     |    16|
+|140   |          pipeline_a_int                 |pipeline__parameterized6_334        |    52|
+|141   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_341 |    16|
+|142   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_342 |    16|
+|143   |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_343 |    20|
+|144   |          pipeline_b_int                 |pipeline__parameterized6_335        |     6|
+|145   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_338 |     2|
+|146   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_339 |     2|
+|147   |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_340 |     2|
+|148   |          pipeline_out                   |pipeline__parameterized2_336        |    16|
+|149   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_337 |    16|
+|150   |      pq_adder                           |adder__parameterized0_284           |   154|
+|151   |        \genblk1[0].adder_pipeline_inst  |adder_pipeline_314                  |    67|
+|152   |          adder_inst1                    |adder_16bit_325                     |    35|
+|153   |          pipeline_out                   |pipeline__parameterized1_326        |    32|
+|154   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_327 |    16|
+|155   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_328 |    16|
+|156   |        \genblk1[1].adder_pipeline_inst  |adder_pipeline__parameterized0_315  |    84|
+|157   |          adder_inst1                    |adder_16bit_318                     |    17|
+|158   |          pipeline_a_int                 |pipeline__parameterized2_319        |    35|
+|159   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_324 |    35|
+|160   |          pipeline_b_int                 |pipeline__parameterized2_320        |    16|
+|161   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_323 |    16|
+|162   |          pipeline_out                   |pipeline__parameterized2_321        |    16|
+|163   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_322 |    16|
+|164   |        \genblk1[2].adder_pipeline_inst  |adder_pipeline__parameterized1_316  |     1|
+|165   |          adder_inst1                    |adder_16bit_317                     |     1|
+|166   |      pq_pipe                            |pipeline__parameterized4            |   384|
+|167   |        \genblk1[0].pipeline_inst        |pipeline_single                     |    64|
+|168   |        \genblk1[1].pipeline_inst        |pipeline_single_309                 |    64|
+|169   |        \genblk1[2].pipeline_inst        |pipeline_single_310                 |    64|
+|170   |        \genblk1[3].pipeline_inst        |pipeline_single_311                 |    64|
+|171   |        \genblk1[4].pipeline_inst        |pipeline_single_312                 |    64|
+|172   |        \genblk1[5].pipeline_inst        |pipeline_single_313                 |    64|
+|173   |      t1_pipe                            |pipeline__parameterized3            |   120|
+|174   |        \genblk1[0].pipeline_inst        |pipeline_single__parameterized1     |    34|
+|175   |        \genblk1[1].pipeline_inst        |pipeline_single__parameterized1_307 |    34|
+|176   |        \genblk1[2].pipeline_inst        |pipeline_single__parameterized1_308 |    52|
+|177   |      u_adder                            |adder__parameterized0_285           |   148|
+|178   |        \genblk1[0].adder_pipeline_inst  |adder_pipeline_286                  |    49|
+|179   |          adder_inst1                    |adder_16bit_303                     |    17|
+|180   |          pipeline_out                   |pipeline__parameterized1_304        |    32|
+|181   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_305 |    16|
+|182   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_306 |    16|
+|183   |        \genblk1[1].adder_pipeline_inst  |adder_pipeline__parameterized0_287  |    84|
+|184   |          adder_inst1                    |adder_16bit_296                     |    17|
+|185   |          pipeline_a_int                 |pipeline__parameterized2_297        |    35|
+|186   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_302 |    35|
+|187   |          pipeline_b_int                 |pipeline__parameterized2_298        |    16|
+|188   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_301 |    16|
+|189   |          pipeline_out                   |pipeline__parameterized2_299        |    16|
+|190   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_300 |    16|
+|191   |        \genblk1[2].adder_pipeline_inst  |adder_pipeline__parameterized1_288  |    13|
+|192   |          adder_inst1                    |adder_16bit_289                     |     2|
+|193   |          pipeline_a_int                 |pipeline__parameterized1_290        |     7|
+|194   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_294 |     2|
+|195   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_295 |     5|
+|196   |          pipeline_b_int                 |pipeline__parameterized1_291        |     4|
+|197   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_292 |     2|
+|198   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_293 |     2|
+|199   |    kom3                                 |karatsuba32__parameterized0         |  1067|
+|200   |      q1_reg                             |\k64/kom3/p1_reg_funnel__4          |     8|
+|201   |      p1_reg                             |\k64/kom3/p1_reg_funnel             |     8|
+|202   |      r_reg                              |\k64/kom1/s_reg_funnel__3           |     8|
+|203   |      s_reg                              |\k64/kom1/s_reg_funnel__2           |     8|
+|204   |      t1_reg                             |\k64/kom3/t1_reg_funnel             |     8|
+|205   |      oO_adder                           |adder__parameterized1_193           |   443|
+|206   |        \genblk1[0].adder_pipeline_inst  |adder_pipeline__parameterized2_236  |    80|
+|207   |          adder_inst1                    |adder_16bit_277                     |    16|
+|208   |          pipeline_out                   |pipeline__parameterized5_278        |    64|
+|209   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_279 |    16|
+|210   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_280 |    16|
+|211   |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_281 |    16|
+|212   |            \genblk1[3].pipeline_inst    |pipeline_single__parameterized0_282 |    16|
+|213   |        \genblk1[1].adder_pipeline_inst  |adder_pipeline__parameterized3_237  |   113|
+|214   |          adder_inst1                    |adder_16bit_268                     |    17|
+|215   |          pipeline_a_int                 |pipeline__parameterized2_269        |    33|
+|216   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_276 |    33|
+|217   |          pipeline_b_int                 |pipeline__parameterized2_270        |    15|
+|218   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_275 |    15|
+|219   |          pipeline_out                   |pipeline__parameterized6_271        |    48|
+|220   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_272 |    16|
+|221   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_273 |    16|
+|222   |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_274 |    16|
+|223   |        \genblk1[2].adder_pipeline_inst  |adder_pipeline__parameterized4_238  |   132|
+|224   |          adder_inst1                    |adder_16bit_258                     |    17|
+|225   |          pipeline_a_int                 |pipeline__parameterized1_259        |    51|
+|226   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_266 |    16|
+|227   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_267 |    35|
+|228   |          pipeline_b_int                 |pipeline__parameterized1_260        |    32|
+|229   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_264 |    16|
+|230   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_265 |    16|
+|231   |          pipeline_out                   |pipeline__parameterized1_261        |    32|
+|232   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_262 |    16|
+|233   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_263 |    16|
+|234   |        \genblk1[3].adder_pipeline_inst  |adder_pipeline__parameterized5_239  |   104|
+|235   |          adder_inst1                    |adder_16bit_247                     |    17|
+|236   |          pipeline_a_int                 |pipeline__parameterized6_248        |    56|
+|237   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_255 |    16|
+|238   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_256 |    16|
+|239   |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_257 |    24|
+|240   |          pipeline_b_int                 |pipeline__parameterized6_249        |    15|
+|241   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_252 |     5|
+|242   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_253 |     5|
+|243   |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_254 |     5|
+|244   |          pipeline_out                   |pipeline__parameterized2_250        |    16|
+|245   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_251 |    16|
+|246   |        \genblk1[4].adder_pipeline_inst  |adder_pipeline__parameterized6_240  |    12|
+|247   |          adder_inst1                    |adder_16bit_241                     |     2|
+|248   |          pipeline_a_int                 |pipeline__parameterized5_242        |    10|
+|249   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_243 |     2|
+|250   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_244 |     2|
+|251   |            \genblk1[2].pipeline_inst    |pipeline_single__parameterized0_245 |     2|
+|252   |            \genblk1[3].pipeline_inst    |pipeline_single__parameterized0_246 |     4|
+|253   |      pq_adder                           |adder__parameterized0               |   165|
+|254   |        \genblk1[0].adder_pipeline_inst  |adder_pipeline_215                  |    67|
+|255   |          adder_inst1                    |adder_16bit_232                     |    35|
+|256   |          pipeline_out                   |pipeline__parameterized1_233        |    32|
+|257   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_234 |    16|
+|258   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_235 |    16|
+|259   |        \genblk1[1].adder_pipeline_inst  |adder_pipeline__parameterized0_216  |    84|
+|260   |          adder_inst1                    |adder_16bit_225                     |    17|
+|261   |          pipeline_a_int                 |pipeline__parameterized2_226        |    35|
+|262   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_231 |    35|
+|263   |          pipeline_b_int                 |pipeline__parameterized2_227        |    16|
+|264   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_230 |    16|
+|265   |          pipeline_out                   |pipeline__parameterized2_228        |    16|
+|266   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_229 |    16|
+|267   |        \genblk1[2].adder_pipeline_inst  |adder_pipeline__parameterized1_217  |    14|
+|268   |          adder_inst1                    |adder_16bit_218                     |     3|
+|269   |          pipeline_a_int                 |pipeline__parameterized1_219        |     7|
+|270   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_223 |     2|
+|271   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_224 |     5|
+|272   |          pipeline_b_int                 |pipeline__parameterized1_220        |     4|
+|273   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_221 |     2|
+|274   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_222 |     2|
+|275   |      pq_pipe                            |pipeline__parameterized8            |   132|
+|276   |        \genblk1[4].pipeline_inst        |pipeline_single__parameterized3     |    66|
+|277   |        \genblk1[5].pipeline_inst        |pipeline_single__parameterized3_214 |    66|
+|278   |      t1_pipe                            |pipeline__parameterized7            |    90|
+|279   |        \genblk1[1].pipeline_inst        |pipeline_single__parameterized2     |    36|
+|280   |        \genblk1[2].pipeline_inst        |pipeline_single__parameterized2_213 |    54|
+|281   |      u_adder                            |adder__parameterized0_194           |   158|
+|282   |        \genblk1[0].adder_pipeline_inst  |adder_pipeline                      |    49|
+|283   |          adder_inst1                    |adder_16bit_209                     |    17|
+|284   |          pipeline_out                   |pipeline__parameterized1_210        |    32|
+|285   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_211 |    16|
+|286   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_212 |    16|
+|287   |        \genblk1[1].adder_pipeline_inst  |adder_pipeline__parameterized0      |    84|
+|288   |          adder_inst1                    |adder_16bit_202                     |    17|
+|289   |          pipeline_a_int                 |pipeline__parameterized2_203        |    35|
+|290   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_208 |    35|
+|291   |          pipeline_b_int                 |pipeline__parameterized2_204        |    16|
+|292   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_207 |    16|
+|293   |          pipeline_out                   |pipeline__parameterized2_205        |    16|
+|294   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_206 |    16|
+|295   |        \genblk1[2].adder_pipeline_inst  |adder_pipeline__parameterized1      |    25|
+|296   |          adder_inst1                    |adder_16bit_195                     |     4|
+|297   |          pipeline_a_int                 |pipeline__parameterized1_196        |    13|
+|298   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_200 |     4|
+|299   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_201 |     9|
+|300   |          pipeline_b_int                 |pipeline__parameterized1_197        |     8|
+|301   |            \genblk1[0].pipeline_inst    |pipeline_single__parameterized0_198 |     4|
+|302   |            \genblk1[1].pipeline_inst    |pipeline_single__parameterized0_199 |     4|
+|303   |    oO_adder                             |adder__parameterized2               |  1838|
+|304   |      \genblk1[0].adder_pipeline_inst    |adder_pipeline__parameterized7      |   218|
+|305   |        adder_inst1                      |adder_16bit_184                     |    16|
+|306   |        pipeline_out                     |pipeline__parameterized11_185       |   202|
+|307   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_186 |    16|
+|308   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_187 |    16|
+|309   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_188 |    16|
+|310   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_189 |    16|
+|311   |          \genblk1[4].pipeline_inst      |pipeline_single__parameterized0_190 |    16|
+|312   |          \genblk1[5].pipeline_inst      |pipeline_single__parameterized0_191 |    16|
+|313   |          \genblk1[6].pipeline_inst      |pipeline_single__parameterized0_192 |   106|
+|314   |      \genblk1[1].adder_pipeline_inst    |adder_pipeline__parameterized8      |   216|
+|315   |        adder_inst1                      |adder_16bit_174                     |    16|
+|316   |        pipeline_a_int                   |pipeline__parameterized2_175        |    16|
+|317   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_183 |    16|
+|318   |        pipeline_out                     |pipeline__parameterized12_176       |   184|
+|319   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_177 |    16|
+|320   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_178 |    16|
+|321   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_179 |    16|
+|322   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_180 |    16|
+|323   |          \genblk1[4].pipeline_inst      |pipeline_single__parameterized0_181 |    16|
+|324   |          \genblk1[5].pipeline_inst      |pipeline_single__parameterized0_182 |   104|
+|325   |      \genblk1[2].adder_pipeline_inst    |adder_pipeline__parameterized9      |   267|
+|326   |        adder_inst1                      |adder_16bit_161                     |    35|
+|327   |        pipeline_a_int                   |pipeline__parameterized1_162        |    32|
+|328   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_172 |    16|
+|329   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_173 |    16|
+|330   |        pipeline_b_int                   |pipeline__parameterized1_163        |    32|
+|331   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_170 |    16|
+|332   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_171 |    16|
+|333   |        pipeline_out                     |pipeline__parameterized13_164       |   168|
+|334   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_165 |    16|
+|335   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_166 |    16|
+|336   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_167 |    16|
+|337   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_168 |    16|
+|338   |          \genblk1[4].pipeline_inst      |pipeline_single__parameterized0_169 |   104|
+|339   |      \genblk1[3].adder_pipeline_inst    |adder_pipeline__parameterized10     |   283|
+|340   |        adder_inst1                      |adder_16bit_147                     |    36|
+|341   |        pipeline_a_int                   |pipeline__parameterized6_148        |    48|
+|342   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_158 |    16|
+|343   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_159 |    16|
+|344   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_160 |    16|
+|345   |        pipeline_b_int                   |pipeline__parameterized6_149        |    48|
+|346   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_155 |    16|
+|347   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_156 |    16|
+|348   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_157 |    16|
+|349   |        pipeline_out                     |pipeline__parameterized5_150        |   151|
+|350   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_151 |    16|
+|351   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_152 |    16|
+|352   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_153 |    16|
+|353   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_154 |   103|
+|354   |      \genblk1[4].adder_pipeline_inst    |adder_pipeline__parameterized11     |   241|
+|355   |        adder_inst1                      |adder_16bit_132                     |    36|
+|356   |        pipeline_a_int                   |pipeline__parameterized5_133        |    64|
+|357   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_143 |    16|
+|358   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_144 |    16|
+|359   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_145 |    16|
+|360   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_146 |    16|
+|361   |        pipeline_b_int                   |pipeline__parameterized5_134        |    64|
+|362   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_139 |    16|
+|363   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_140 |    16|
+|364   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_141 |    16|
+|365   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_142 |    16|
+|366   |        pipeline_out                     |pipeline__parameterized6_135        |    77|
+|367   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_136 |    16|
+|368   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_137 |    16|
+|369   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_138 |    45|
+|370   |      \genblk1[5].adder_pipeline_inst    |adder_pipeline__parameterized12     |   257|
+|371   |        adder_inst1                      |adder_16bit_117                     |    36|
+|372   |        pipeline_a_int                   |pipeline__parameterized13           |    80|
+|373   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_127 |    16|
+|374   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_128 |    16|
+|375   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_129 |    16|
+|376   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_130 |    16|
+|377   |          \genblk1[4].pipeline_inst      |pipeline_single__parameterized0_131 |    16|
+|378   |        pipeline_b_int                   |pipeline__parameterized13_118       |    80|
+|379   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_122 |    16|
+|380   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_123 |    16|
+|381   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_124 |    16|
+|382   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_125 |    16|
+|383   |          \genblk1[4].pipeline_inst      |pipeline_single__parameterized0_126 |    16|
+|384   |        pipeline_out                     |pipeline__parameterized1_119        |    61|
+|385   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_120 |    16|
+|386   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_121 |    45|
+|387   |      \genblk1[6].adder_pipeline_inst    |adder_pipeline__parameterized13     |   174|
+|388   |        adder_inst1                      |adder_16bit_101                     |    22|
+|389   |        pipeline_a_int                   |pipeline__parameterized12           |    96|
+|390   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_111 |    16|
+|391   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_112 |    16|
+|392   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_113 |    16|
+|393   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_114 |    16|
+|394   |          \genblk1[4].pipeline_inst      |pipeline_single__parameterized0_115 |    16|
+|395   |          \genblk1[5].pipeline_inst      |pipeline_single__parameterized0_116 |    16|
+|396   |        pipeline_b_int                   |pipeline__parameterized12_102       |    12|
+|397   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_105 |     2|
+|398   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_106 |     2|
+|399   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_107 |     2|
+|400   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_108 |     2|
+|401   |          \genblk1[4].pipeline_inst      |pipeline_single__parameterized0_109 |     2|
+|402   |          \genblk1[5].pipeline_inst      |pipeline_single__parameterized0_110 |     2|
+|403   |        pipeline_out                     |pipeline__parameterized2_103        |    44|
+|404   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_104 |    44|
+|405   |      \genblk1[7].adder_pipeline_inst    |adder_pipeline__parameterized14     |   157|
+|406   |        adder_inst1                      |adder_16bit_93                      |    45|
+|407   |        pipeline_a_int                   |pipeline__parameterized11           |   112|
+|408   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_94  |    16|
+|409   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_95  |    16|
+|410   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_96  |    16|
+|411   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_97  |    16|
+|412   |          \genblk1[4].pipeline_inst      |pipeline_single__parameterized0_98  |    16|
+|413   |          \genblk1[5].pipeline_inst      |pipeline_single__parameterized0_99  |    16|
+|414   |          \genblk1[6].pipeline_inst      |pipeline_single__parameterized0_100 |    16|
+|415   |    pq_adder                             |adder__parameterized1               |   478|
+|416   |      \genblk1[0].adder_pipeline_inst    |adder_pipeline__parameterized2_51   |    81|
+|417   |        adder_inst1                      |adder_16bit_87                      |    17|
+|418   |        pipeline_out                     |pipeline__parameterized5_88         |    64|
+|419   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_89  |    16|
+|420   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_90  |    16|
+|421   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_91  |    16|
+|422   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_92  |    16|
+|423   |      \genblk1[1].adder_pipeline_inst    |adder_pipeline__parameterized3_52   |   116|
+|424   |        adder_inst1                      |adder_16bit_78                      |    17|
+|425   |        pipeline_a_int                   |pipeline__parameterized2_79         |    35|
+|426   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_86  |    35|
+|427   |        pipeline_b_int                   |pipeline__parameterized2_80         |    16|
+|428   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_85  |    16|
+|429   |        pipeline_out                     |pipeline__parameterized6_81         |    48|
+|430   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_82  |    16|
+|431   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_83  |    16|
+|432   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_84  |    16|
+|433   |      \genblk1[2].adder_pipeline_inst    |adder_pipeline__parameterized4_53   |   132|
+|434   |        adder_inst1                      |adder_16bit_68                      |    17|
+|435   |        pipeline_a_int                   |pipeline__parameterized1_69         |    51|
+|436   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_76  |    16|
+|437   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_77  |    35|
+|438   |        pipeline_b_int                   |pipeline__parameterized1_70         |    32|
+|439   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_74  |    16|
+|440   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_75  |    16|
+|441   |        pipeline_out                     |pipeline__parameterized1_71         |    32|
+|442   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_72  |    16|
+|443   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_73  |    16|
+|444   |      \genblk1[3].adder_pipeline_inst    |adder_pipeline__parameterized5_54   |   148|
+|445   |        adder_inst1                      |adder_16bit_57                      |    17|
+|446   |        pipeline_a_int                   |pipeline__parameterized6_58         |    67|
+|447   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_65  |    16|
+|448   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_66  |    16|
+|449   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_67  |    35|
+|450   |        pipeline_b_int                   |pipeline__parameterized6_59         |    48|
+|451   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_62  |    16|
+|452   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_63  |    16|
+|453   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_64  |    16|
+|454   |        pipeline_out                     |pipeline__parameterized2_60         |    16|
+|455   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_61  |    16|
+|456   |      \genblk1[4].adder_pipeline_inst    |adder_pipeline__parameterized6_55   |     1|
+|457   |        adder_inst1                      |adder_16bit_56                      |     1|
+|458   |    pq_pipe                              |pipeline__parameterized10           |   240|
+|459   |      \genblk1[8].pipeline_inst          |pipeline_single__parameterized5     |   112|
+|460   |      \genblk1[9].pipeline_inst          |pipeline_single__parameterized5_50  |   128|
+|461   |    r_adder                              |adder                               |   121|
+|462   |      add1                               |adder_16bit_48                      |    39|
+|463   |      add2                               |adder_16bit_49                      |    32|
+|464   |    s_adder                              |adder_2                             |   119|
+|465   |      add1                               |adder_16bit_46                      |    39|
+|466   |      add2                               |adder_16bit_47                      |    32|
+|467   |    t1_pipe                              |pipeline__parameterized9            |   150|
+|468   |      \genblk1[3].pipeline_inst          |pipeline_single__parameterized4     |    66|
+|469   |      \genblk1[4].pipeline_inst          |pipeline_single__parameterized4_45  |    84|
+|470   |    u_adder                              |adder__parameterized1_3             |   498|
+|471   |      \genblk1[0].adder_pipeline_inst    |adder_pipeline__parameterized2      |    81|
+|472   |        adder_inst1                      |adder_16bit_39                      |    17|
+|473   |        pipeline_out                     |pipeline__parameterized5_40         |    64|
+|474   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_41  |    16|
+|475   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_42  |    16|
+|476   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_43  |    16|
+|477   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_44  |    16|
+|478   |      \genblk1[1].adder_pipeline_inst    |adder_pipeline__parameterized3      |   116|
+|479   |        adder_inst1                      |adder_16bit_30                      |    17|
+|480   |        pipeline_a_int                   |pipeline__parameterized2_31         |    35|
+|481   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_38  |    35|
+|482   |        pipeline_b_int                   |pipeline__parameterized2_32         |    16|
+|483   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_37  |    16|
+|484   |        pipeline_out                     |pipeline__parameterized6_33         |    48|
+|485   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_34  |    16|
+|486   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_35  |    16|
+|487   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_36  |    16|
+|488   |      \genblk1[2].adder_pipeline_inst    |adder_pipeline__parameterized4      |   132|
+|489   |        adder_inst1                      |adder_16bit_21                      |    17|
+|490   |        pipeline_a_int                   |pipeline__parameterized1            |    51|
+|491   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_28  |    16|
+|492   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_29  |    35|
+|493   |        pipeline_b_int                   |pipeline__parameterized1_22         |    32|
+|494   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_26  |    16|
+|495   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_27  |    16|
+|496   |        pipeline_out                     |pipeline__parameterized1_23         |    32|
+|497   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_24  |    16|
+|498   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_25  |    16|
+|499   |      \genblk1[3].adder_pipeline_inst    |adder_pipeline__parameterized5      |   148|
+|500   |        adder_inst1                      |adder_16bit_12                      |    17|
+|501   |        pipeline_a_int                   |pipeline__parameterized6            |    67|
+|502   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_18  |    16|
+|503   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_19  |    16|
+|504   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_20  |    35|
+|505   |        pipeline_b_int                   |pipeline__parameterized6_13         |    48|
+|506   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_15  |    16|
+|507   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_16  |    16|
+|508   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_17  |    16|
+|509   |        pipeline_out                     |pipeline__parameterized2            |    16|
+|510   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_14  |    16|
+|511   |      \genblk1[4].adder_pipeline_inst    |adder_pipeline__parameterized6      |    21|
+|512   |        adder_inst1                      |adder_16bit                         |     2|
+|513   |        pipeline_a_int                   |pipeline__parameterized5            |    11|
+|514   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0_8   |     2|
+|515   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_9   |     2|
+|516   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_10  |     2|
+|517   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_11  |     5|
+|518   |        pipeline_b_int                   |pipeline__parameterized5_4          |     8|
+|519   |          \genblk1[0].pipeline_inst      |pipeline_single__parameterized0     |     2|
+|520   |          \genblk1[1].pipeline_inst      |pipeline_single__parameterized0_5   |     2|
+|521   |          \genblk1[2].pipeline_inst      |pipeline_single__parameterized0_6   |     2|
+|522   |          \genblk1[3].pipeline_inst      |pipeline_single__parameterized0_7   |     2|
++------+-----------------------------------------+------------------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:31 ; elapsed = 00:00:37 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2798 ; free virtual = 217145
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2615.839; parent = 2407.923; children = 208.248
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4203.625; parent = 3236.656; children = 966.969
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:50 ; elapsed = 00:01:00 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9441 ; free virtual = 214305
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2804.726; parent = 2598.774; children = 206.191
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4371.578; parent = 3392.805; children = 978.773
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 6 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:31 ; elapsed = 00:00:37 . Memory (MB): peak = 3236.652 ; gain = 1519.609 ; free physical = 2805 ; free virtual = 217152
-Synthesis Optimization Complete : Time (s): cpu = 00:00:31 ; elapsed = 00:00:37 . Memory (MB): peak = 3236.660 ; gain = 1519.609 ; free physical = 2815 ; free virtual = 217162
+Synthesis finished with 0 errors, 0 critical warnings and 32 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:50 ; elapsed = 00:01:00 . Memory (MB): peak = 3392.801 ; gain = 1676.070 ; free physical = 9446 ; free virtual = 214310
+Synthesis Optimization Complete : Time (s): cpu = 00:00:50 ; elapsed = 00:01:00 . Memory (MB): peak = 3392.809 ; gain = 1676.070 ; free physical = 9556 ; free virtual = 214420
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3236.660 ; gain = 0.000 ; free physical = 2902 ; free virtual = 217249
-INFO: [Netlist 29-17] Analyzing 491 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.11 . Memory (MB): peak = 3392.809 ; gain = 0.000 ; free physical = 9541 ; free virtual = 214405
+INFO: [Netlist 29-17] Analyzing 1073 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3355.332 ; gain = 0.000 ; free physical = 2794 ; free virtual = 217144
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3466.605 ; gain = 0.000 ; free physical = 9440 ; free virtual = 214304
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 402 instances were transformed.
+  A total of 787 instances were transformed.
   BUFG => BUFGCE: 1 instance 
-  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 12 instances
-  IBUF => IBUF (IBUFCTRL, INBUF): 389 instances
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 13 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 773 instances
 
-Synth Design complete, checksum: d8160a2a
+Synth Design complete, checksum: 32388806
 INFO: [Common 17-83] Releasing license: Synthesis
-29 Infos, 6 Warnings, 0 Critical Warnings and 0 Errors encountered.
+123 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:37 ; elapsed = 00:00:42 . Memory (MB): peak = 3355.332 ; gain = 1644.227 ; free physical = 2993 ; free virtual = 217343
-INFO: [Common 17-1381] The checkpoint '/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1/mont_to_fe.dcp' has been generated.
-INFO: [runtcl-4] Executing : report_utilization -file mont_to_fe_utilization_synth.rpt -pb mont_to_fe_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Fri Jul 28 12:12:46 2023...
+synth_design: Time (s): cpu = 00:00:57 ; elapsed = 00:01:05 . Memory (MB): peak = 3466.605 ; gain = 1753.844 ; free physical = 9654 ; free virtual = 214518
+INFO: [Common 17-1381] The checkpoint '/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_ws.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file mont_mult384_ws_utilization_synth.rpt -pb mont_mult384_ws_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Aug  1 12:54:11 2023...

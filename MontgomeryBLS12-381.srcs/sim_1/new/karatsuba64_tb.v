@@ -9,13 +9,13 @@ parameter CLK_PERIOD = 10;
 logic   ap_clk, ap_rst, ap_start;
 logic   [wI-1:0]    iX;
 logic   [wI-1:0]    iY;
-logic   ap_idle, ap_done;
+logic   ap_done;
 logic   [wO-1:0]    oO;
 
 logic   [wI-1:0]    iX, iY;
 logic   [wO-1:0]    oO_ref;
 logic   [wO-1:0]    oO;
-assign  #(CLK_PERIOD * 6) oO_ref = iX * iY; //we add a delay to compare real and expected value
+assign  #(CLK_PERIOD * 32) oO_ref = iX * iY; //we add a delay to compare real and expected value
                                              // this does not work properly if start/ready signals are not active all time
                                              //but for initial testing of correct output is enough
 

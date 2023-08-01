@@ -2,6 +2,7 @@
  
 //this is based on the mont_mult384_ws module modifed in order to accept only one input
 //which will be converted from Montgomery form to Field Element
+(* use_dsp = "no" *)
 module mont_to_fe(
         input  ap_clk, ap_rst, 
         input  ap_ce, ap_start, ap_continue,
@@ -51,9 +52,22 @@ module mont_to_fe(
                     limb_result);
     //wire [127:0] limb_expected; assign limb_expected = limb_a * limb_b;
     
-    //use pre-adder to not waster another cycle
-    wire [64:0] carry;
-    assign carry = temp[i_plus_k] + carry_next;
+    wire [128:0] carry;
+    //assign carry = temp[i_plus_k] + carry_next;
+    
+    carry_save_adder#(.WIDTH(128)) csa(
+                    limb_result,
+                    {{64{1'b0}},temp[i_plus_k]},
+                    {{64{1'b0}},carry_next},
+                    carry
+    );
+    
+    wire [64:0] last_carry;
+    carry_lookahead_adder#(.WIDTH(64)) cla(
+                    temp[i_plus_6],
+                    carry_next,
+                    last_carry
+    );
       
     always@(posedge ap_clk) begin
         if(ap_rst) begin
@@ -75,10 +89,18 @@ module mont_to_fe(
                     counter_j <= 0;
                     counter_k <= 0;
                     karat_start <= 0;
-                    for(i=0; i<6; i=i+1) begin
-                        temp[i] <= a >> (i << 6);
-                        temp[i+6] <= 0;
-                    end                 
+                    temp[0] <= a[63:0];
+                    temp[1] <= a[127:64];
+                    temp[2] <= a[191:128];
+                    temp[3] <= a[255:192];
+                    temp[4] <= a[319:256];
+                    temp[5] <= a[383:320];
+                    temp[6] <= 0;
+                    temp[7] <= 0;
+                    temp[8] <= 0;
+                    temp[9] <= 0;
+                    temp[10] <= 0;
+                    temp[11] <= 0;                 
                 end
             
                 LOOP_1: begin //loop 1 is replaced by m computation for Montogomery to Field conversion
@@ -116,7 +138,7 @@ module mont_to_fe(
                         
                         //wait for results to be outputed one by one 
                         if(karat_done) begin
-                            {carry_next, temp[i_plus_k]} <= limb_result + carry;
+                            {carry_next, temp[i_plus_k]} <= carry;
                             counter_k <= counter_k + 1'b1;
                         end 
                         else begin
@@ -130,7 +152,7 @@ module mont_to_fe(
                         counter_k <= 0;
                         counter_i <= counter_i + 1'b1;
                         carry_next <= 0;
-                        temp[i_plus_6] <= temp[i_plus_6] + carry_next;
+                        temp[i_plus_6] <= last_carry;
                     end 
                 end
               

@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 //TESTBENCH FOR MONTGOMERY MULTIPLIER
 module mont_mult384_ws_tb();
     
