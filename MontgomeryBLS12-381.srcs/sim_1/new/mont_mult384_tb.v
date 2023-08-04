@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 //TESTBENCH FOR MONTGOMERY MULTIPLIER
-module mont_mult384_ws_tb();
+module mont_mult384_tb();
     
 parameter CLK_PERIOD = 10;
 
@@ -29,10 +29,10 @@ initial begin
         
 end
 
-mont_mult384_ws DUT(ap_clk, ap_rst, 
-                    ap_ce, ap_start, ap_continue,
-                    iX, iY,
-                    ap_idle, ap_done, ap_ready,
-                    oO, oO_valid);
+mont_mult384 DUT(ap_clk, ap_rst, 
+                 ap_ce, ap_start, ap_continue,
+                 iX, iY,
+                 ap_idle, ap_done, ap_ready,
+                 oO, oO_valid);
 
 endmodule

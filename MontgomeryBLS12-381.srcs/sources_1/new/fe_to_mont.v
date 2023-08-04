@@ -1,8 +1,7 @@
 `timescale 100ps/100ps
  
-//this is based on the mont_mult384_ws module modifed in order to accept only one input
+//this is based on the mont_mult384 module modifed in order to accept only one input
 //which will be converted from Montgomery form to Field Element
-(* use_dsp = "yes" *)
 module fe_to_mont(
         input  ap_clk, ap_rst, 
         input  ap_ce, ap_start, ap_continue,
@@ -19,27 +18,27 @@ module fe_to_mont(
     
     //FSM states
     localparam [2:0] 
-        START = 4'b0000,
-        LOOP_1 = 4'b0001,
-        N_PRIME_STEP = 4'b0010,
-        LOOP_2 = 4'b0011,
-        FINAL_REDUCTION = 4'b0100;
+        START = 3'b000,
+        LOOP_1 = 3'b001,
+        N_PRIME_STEP = 3'b010,
+        LOOP_2 = 3'b011,
+        FINAL_REDUCTION = 3'b100;
         
     reg [63:0] temp [11:0]; //reg memory that holds the full montogmery result
     reg [383:0] areg;
     reg [63:0] carry_next = 0;
-    reg [3:0] current_state;
-    reg [3:0] counter_i = 0; //reg used for main loop counting
-    reg [3:0] counter_j = 0; //reg used for input loop counting
-    reg [3:0] counter_k = 0; //reg used for output loop counting
+    reg [2:0] current_state;
+    reg [2:0] counter_i = 0; //reg used for main loop counting
+    reg [2:0] counter_j = 0; //reg used for input loop counting
+    reg [2:0] counter_k = 0; //reg used for output loop counting
     reg [63:0] m; //reg that holds N_prime multiplication
     integer i=0;
     
     //comb logic for calculating temp mem address
-    wire [4:0] i_plus_k; assign i_plus_k = counter_i + counter_k;
-    wire [4:0] i_plus_6; assign i_plus_6 = counter_i + 4'h6;
-    wire [9:0] i_shift_64; assign i_shift_64 = counter_i << 6;
-    wire [9:0] j_shift_64; assign j_shift_64 = counter_j << 6;
+    wire [3:0] i_plus_k; assign i_plus_k = counter_i + counter_k;
+    wire [3:0] i_plus_6; assign i_plus_6 = counter_i + 4'h6;
+    wire [8:0] i_shift_64; assign i_shift_64 = counter_i << 6;
+    wire [8:0] j_shift_64; assign j_shift_64 = counter_j << 6;
     
     //will use only one karatsuba multiplier to process each word serial
     reg karat_start;
@@ -52,24 +51,9 @@ module fe_to_mont(
                     limb_a, limb_b, 
                     karat_done,
                     limb_result);
-    //wire [127:0] limb_expected; assign limb_expected = limb_a * limb_b;
     
-    wire [128:0] carry;
-    //assign carry = temp[i_plus_k] + carry_next;
-    
-    carry_save_adder#(.WIDTH(128)) csa(
-                    limb_result,
-                    {{64{1'b0}},temp[i_plus_k]},
-                    {{64{1'b0}},carry_next},
-                    carry
-    );
-    
-    wire [64:0] last_carry;
-    carry_lookahead_adder#(.WIDTH(64)) cla(
-                    temp[i_plus_6],
-                    carry_next,
-                    last_carry
-    );
+    wire [64:0] carry;
+    assign carry = temp[i_plus_k] + carry_next;
       
     always@(posedge ap_clk) begin
         if(ap_rst) begin
@@ -102,19 +86,19 @@ module fe_to_mont(
                         current_state <= FINAL_REDUCTION;
                     else begin 
                     
-                        karat_start <= (counter_j < 4'h6) | (counter_k == 4'h1); 
+                        karat_start <= (counter_j < 3'h6) | (counter_k == 3'h1); 
                         //here we run with two parallel counters
                         //first pushes all inputs
-                        if(counter_j < 4'h6) begin //push all words one by one into the pipeline
+                        if(counter_j < 3'h6) begin //push all words one by one into the pipeline
                             limb_a <= areg >> j_shift_64;
                             limb_b <= R2 >> i_shift_64;
                             counter_j <= counter_j + 1'b1;
                         end
                         
                         //second reads back all outputs in advance
-                        if(counter_k < 4'h6) begin
+                        if(counter_k < 3'h6) begin
                             if(karat_done) begin
-                                {carry_next, temp[i_plus_k]} <= carry;
+                                {carry_next, temp[i_plus_k]} <= limb_result + carry;
                                 counter_k <= counter_k + 1'b1;
                             end 
                             else begin
@@ -124,7 +108,7 @@ module fe_to_mont(
                             
                             //send inputs for computing m in advance
                             //when we have temp[i] prepared
-                            if(counter_k == 4'h1) begin
+                            if(counter_k == 3'h1) begin
                                 limb_a <= temp[counter_i];
                                 limb_b <= N_prime;
                             end
@@ -136,7 +120,7 @@ module fe_to_mont(
                             counter_j <= 0;
                             counter_k <= 0;
                             carry_next <= 0;
-                            temp[i_plus_6] <= last_carry;
+                            temp[i_plus_6] <= temp[i_plus_6] + carry_next;
                         end
                     end
                 end
@@ -153,10 +137,10 @@ module fe_to_mont(
             
                 
                 LOOP_2: begin //this is the second inner loop of the algorithm
-                    if(counter_k < 4'h6) begin
+                    if(counter_k < 3'h6) begin
                         karat_start <= (counter_j < 4'h6); 
                         
-                        if(counter_j < 4'h6) begin //push all words one by one into the pipeline
+                        if(counter_j < 3'h6) begin //push all words one by one into the pipeline
                             limb_a <= m;
                             limb_b <= N >> j_shift_64;
                             counter_j <= counter_j + 1'b1;
@@ -164,7 +148,7 @@ module fe_to_mont(
                         
                         //wait for results to be outputed one by one 
                         if(karat_done) begin
-                            {carry_next, temp[i_plus_k]} <= carry;
+                            {carry_next, temp[i_plus_k]} <= limb_result + carry;
                             counter_k <= counter_k + 1'b1;
                         end 
                         else begin
@@ -178,7 +162,7 @@ module fe_to_mont(
                         counter_k <= 0;
                         counter_i <= counter_i + 1'b1;
                         carry_next <= 0;
-                        temp[i_plus_6] <= last_carry;
+                        temp[i_plus_6] <= temp[i_plus_6] + carry_next;
                     end 
                 end
               

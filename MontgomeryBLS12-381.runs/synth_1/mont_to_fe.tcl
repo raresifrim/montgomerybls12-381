@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_ws.tcl"
+  variable script "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1/mont_to_fe.tcl"
   variable category "vivado_synth"
 }
 
@@ -70,10 +70,6 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param power.BramSDPPropagationFix 1
-set_param power.enableCarry8RouteBelPower 1
-set_param power.enableUnconnectedCarry8PinPower 1
-set_param power.enableLutRouteBelPower 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xcu55n-fsvh2892-2L-e
 
@@ -89,13 +85,9 @@ set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_verilog -library xil_defaultlib {
-  /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/adder.v
-  /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/carry_lookahead_adder.v
-  /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sim_1/new/carry_save_adder.v
-  /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/full_adder.v
   /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v
   /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v
-  /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384.v
+  /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe.v
 }
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -112,7 +104,7 @@ read_checkpoint -auto_incremental -incremental /home/rares_ifrim/Vivado/Montgome
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
-synth_design -top mont_mult384_ws -part xcu55n-fsvh2892-2L-e
+synth_design -top mont_to_fe -part xcu55n-fsvh2892-2L-e
 OPTRACE "synth_design" END { }
 if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
  send_msg_id runtcl-6 info "Synthesis results are not added to the cache due to CRITICAL_WARNING"
@@ -122,10 +114,10 @@ if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
 OPTRACE "write_checkpoint" START { CHECKPOINT }
 # disable binary constraint mode for synth run checkpoints
 set_param constraints.enableBinaryConstraints false
-write_checkpoint -force -noxdef mont_mult384_ws.dcp
+write_checkpoint -force -noxdef mont_to_fe.dcp
 OPTRACE "write_checkpoint" END { }
 OPTRACE "synth reports" START { REPORT }
-create_report "synth_1_synth_report_utilization_0" "report_utilization -file mont_mult384_ws_utilization_synth.rpt -pb mont_mult384_ws_utilization_synth.pb"
+create_report "synth_1_synth_report_utilization_0" "report_utilization -file mont_to_fe_utilization_synth.rpt -pb mont_to_fe_utilization_synth.pb"
 OPTRACE "synth reports" END { }
 file delete __synthesis_is_running__
 close [open __synthesis_is_complete__ w]

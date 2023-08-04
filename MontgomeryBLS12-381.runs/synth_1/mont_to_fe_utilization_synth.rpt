@@ -1,14 +1,14 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
--------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
-| Date         : Tue Aug  1 12:54:09 2023
+| Date         : Fri Aug  4 14:15:03 2023
 | Host         : hacchead running 64-bit Ubuntu 20.04.5 LTS
-| Command      : report_utilization -file mont_mult384_ws_utilization_synth.rpt -pb mont_mult384_ws_utilization_synth.pb
-| Design       : mont_mult384_ws
+| Command      : report_utilization -file mont_to_fe_utilization_synth.rpt -pb mont_to_fe_utilization_synth.pb
+| Design       : mont_to_fe
 | Device       : xcu55n-fsvh2892-2L-e
 | Speed File   : -2L
 | Design State : Synthesized
--------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------
 
 Utilization Design Information
 
@@ -36,17 +36,17 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| CLB LUTs*                  | 2909 |     0 |          0 |    871680 |  0.33 |
-|   LUT as Logic             | 2605 |     0 |          0 |    871680 |  0.30 |
-|   LUT as Memory            |  304 |     0 |          0 |    403200 |  0.08 |
+| CLB LUTs*                  | 1740 |     0 |          0 |    871680 |  0.20 |
+|   LUT as Logic             | 1644 |     0 |          0 |    871680 |  0.19 |
+|   LUT as Memory            |   96 |     0 |          0 |    403200 |  0.02 |
 |     LUT as Distributed RAM |    0 |     0 |            |           |       |
-|     LUT as Shift Register  |  304 |     0 |            |           |       |
-| CLB Registers              | 7511 |     0 |          0 |   1743360 |  0.43 |
-|   Register as Flip Flop    | 7511 |     0 |          0 |   1743360 |  0.43 |
+|     LUT as Shift Register  |   96 |     0 |            |           |       |
+| CLB Registers              | 2224 |     0 |          0 |   1743360 |  0.13 |
+|   Register as Flip Flop    | 2224 |     0 |          0 |   1743360 |  0.13 |
 |   Register as Latch        |    0 |     0 |          0 |   1743360 |  0.00 |
-| CARRY8                     |  143 |     0 |          0 |    108960 |  0.13 |
-| F7 Muxes                   |  132 |     0 |          0 |    435840 |  0.03 |
-| F8 Muxes                   |   11 |     0 |          0 |    217920 | <0.01 |
+| CARRY8                     |   65 |     0 |          0 |    108960 |  0.06 |
+| F7 Muxes                   |  128 |     0 |          0 |    435840 |  0.03 |
+| F8 Muxes                   |    0 |     0 |          0 |    217920 |  0.00 |
 | F9 Muxes                   |    0 |     0 |          0 |    108960 |  0.00 |
 +----------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
@@ -67,8 +67,8 @@ Warning! LUT value is adjusted to account for LUT combining.
 | 0     |          Yes |           - |            - |
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
-| 19    |          Yes |         Set |            - |
-| 7492  |          Yes |       Reset |            - |
+| 8     |          Yes |         Set |            - |
+| 2216  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -92,8 +92,8 @@ Warning! LUT value is adjusted to account for LUT combining.
 +----------------+------+-------+------------+-----------+-------+
 |    Site Type   | Used | Fixed | Prohibited | Available | Util% |
 +----------------+------+-------+------------+-----------+-------+
-| DSPs           |   13 |     0 |          0 |      5952 |  0.22 |
-|   DSP48E2 only |   13 |       |            |           |       |
+| DSPs           |   25 |     0 |          0 |      5952 |  0.42 |
+|   DSP48E2 only |   25 |       |            |           |       |
 +----------------+------+-------+------------+-----------+-------+
 
 
@@ -103,7 +103,7 @@ Warning! LUT value is adjusted to account for LUT combining.
 +------------+------+-------+------------+-----------+--------+
 |  Site Type | Used | Fixed | Prohibited | Available |  Util% |
 +------------+------+-------+------------+-----------+--------+
-| Bonded IOB | 1161 |     0 |          0 |       416 | 279.09 |
+| Bonded IOB |  777 |     0 |          0 |       416 | 186.78 |
 +------------+------+-------+------------+-----------+--------+
 
 
@@ -167,23 +167,21 @@ Warning! LUT value is adjusted to account for LUT combining.
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     | 7492 |            Register |
-| LUT2     | 1055 |                 CLB |
-| LUT6     | 1009 |                 CLB |
-| INBUF    |  773 |                 I/O |
-| IBUFCTRL |  773 |              Others |
+| FDRE     | 2216 |            Register |
+| LUT2     |  654 |                 CLB |
+| LUT5     |  605 |                 CLB |
+| LUT6     |  539 |                 CLB |
+| INBUF    |  389 |                 I/O |
+| IBUFCTRL |  389 |              Others |
 | OBUF     |  388 |                 I/O |
-| LUT5     |  374 |                 CLB |
-| LUT3     |  344 |                 CLB |
-| SRL16E   |  303 |                 CLB |
-| LUT1     |  163 |                 CLB |
-| CARRY8   |  143 |                 CLB |
-| MUXF7    |  132 |                 CLB |
-| LUT4     |   75 |                 CLB |
-| FDSE     |   19 |            Register |
-| DSP48E2  |   13 |          Arithmetic |
-| MUXF8    |   11 |                 CLB |
-| SRLC32E  |    1 |                 CLB |
+| MUXF7    |  128 |                 CLB |
+| SRL16E   |   96 |                 CLB |
+| LUT4     |   86 |                 CLB |
+| CARRY8   |   65 |                 CLB |
+| DSP48E2  |   25 |          Arithmetic |
+| LUT3     |   10 |                 CLB |
+| FDSE     |    8 |            Register |
+| LUT1     |    3 |                 CLB |
 | BUFGCE   |    1 |               Clock |
 +----------+------+---------------------+
 
