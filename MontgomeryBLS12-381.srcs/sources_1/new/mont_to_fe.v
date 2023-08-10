@@ -1,8 +1,8 @@
 `timescale 100ps/100ps
  
-//this is based on the mont_mult384 module modifed in order to accept only one input
+//this is based on the mont_mult384_k64 module modifed in order to accept only one input
 //which will be converted from Montgomery form to Field Element
-module mont_to_fe(
+module mont_to_fe_k64(
         input  ap_clk, ap_rst, 
         input  ap_ce, ap_start, ap_continue,
         input  [383:0] a,

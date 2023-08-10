@@ -27,7 +27,10 @@ initial begin
         
 end
 
-mont_to_fe DUT(ap_clk, ap_rst, 
+//we can exchange here the DUT between:
+//-----mont_to_fe_k64
+//-----mont_to_fe_dsp24 
+mont_to_fe_dsp24 DUT(ap_clk, ap_rst, 
               ap_ce, ap_start, ap_continue,
               iX,
               ap_idle, ap_done, ap_ready,

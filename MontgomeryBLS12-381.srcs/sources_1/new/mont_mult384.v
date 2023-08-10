@@ -2,7 +2,11 @@
  
 //processes the 384bit inputs as 64bit words in a digit-serial manner
 //using a pipelined Karatsuba the FSM is sending a word each cycle and receives an output each cycle after the propation of the first input
-module mont_mult384(
+//this version uses the karatsuba64 module which uses DSPs for the 16x16 multiplication 
+//while the rest of the operations are optimized automatically by vivado to use either LUTs or DSPs
+//total latency is of 290 cycles and maximum frequency achieved with HLS wrapper is 340 MHz
+//can perform over 1.000.000 operations per second in a HLS design wrapper with interface to the host
+module mont_mult384_k64(
         input  ap_clk, ap_rst, 
         input  ap_ce, ap_start, ap_continue,
         input  [383:0] a, b,

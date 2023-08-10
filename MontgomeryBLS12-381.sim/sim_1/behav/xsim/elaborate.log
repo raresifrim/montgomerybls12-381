@@ -1,24 +1,90 @@
 Vivado Simulator v2022.2
 Copyright 1986-1999, 2001-2022 Xilinx, Inc. All Rights Reserved.
-Running: /tools/Xilinx/Vivado/2022.2/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot mont_mult384_tb_behav xil_defaultlib.mont_mult384_tb xil_defaultlib.glbl -log elaborate.log 
+Running: /tools/Xilinx/Vivado/2022.2/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot mont_to_fe_tb_behav xil_defaultlib.mont_to_fe_tb xil_defaultlib.glbl -log elaborate.log 
 Using 8 slave threads.
 Starting static elaboration
 Pass Through NonSizing Optimizer
-WARNING: [VRFC 10-3091] actual bit length 66 differs from formal bit length 68 for port 'oO' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v:63]
 Completed static elaboration
 Starting simulation data flow analysis
-WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v" Line 5. Module karatsuba32_default doesn't have a timescale but at least one module in design has a timescale.
-WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v" Line 5. Module karatsuba32_default doesn't have a timescale but at least one module in design has a timescale.
-WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v" Line 5. Module karatsuba32(wI=34) doesn't have a timescale but at least one module in design has a timescale.
-WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v" Line 5. Module karatsuba32_default doesn't have a timescale but at least one module in design has a timescale.
-WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v" Line 5. Module karatsuba32_default doesn't have a timescale but at least one module in design has a timescale.
-WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v" Line 5. Module karatsuba32(wI=34) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp24.v" Line 3. Module mont_to_fe_dsp24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 321. Module mult384x24_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 1. Module mult24x24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp24.v" Line 3. Module mont_to_fe_dsp24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 321. Module mult384x24_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 33. Module madd24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 289. Module add24 doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" Line 1. Module mult24x24 doesn't have a timescale but at least one module in design has a timescale.
 Completed simulation data flow analysis
 Time Resolution for simulation is 1ps
-Compiling module xil_defaultlib.karatsuba32_default
-Compiling module xil_defaultlib.karatsuba32(wI=34)
-Compiling module xil_defaultlib.karatsuba64_default
-Compiling module xil_defaultlib.mont_mult384
-Compiling module xil_defaultlib.mont_mult384_tb
+Compiling module unisims_ver.DSP48E2(CARRYINREG=0,CARRYINSELR...
+Compiling module unisims_ver.DSP48E2(A_INPUT="CASCADE",CARRYI...
+Compiling module xil_defaultlib.madd24
+Compiling module xil_defaultlib.add24
+Compiling module xil_defaultlib.mult384x24_default
+Compiling module xil_defaultlib.mult24x24
+Compiling module xil_defaultlib.mont_to_fe_dsp24
+Compiling module xil_defaultlib.mont_to_fe_tb
 Compiling module xil_defaultlib.glbl
-Built simulation snapshot mont_mult384_tb_behav
+Built simulation snapshot mont_to_fe_tb_behav

@@ -1,7 +1,0 @@
-Running: xsim.dir/karat32_mult_tb_behav/xsimk -simmode gui -wdb karat32_mult_tb_behav.wdb -simrunnum 0 -socket 44029
-Design successfully loaded
-Design Loading Memory Usage: 27772 KB (Peak: 27892 KB)
-Design Loading CPU Usage: 150 ms
-Simulation completed
-Simulation Memory Usage: 118480 KB (Peak: 167040 KB)
-Simulation CPU Usage: 160 ms

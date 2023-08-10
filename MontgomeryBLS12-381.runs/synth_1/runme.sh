@@ -36,4 +36,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log mont_to_fe.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_to_fe.tcl
+EAStep vivado -log mont_to_fe_dsp24.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_to_fe_dsp24.tcl
