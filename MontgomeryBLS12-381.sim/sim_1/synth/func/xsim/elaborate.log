@@ -1,0 +1,56 @@
+Vivado Simulator v2022.2
+Copyright 1986-1999, 2001-2022 Xilinx, Inc. All Rights Reserved.
+Running: /tools/Xilinx/Vivado/2022.2/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L secureip --snapshot mult64x64_tb_func_synth xil_defaultlib.mult64x64_tb xil_defaultlib.glbl -log elaborate.log 
+Using 8 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module unisims_ver.IBUF
+Compiling module unisims_ver.DSP48E2(CARRYINREG=0,CARRYINSELR...
+Compiling module unisims_ver.DSP48E2(A_INPUT="CASCADE",CARRYI...
+Compiling module unisims_ver.DSP48E2(B_INPUT="CASCADE",CARRYI...
+Compiling module unisims_ver.OBUF
+Compiling module unisims_ver.BUFGCE(CE_TYPE="ASYNC",SIM_DEVIC...
+Compiling module unisims_ver.FDRE_default
+Compiling module unisims_ver.SRL16E_default
+Compiling module xil_defaultlib.delay_line__parameterized6
+Compiling module xil_defaultlib.delay_line__parameterized9
+Compiling module xil_defaultlib.delay_line__parameterized10
+Compiling module xil_defaultlib.delay_line__parameterized12
+Compiling module xil_defaultlib.delay_line__parameterized13
+Compiling module xil_defaultlib.delay_line
+Compiling module xil_defaultlib.delay_line__parameterized0
+Compiling module xil_defaultlib.delay_line__parameterized1
+Compiling module xil_defaultlib.delay_line__parameterized2
+Compiling module xil_defaultlib.delay_line__parameterized4
+Compiling module xil_defaultlib.delay_line__parameterized5
+Compiling module xil_defaultlib.delay_line__parameterized7
+Compiling module xil_defaultlib.delay_line__parameterized8
+Compiling module xil_defaultlib.delay_line__parameterized9_0
+Compiling module xil_defaultlib.delay_line__parameterized11
+Compiling module xil_defaultlib.delay_line__parameterized14
+Compiling module xil_defaultlib.delay_line__parameterized15
+Compiling module xil_defaultlib.delay_line_1
+Compiling module xil_defaultlib.delay_line__parameterized1_2
+Compiling module xil_defaultlib.delay_line__parameterized2_3
+Compiling module xil_defaultlib.delay_line__parameterized3
+Compiling module xil_defaultlib.delay_line__parameterized4_4
+Compiling module xil_defaultlib.delay_line__parameterized5_5
+Compiling module xil_defaultlib.delay_line__parameterized16
+Compiling module xil_defaultlib.delay_line__parameterized4_6
+Compiling module xil_defaultlib.delay_line__parameterized1_7
+Compiling module xil_defaultlib.delay_line_8
+Compiling module xil_defaultlib.delay_line__parameterized14_9
+Compiling module xil_defaultlib.delay_line__parameterized9_10
+Compiling module xil_defaultlib.mult64x64
+Compiling module unisims_ver.GND
+Compiling module unisims_ver.DSP48E2(AMULTSEL="AD",CARRYINREG...
+Compiling module unisims_ver.DSP48E2(AMULTSEL="AD",B_INPUT="C...
+Compiling module xil_defaultlib.mult_gen_0
+Compiling module xil_defaultlib.mult64gold
+Compiling module xil_defaultlib.mult64x64_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot mult64x64_tb_func_synth

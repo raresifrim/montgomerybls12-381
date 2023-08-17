@@ -2,7 +2,7 @@
 //if we instantiated the main module directly for 32x32
 //it would be recursively called until last bit 
 //and we want the 16x16 multiplication to be implemented with DSPs directly
-(* use_dsp = "yes" *)
+//(* use_dsp = "yes" *)
 module karatsuba32 #(
     parameter wI = 32,
     parameter wO = 2 * wI

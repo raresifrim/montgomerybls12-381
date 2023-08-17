@@ -1,6 +1,6 @@
 
 *** Running vivado
-    with args -log mont_to_fe_dsp24.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_to_fe_dsp24.tcl
+    with args -log mont_mult384_dsp64.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_mult384_dsp64.tcl
 
 
 ****** Vivado v2022.2 (64-bit)
@@ -10,32 +10,269 @@
 
 Sourcing tcl script '/tools/Xilinx/Vivado/2022.2/scripts/Vivado_init.tcl'
 0 Beta devices matching pattern found, 0 enabled.
-enable_beta_device: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1694.137 ; gain = 91.000 ; free physical = 10989 ; free virtual = 213539
-source mont_to_fe_dsp24.tcl -notrace
+enable_beta_device: Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1694.391 ; gain = 92.023 ; free physical = 48022 ; free virtual = 213679
+source mont_mult384_dsp64.tcl -notrace
 Command: read_checkpoint -auto_incremental -incremental /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/utils_1/imports/synth_1/fe_to_mont.dcp
 INFO: [Vivado 12-5825] Read reference checkpoint from /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/utils_1/imports/synth_1/fe_to_mont.dcp for incremental synthesis
 INFO: [Vivado 12-7989] Please ensure there are no constraint changes
-Command: synth_design -top mont_to_fe_dsp24 -part xcu55n-fsvh2892-2L-e
+Command: synth_design -top mont_mult384_dsp64 -part xcu55n-fsvh2892-2L-e
 Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xcu55n'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcu55n'
 INFO: [Vivado_Tcl 4-1810] synth_design options have changed between reference and incremental; A full resynthesis will be run
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 2724541
+INFO: [Synth 8-7075] Helper process launched with PID 2854137
 INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [/tools/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
 ---------------------------------------------------------------------------------
-Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2098.625 ; gain = 381.707 ; free physical = 10496 ; free virtual = 213049
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1459.666; parent = 1275.482; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3080.367; parent = 2101.598; children = 978.770
+Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2097.910 ; gain = 380.738 ; free physical = 47513 ; free virtual = 213170
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1462.653; parent = 1279.054; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3086.621; parent = 2100.883; children = 985.738
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-6157] synthesizing module 'mont_to_fe_dsp24' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp24.v:3]
-INFO: [Synth 8-6157] synthesizing module 'mult384x24' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:321]
-INFO: [Synth 8-6157] synthesizing module 'madd24' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:33]
+INFO: [Synth 8-6157] synthesizing module 'mont_mult384_dsp64' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp64.v:20]
+INFO: [Synth 8-6157] synthesizing module 'mult384x64' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3213]
+INFO: [Synth 8-6157] synthesizing module 'madd64' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:1594]
+INFO: [Synth 8-6157] synthesizing module 'delay_line' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 1 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'FDRE' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38708]
+INFO: [Synth 8-6155] done synthesizing module 'FDRE' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:38708]
+INFO: [Synth 8-6155] done synthesizing module 'delay_line' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized0' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 47 - type: integer 
+	Parameter LENGTH bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'SRL16E' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:131644]
+	Parameter INIT bound to: 16'b0000000000000000 
+	Parameter IS_CLK_INVERTED bound to: 1'b0 
+INFO: [Synth 8-6155] done synthesizing module 'SRL16E' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:131644]
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized0' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized1' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 2 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized1' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized2' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized2' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized3' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 4 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized3' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized4' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized4' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized5' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 13 - type: integer 
+	Parameter LENGTH bound to: 6 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized5' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized6' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 7 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized6' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized7' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized7' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized8' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 13 - type: integer 
+	Parameter LENGTH bound to: 9 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized8' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized9' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 9 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized9' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized10' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 10 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized10' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized11' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 11 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized11' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized12' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 12 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized12' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized13' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 13 - type: integer 
+	Parameter LENGTH bound to: 12 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized13' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized14' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 13 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized14' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized15' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 13 - type: integer 
+	Parameter LENGTH bound to: 14 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized15' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized16' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 14 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized16' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized17' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 13 - type: integer 
+	Parameter LENGTH bound to: 15 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized17' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
 INFO: [Synth 8-6157] synthesizing module 'DSP48E2' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
 	Parameter ACASCREG bound to: 1 - type: integer 
 	Parameter ADREG bound to: 0 - type: integer 
-	Parameter ALUMODEREG bound to: 1 - type: integer 
+	Parameter ALUMODEREG bound to: 0 - type: integer 
+	Parameter AREG bound to: 1 - type: integer 
+	Parameter A_INPUT bound to: DIRECT - type: string 
+	Parameter BCASCREG bound to: 1 - type: integer 
+	Parameter BREG bound to: 1 - type: integer 
+	Parameter B_INPUT bound to: DIRECT - type: string 
+	Parameter CARRYINREG bound to: 0 - type: integer 
+	Parameter CARRYINSELREG bound to: 0 - type: integer 
+	Parameter CREG bound to: 1 - type: integer 
+	Parameter DREG bound to: 0 - type: integer 
+	Parameter INMODEREG bound to: 0 - type: integer 
+	Parameter MREG bound to: 1 - type: integer 
+	Parameter OPMODEREG bound to: 1 - type: integer 
+	Parameter PREG bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'DSP48E2' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6157] synthesizing module 'DSP48E2__parameterized0' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+	Parameter ACASCREG bound to: 1 - type: integer 
+	Parameter ADREG bound to: 0 - type: integer 
+	Parameter ALUMODEREG bound to: 0 - type: integer 
+	Parameter AREG bound to: 1 - type: integer 
+	Parameter A_INPUT bound to: CASCADE - type: string 
+	Parameter BCASCREG bound to: 1 - type: integer 
+	Parameter BREG bound to: 2 - type: integer 
+	Parameter B_INPUT bound to: DIRECT - type: string 
+	Parameter CARRYINREG bound to: 0 - type: integer 
+	Parameter CARRYINSELREG bound to: 0 - type: integer 
+	Parameter CREG bound to: 1 - type: integer 
+	Parameter DREG bound to: 0 - type: integer 
+	Parameter INMODEREG bound to: 0 - type: integer 
+	Parameter MREG bound to: 1 - type: integer 
+	Parameter OPMODEREG bound to: 1 - type: integer 
+	Parameter PREG bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'DSP48E2__parameterized0' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6157] synthesizing module 'DSP48E2__parameterized1' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+	Parameter ACASCREG bound to: 0 - type: integer 
+	Parameter ADREG bound to: 0 - type: integer 
+	Parameter ALUMODEREG bound to: 0 - type: integer 
+	Parameter AREG bound to: 0 - type: integer 
+	Parameter A_INPUT bound to: DIRECT - type: string 
+	Parameter BCASCREG bound to: 0 - type: integer 
+	Parameter BREG bound to: 0 - type: integer 
+	Parameter B_INPUT bound to: DIRECT - type: string 
+	Parameter CARRYINREG bound to: 0 - type: integer 
+	Parameter CARRYINSELREG bound to: 0 - type: integer 
+	Parameter CREG bound to: 1 - type: integer 
+	Parameter DREG bound to: 0 - type: integer 
+	Parameter INMODEREG bound to: 0 - type: integer 
+	Parameter MREG bound to: 0 - type: integer 
+	Parameter OPMODEREG bound to: 1 - type: integer 
+	Parameter PREG bound to: 1 - type: integer 
+	Parameter USE_MULT bound to: NONE - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'DSP48E2__parameterized1' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6157] synthesizing module 'DSP48E2__parameterized2' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+	Parameter ACASCREG bound to: 1 - type: integer 
+	Parameter ADREG bound to: 0 - type: integer 
+	Parameter ALUMODEREG bound to: 0 - type: integer 
+	Parameter AREG bound to: 2 - type: integer 
+	Parameter A_INPUT bound to: DIRECT - type: string 
+	Parameter BCASCREG bound to: 2 - type: integer 
+	Parameter BREG bound to: 2 - type: integer 
+	Parameter B_INPUT bound to: DIRECT - type: string 
+	Parameter CARRYINREG bound to: 0 - type: integer 
+	Parameter CARRYINSELREG bound to: 0 - type: integer 
+	Parameter CREG bound to: 0 - type: integer 
+	Parameter DREG bound to: 0 - type: integer 
+	Parameter INMODEREG bound to: 0 - type: integer 
+	Parameter MREG bound to: 1 - type: integer 
+	Parameter OPMODEREG bound to: 1 - type: integer 
+	Parameter PREG bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'DSP48E2__parameterized2' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6157] synthesizing module 'DSP48E2__parameterized3' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+	Parameter ACASCREG bound to: 1 - type: integer 
+	Parameter ADREG bound to: 0 - type: integer 
+	Parameter ALUMODEREG bound to: 0 - type: integer 
+	Parameter AREG bound to: 2 - type: integer 
+	Parameter A_INPUT bound to: DIRECT - type: string 
+	Parameter BCASCREG bound to: 1 - type: integer 
+	Parameter BREG bound to: 1 - type: integer 
+	Parameter B_INPUT bound to: CASCADE - type: string 
+	Parameter CARRYINREG bound to: 0 - type: integer 
+	Parameter CARRYINSELREG bound to: 0 - type: integer 
+	Parameter CREG bound to: 0 - type: integer 
+	Parameter DREG bound to: 0 - type: integer 
+	Parameter INMODEREG bound to: 0 - type: integer 
+	Parameter MREG bound to: 1 - type: integer 
+	Parameter OPMODEREG bound to: 1 - type: integer 
+	Parameter PREG bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'DSP48E2__parameterized3' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6157] synthesizing module 'DSP48E2__parameterized4' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+	Parameter ACASCREG bound to: 1 - type: integer 
+	Parameter ADREG bound to: 0 - type: integer 
+	Parameter ALUMODEREG bound to: 0 - type: integer 
+	Parameter AREG bound to: 2 - type: integer 
+	Parameter A_INPUT bound to: DIRECT - type: string 
+	Parameter BCASCREG bound to: 1 - type: integer 
+	Parameter BREG bound to: 2 - type: integer 
+	Parameter B_INPUT bound to: DIRECT - type: string 
+	Parameter CARRYINREG bound to: 0 - type: integer 
+	Parameter CARRYINSELREG bound to: 0 - type: integer 
+	Parameter CREG bound to: 0 - type: integer 
+	Parameter DREG bound to: 0 - type: integer 
+	Parameter INMODEREG bound to: 0 - type: integer 
+	Parameter MREG bound to: 1 - type: integer 
+	Parameter OPMODEREG bound to: 1 - type: integer 
+	Parameter PREG bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'DSP48E2__parameterized4' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6157] synthesizing module 'DSP48E2__parameterized5' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+	Parameter ACASCREG bound to: 2 - type: integer 
+	Parameter ADREG bound to: 0 - type: integer 
+	Parameter ALUMODEREG bound to: 0 - type: integer 
+	Parameter AREG bound to: 2 - type: integer 
+	Parameter A_INPUT bound to: DIRECT - type: string 
+	Parameter BCASCREG bound to: 1 - type: integer 
+	Parameter BREG bound to: 2 - type: integer 
+	Parameter B_INPUT bound to: DIRECT - type: string 
+	Parameter CARRYINREG bound to: 0 - type: integer 
+	Parameter CARRYINSELREG bound to: 0 - type: integer 
+	Parameter CREG bound to: 0 - type: integer 
+	Parameter DREG bound to: 0 - type: integer 
+	Parameter INMODEREG bound to: 0 - type: integer 
+	Parameter MREG bound to: 1 - type: integer 
+	Parameter OPMODEREG bound to: 1 - type: integer 
+	Parameter PREG bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'DSP48E2__parameterized5' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6157] synthesizing module 'DSP48E2__parameterized6' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+	Parameter ACASCREG bound to: 1 - type: integer 
+	Parameter ADREG bound to: 0 - type: integer 
+	Parameter ALUMODEREG bound to: 0 - type: integer 
+	Parameter AREG bound to: 1 - type: integer 
+	Parameter A_INPUT bound to: CASCADE - type: string 
+	Parameter BCASCREG bound to: 1 - type: integer 
+	Parameter BREG bound to: 2 - type: integer 
+	Parameter B_INPUT bound to: DIRECT - type: string 
+	Parameter CARRYINREG bound to: 0 - type: integer 
+	Parameter CARRYINSELREG bound to: 0 - type: integer 
+	Parameter CREG bound to: 0 - type: integer 
+	Parameter DREG bound to: 0 - type: integer 
+	Parameter INMODEREG bound to: 0 - type: integer 
+	Parameter MREG bound to: 1 - type: integer 
+	Parameter OPMODEREG bound to: 1 - type: integer 
+	Parameter PREG bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'DSP48E2__parameterized6' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized18' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 6 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized18' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized19' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized19' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'madd64' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:1594]
+INFO: [Synth 8-6157] synthesizing module 'addsub384' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:5]
+INFO: [Synth 8-6157] synthesizing module 'DSP48E2__parameterized7' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+	Parameter ACASCREG bound to: 1 - type: integer 
+	Parameter ADREG bound to: 0 - type: integer 
+	Parameter ALUMODEREG bound to: 0 - type: integer 
 	Parameter AMULTSEL bound to: A - type: string 
 	Parameter AREG bound to: 1 - type: integer 
 	Parameter AUTORESET_PATDET bound to: NO_RESET - type: string 
@@ -66,7 +303,7 @@ INFO: [Synth 8-6157] synthesizing module 'DSP48E2' [/tools/Xilinx/Vivado/2022.2/
 	Parameter IS_RSTM_INVERTED bound to: 1'b0 
 	Parameter IS_RSTP_INVERTED bound to: 1'b0 
 	Parameter MASK bound to: 48'b001111111111111111111111111111111111111111111111 
-	Parameter MREG bound to: 1 - type: integer 
+	Parameter MREG bound to: 0 - type: integer 
 	Parameter OPMODEREG bound to: 1 - type: integer 
 	Parameter PATTERN bound to: 48'b000000000000000000000000000000000000000000000000 
 	Parameter PREADDINSEL bound to: A - type: string 
@@ -74,119 +311,105 @@ INFO: [Synth 8-6157] synthesizing module 'DSP48E2' [/tools/Xilinx/Vivado/2022.2/
 	Parameter RND bound to: 48'b000000000000000000000000000000000000000000000000 
 	Parameter SEL_MASK bound to: MASK - type: string 
 	Parameter SEL_PATTERN bound to: PATTERN - type: string 
-	Parameter USE_MULT bound to: MULTIPLY - type: string 
+	Parameter USE_MULT bound to: NONE - type: string 
 	Parameter USE_PATTERN_DETECT bound to: NO_PATDET - type: string 
 	Parameter USE_SIMD bound to: ONE48 - type: string 
 	Parameter USE_WIDEXOR bound to: FALSE - type: string 
 	Parameter XORSIMD bound to: XOR24_48_96 - type: string 
-INFO: [Synth 8-6155] done synthesizing module 'DSP48E2' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
-INFO: [Synth 8-6157] synthesizing module 'DSP48E2__parameterized0' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6155] done synthesizing module 'DSP48E2__parameterized7' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6155] done synthesizing module 'addsub384' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'mult384x64' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3213]
+INFO: [Synth 8-6157] synthesizing module 'mult64x64' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:70]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized20' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 13 - type: integer 
+	Parameter LENGTH bound to: 5 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized20' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized21' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 13 - type: integer 
+	Parameter LENGTH bound to: 8 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized21' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized22' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 13 - type: integer 
+	Parameter LENGTH bound to: 11 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized22' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized23' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 13 - type: integer 
+	Parameter LENGTH bound to: 13 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized23' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6157] synthesizing module 'DSP48E2__parameterized8' [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
 	Parameter ACASCREG bound to: 1 - type: integer 
-	Parameter ADREG bound to: 1 - type: integer 
-	Parameter ALUMODEREG bound to: 1 - type: integer 
-	Parameter AMULTSEL bound to: A - type: string 
+	Parameter ADREG bound to: 0 - type: integer 
+	Parameter ALUMODEREG bound to: 0 - type: integer 
 	Parameter AREG bound to: 1 - type: integer 
-	Parameter AUTORESET_PATDET bound to: NO_RESET - type: string 
-	Parameter AUTORESET_PRIORITY bound to: RESET - type: string 
-	Parameter A_INPUT bound to: CASCADE - type: string 
+	Parameter A_INPUT bound to: DIRECT - type: string 
 	Parameter BCASCREG bound to: 1 - type: integer 
-	Parameter BMULTSEL bound to: B - type: string 
-	Parameter BREG bound to: 2 - type: integer 
+	Parameter BREG bound to: 1 - type: integer 
 	Parameter B_INPUT bound to: DIRECT - type: string 
 	Parameter CARRYINREG bound to: 0 - type: integer 
 	Parameter CARRYINSELREG bound to: 0 - type: integer 
 	Parameter CREG bound to: 0 - type: integer 
 	Parameter DREG bound to: 0 - type: integer 
 	Parameter INMODEREG bound to: 0 - type: integer 
-	Parameter IS_ALUMODE_INVERTED bound to: 4'b0000 
-	Parameter IS_CARRYIN_INVERTED bound to: 1'b0 
-	Parameter IS_CLK_INVERTED bound to: 1'b0 
-	Parameter IS_INMODE_INVERTED bound to: 5'b00000 
-	Parameter IS_OPMODE_INVERTED bound to: 9'b000000000 
-	Parameter IS_RSTALLCARRYIN_INVERTED bound to: 1'b0 
-	Parameter IS_RSTALUMODE_INVERTED bound to: 1'b0 
-	Parameter IS_RSTA_INVERTED bound to: 1'b0 
-	Parameter IS_RSTB_INVERTED bound to: 1'b0 
-	Parameter IS_RSTCTRL_INVERTED bound to: 1'b0 
-	Parameter IS_RSTC_INVERTED bound to: 1'b0 
-	Parameter IS_RSTD_INVERTED bound to: 1'b0 
-	Parameter IS_RSTINMODE_INVERTED bound to: 1'b0 
-	Parameter IS_RSTM_INVERTED bound to: 1'b0 
-	Parameter IS_RSTP_INVERTED bound to: 1'b0 
-	Parameter MASK bound to: 48'b001111111111111111111111111111111111111111111111 
 	Parameter MREG bound to: 1 - type: integer 
 	Parameter OPMODEREG bound to: 1 - type: integer 
-	Parameter PATTERN bound to: 48'b000000000000000000000000000000000000000000000000 
-	Parameter PREADDINSEL bound to: A - type: string 
 	Parameter PREG bound to: 1 - type: integer 
-	Parameter RND bound to: 48'b000000000000000000000000000000000000000000000000 
-	Parameter SEL_MASK bound to: MASK - type: string 
-	Parameter SEL_PATTERN bound to: PATTERN - type: string 
-	Parameter USE_MULT bound to: MULTIPLY - type: string 
-	Parameter USE_PATTERN_DETECT bound to: NO_PATDET - type: string 
-	Parameter USE_SIMD bound to: ONE48 - type: string 
-	Parameter USE_WIDEXOR bound to: FALSE - type: string 
-	Parameter XORSIMD bound to: XOR24_48_96 - type: string 
-INFO: [Synth 8-6155] done synthesizing module 'DSP48E2__parameterized0' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
-INFO: [Synth 8-6155] done synthesizing module 'madd24' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:33]
-INFO: [Synth 8-6157] synthesizing module 'add24' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:289]
-INFO: [Synth 8-6155] done synthesizing module 'add24' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:289]
-INFO: [Synth 8-6155] done synthesizing module 'mult384x24' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:321]
-INFO: [Synth 8-6157] synthesizing module 'mult24x24' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:1]
-INFO: [Synth 8-6155] done synthesizing module 'mult24x24' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:1]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp24.v:64]
-INFO: [Synth 8-6155] done synthesizing module 'mont_to_fe_dsp24' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp24.v:3]
-WARNING: [Synth 8-6014] Unused sequential element areg_reg was removed.  [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp24.v:60]
-WARNING: [Synth 8-6014] Unused sequential element breg_reg was removed.  [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp24.v:61]
+INFO: [Synth 8-6155] done synthesizing module 'DSP48E2__parameterized8' (0#1) [/tools/Xilinx/Vivado/2022.2/scripts/rt/data/unisim_comp.v:37582]
+INFO: [Synth 8-6157] synthesizing module 'delay_line__parameterized24' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+	Parameter WIDTH bound to: 17 - type: integer 
+	Parameter LENGTH bound to: 15 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'delay_line__parameterized24' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'mult64x64' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v:70]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp64.v:84]
+INFO: [Synth 8-6155] done synthesizing module 'mont_mult384_dsp64' (0#1) [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp64.v:20]
 ---------------------------------------------------------------------------------
-Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:07 . Memory (MB): peak = 2196.562 ; gain = 479.645 ; free physical = 10552 ; free virtual = 213111
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1459.666; parent = 1275.482; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3175.336; parent = 2196.566; children = 978.770
+Finished Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 2186.848 ; gain = 469.676 ; free physical = 47575 ; free virtual = 213234
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1462.653; parent = 1279.054; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3172.590; parent = 2186.852; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 2214.375 ; gain = 497.457 ; free physical = 10499 ; free virtual = 213057
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1459.666; parent = 1275.482; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3193.148; parent = 2214.379; children = 978.770
+Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 2204.660 ; gain = 487.488 ; free physical = 47578 ; free virtual = 213236
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1462.653; parent = 1279.054; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3190.402; parent = 2204.664; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xcu55n-fsvh2892-2L-e
 INFO: [Synth 8-6742] Reading net delay rules and data
----------------------------------------------------------------------------------
 INFO: [Device 21-403] Loading part xcu55n-fsvh2892-2L-e
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 2228.316 ; gain = 511.398 ; free physical = 10493 ; free virtual = 213051
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1459.666; parent = 1275.482; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3207.090; parent = 2228.320; children = 978.770
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:10 . Memory (MB): peak = 2221.570 ; gain = 504.398 ; free physical = 47576 ; free virtual = 213234
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1462.653; parent = 1279.054; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3207.312; parent = 2221.574; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Preparing Guide Design
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Doing Graph Differ : Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 2228.316 ; gain = 511.398 ; free physical = 10389 ; free virtual = 212948
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1502.816; parent = 1318.789; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3207.090; parent = 2228.320; children = 978.770
+Finished Doing Graph Differ : Time (s): cpu = 00:00:08 ; elapsed = 00:00:11 . Memory (MB): peak = 2221.570 ; gain = 504.398 ; free physical = 47435 ; free virtual = 213094
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1540.276; parent = 1356.921; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3207.312; parent = 2221.574; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Preparing Guide Design : Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 2228.316 ; gain = 511.398 ; free physical = 10378 ; free virtual = 212938
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1511.988; parent = 1327.961; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3207.090; parent = 2228.320; children = 978.770
+Finished Preparing Guide Design : Time (s): cpu = 00:00:08 ; elapsed = 00:00:11 . Memory (MB): peak = 2221.570 ; gain = 504.398 ; free physical = 47424 ; free virtual = 213084
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1549.296; parent = 1365.940; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3207.312; parent = 2221.574; children = 985.738
 ---------------------------------------------------------------------------------
-WARNING: [Synth 8-6014] Unused sequential element PL_reg[0] was removed.  [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:19]
-INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'mont_to_fe_dsp24'
+INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'mont_mult384_dsp64'
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
-                   START |                             0001 |                              000
-            N_PRIME_STEP |                             0010 |                              001
-         FINAL_REDUCTION |                             0100 |                              011
-                  LOOP_2 |                             1000 |                              010
+                   START |                            00001 |                              000
+                  LOOP_1 |                            00010 |                              001
+         FINAL_REDUCTION |                            00100 |                              100
+            N_PRIME_STEP |                            01000 |                              010
+                  LOOP_2 |                            10000 |                              011
 ---------------------------------------------------------------------------------------------------
-INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using encoding 'one-hot' in module 'mont_to_fe_dsp24'
+INFO: [Synth 8-3354] encoded FSM with state register 'current_state_reg' using encoding 'one-hot' in module 'mont_mult384_dsp64'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2370.262 ; gain = 653.344 ; free physical = 10170 ; free virtual = 212734
-Synthesis current peak Physical Memory [PSS] (MB): peak = 1716.064; parent = 1532.085; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 3349.035; parent = 2370.266; children = 978.770
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:12 . Memory (MB): peak = 2308.859 ; gain = 591.688 ; free physical = 47306 ; free virtual = 212966
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1663.648; parent = 1480.372; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3294.602; parent = 2308.863; children = 985.738
 ---------------------------------------------------------------------------------
 
 
@@ -204,34 +427,30 @@ Start RTL Component Statistics
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---Adders : 
-	   2 Input    6 Bit       Adders := 16    
-	   2 Input    5 Bit       Adders := 2     
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 6     
+	   2 Input    3 Bit       Adders := 1     
 +---Registers : 
-	              408 Bit    Registers := 1     
-	              384 Bit    Registers := 1     
-	               48 Bit    Registers := 1     
-	               24 Bit    Registers := 83    
-	               18 Bit    Registers := 1     
-	               17 Bit    Registers := 16    
-	                8 Bit    Registers := 1     
-	                5 Bit    Registers := 2     
-	                1 Bit    Registers := 16    
+	              448 Bit    Registers := 1     
+	              384 Bit    Registers := 3     
+	               64 Bit    Registers := 14    
+	                5 Bit    Registers := 1     
+	                3 Bit    Registers := 1     
 +---Muxes : 
 	   2 Input  384 Bit        Muxes := 1     
-	   2 Input   24 Bit        Muxes := 6     
-	   4 Input   24 Bit        Muxes := 32    
-	   2 Input    5 Bit        Muxes := 1     
+	   5 Input  384 Bit        Muxes := 1     
+	   2 Input   64 Bit        Muxes := 11    
+	   5 Input   64 Bit        Muxes := 13    
 	   3 Input    5 Bit        Muxes := 1     
-	   4 Input    5 Bit        Muxes := 2     
-	   4 Input    4 Bit        Muxes := 1     
-	   2 Input    4 Bit        Muxes := 1     
-	   8 Input    1 Bit        Muxes := 26    
-	   3 Input    1 Bit        Muxes := 33    
-	   2 Input    1 Bit        Muxes := 216   
+	   2 Input    5 Bit        Muxes := 2     
+	   5 Input    5 Bit        Muxes := 2     
+	   5 Input    3 Bit        Muxes := 1     
+	   3 Input    1 Bit        Muxes := 14    
+	   2 Input    1 Bit        Muxes := 30    
+	   5 Input    1 Bit        Muxes := 22    
+	   8 Input    1 Bit        Muxes := 2     
 	   7 Input    1 Bit        Muxes := 1     
 	   6 Input    1 Bit        Muxes := 1     
-	   5 Input    1 Bit        Muxes := 1     
-	   4 Input    1 Bit        Muxes := 37    
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -249,172 +468,128 @@ No constraint files found.
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
-WARNING: [Synth 8-3936] Found unconnected internal register 'PL_reg[2]' and it is trimmed from '48' to '31' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:19]
-WARNING: [Synth 8-3936] Found unconnected internal register 'PL_reg[2]' and it is trimmed from '48' to '17' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:19]
-DSP Report: Generating DSP PL_reg[1], operation Mode is: (A2*B2)'.
-DSP Report: register PL_reg[1] is absorbed into DSP PL_reg[1].
-DSP Report: register PL_reg[1] is absorbed into DSP PL_reg[1].
-DSP Report: register PL_reg[1] is absorbed into DSP PL_reg[1].
-DSP Report: register PL_reg[0] is absorbed into DSP PL_reg[1].
-DSP Report: operator p_0_out is absorbed into DSP PL_reg[1].
-DSP Report: operator p_0_out is absorbed into DSP PL_reg[1].
-DSP Report: Generating DSP PL_reg[2], operation Mode is: (PCIN>>17)+(A''*B2)'.
-DSP Report: register PL_reg[2] is absorbed into DSP PL_reg[2].
-DSP Report: register PL_reg[2] is absorbed into DSP PL_reg[2].
-DSP Report: register PL_reg[2] is absorbed into DSP PL_reg[2].
-DSP Report: register PL_reg[2] is absorbed into DSP PL_reg[2].
-DSP Report: register PL_reg[1] is absorbed into DSP PL_reg[2].
-DSP Report: operator p_1_out is absorbed into DSP PL_reg[2].
-DSP Report: operator p_0_out is absorbed into DSP PL_reg[2].
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
-WARNING: [Synth 8-3936] Found unconnected internal register 'RC_reg' and it is trimmed from '24' to '18' bits. [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v:309]
-DSP Report: Generating DSP PL0, operation Mode is: C'+A2:B2+CarryIn.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register PL0 is absorbed into DSP PL0.
-DSP Report: register RCONCAT_reg is absorbed into DSP PL0.
-DSP Report: operator PL0 is absorbed into DSP PL0.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB3/genblk1[1].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB3/genblk1[16].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[0].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[1].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[2].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[3].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[4].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[5].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[6].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[7].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[8].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[9].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[10].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[11].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[12].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[13].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[14].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[15].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB11/genblk1[16].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[0].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[1].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[2].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[3].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[4].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[5].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[6].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[7].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[8].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[9].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[10].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[11].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[12].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[13].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[14].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[15].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA12/genblk1[16].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[0].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[1].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[2].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[3].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[4].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[5].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[6].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[7].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[8].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[9].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[10].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[11].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[12].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[13].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[14].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[15].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB12/genblk1[16].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[0].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[1].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[2].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[3].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[4].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[5].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[6].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[7].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[8].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[9].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[10].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[11].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[12].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[13].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[14].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[15].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA13/genblk1[16].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[0].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[1].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[2].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[3].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[4].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[5].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[6].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[7].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[8].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[9].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[10].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[11].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayB13/genblk1[12].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[0].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[1].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[2].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[3].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[4].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[5].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[6].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[7].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[8].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[9].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[10].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[11].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[12].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[13].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[14].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[15].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+WARNING: [Synth 8-3332] Sequential element (mult64x64_inst/delayA14/genblk1[16].FDRE_inst) is unused and will be removed from module mont_mult384_dsp64.
+INFO: [Common 17-14] Message 'Synth 8-3332' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:34 ; elapsed = 00:00:39 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 8379 ; free virtual = 210958
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2737.633; parent = 2553.845; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4602.090; parent = 3623.320; children = 978.770
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start ROM, RAM, DSP, Shift Register and Retiming Reporting
----------------------------------------------------------------------------------
-
-DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
-+------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|Module Name | DSP Mapping          | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
-+------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|mult24x24   | (A2*B2)'             | 25     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 1    | 1    | 
-|mult24x24   | (PCIN>>17)+(A''*B2)' | 25     | 8      | -      | -      | 31     | 2    | 1    | -    | -    | -     | 1    | 1    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-|add24       | C'+A2:B2+CarryIn     | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 0    | 
-+------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-
-Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
----------------------------------------------------------------------------------
-Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46306 ; free virtual = 211973
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2662.936; parent = 2479.741; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4387.133; parent = 3401.395; children = 985.738
 ---------------------------------------------------------------------------------
 No constraint files found.
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:35 ; elapsed = 00:00:40 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 8361 ; free virtual = 210940
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2737.633; parent = 2553.845; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4602.090; parent = 3623.320; children = 978.770
+Finished Timing Optimization : Time (s): cpu = 00:00:22 ; elapsed = 00:00:30 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46309 ; free virtual = 211976
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2662.936; parent = 2479.741; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4387.133; parent = 3401.395; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:37 ; elapsed = 00:00:42 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 8352 ; free virtual = 210932
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2737.633; parent = 2553.845; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4602.090; parent = 3623.320; children = 978.770
+Finished Technology Mapping : Time (s): cpu = 00:00:24 ; elapsed = 00:00:33 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46306 ; free virtual = 211973
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2662.955; parent = 2479.771; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4387.133; parent = 3401.395; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -432,109 +607,179 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:43 ; elapsed = 00:00:48 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 9164 ; free virtual = 211743
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2737.633; parent = 2553.845; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4602.090; parent = 3623.320; children = 978.770
+Finished IO Insertion : Time (s): cpu = 00:00:29 ; elapsed = 00:00:38 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46309 ; free virtual = 211975
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2665.048; parent = 2481.873; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4387.133; parent = 3401.395; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:43 ; elapsed = 00:00:48 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 9164 ; free virtual = 211743
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2737.633; parent = 2553.845; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4602.090; parent = 3623.320; children = 978.770
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:29 ; elapsed = 00:00:38 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46309 ; free virtual = 211975
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2665.063; parent = 2481.889; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4387.133; parent = 3401.395; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:43 ; elapsed = 00:00:48 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 9164 ; free virtual = 211743
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2737.633; parent = 2553.845; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4602.090; parent = 3623.320; children = 978.770
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:30 ; elapsed = 00:00:38 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46309 ; free virtual = 211976
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2666.278; parent = 2483.104; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4387.133; parent = 3401.395; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:43 ; elapsed = 00:00:48 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 9162 ; free virtual = 211741
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2737.633; parent = 2553.845; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4602.090; parent = 3623.320; children = 978.770
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:30 ; elapsed = 00:00:39 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46309 ; free virtual = 211976
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2666.278; parent = 2483.104; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4387.133; parent = 3401.395; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:44 ; elapsed = 00:00:49 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 9166 ; free virtual = 211745
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2737.633; parent = 2553.845; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4602.090; parent = 3623.320; children = 978.770
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:30 ; elapsed = 00:00:39 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46309 ; free virtual = 211976
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2666.353; parent = 2483.178; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4387.133; parent = 3401.395; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:44 ; elapsed = 00:00:49 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 9166 ; free virtual = 211745
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2737.633; parent = 2553.845; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4602.090; parent = 3623.320; children = 978.770
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:30 ; elapsed = 00:00:39 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46309 ; free virtual = 211976
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2666.360; parent = 2483.186; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4387.133; parent = 3401.395; children = 985.738
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
 ---------------------------------------------------------------------------------
 
 DSP Final Report (the ' indicates corresponding REG is set)
-+------------+-----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|Module Name | DSP Mapping           | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
-+------------+-----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|mult24x24   | ((A*B')')'            | 24     | 17     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 1    | 1    | 
-|mult24x24   | (PCIN>>17+(A*B'')')'  | 0      | 7      | -      | -      | 31     | 0    | 2    | -    | -    | -     | 1    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|madd24      | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24      | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_0    | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_0    | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_1    | (C'+(A'*B')')'        | 23     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_1    | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_2    | (C'+(A'*B')')'        | 21     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_2    | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_3    | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_3    | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_4    | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_4    | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_5    | (C'+(A'*B')')'        | 21     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_5    | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_6    | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_6    | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_7    | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_7    | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_8    | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_8    | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_9    | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_9    | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_10   | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_10   | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_11   | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_11   | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_12   | (C'+(A'*B')')'        | 23     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_12   | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_13   | (C'+(A'*B')')'        | 24     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_13   | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|madd24_14   | (C'+(A'*B')')'        | 23     | 17     | 24     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
-|madd24_14   | (PCIN>>17+(A'*B'')')' | 0      | 7      | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
-|add24       | (C'+A':B')'           | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-|add24       | (C'+A':B'+CARRYIN)'   | 6      | 18     | 24     | -      | 25     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
-+------------+-----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
++------------+-------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping             | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+-------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|addsub384   | (C'+A':B')'             | 30     | 18     | 48     | -      | 48     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
+|addsub384   | (C'+A':B'+CARRYCASCIN)' | 30     | 18     | 48     | -      | 48     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
+|addsub384   | (C'+A':B'+CARRYCASCIN)' | 30     | 18     | 48     | -      | 48     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
+|addsub384   | (C'+A':B'+CARRYCASCIN)' | 30     | 18     | 48     | -      | 48     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
+|addsub384   | (C'+A':B'+CARRYCASCIN)' | 30     | 18     | 48     | -      | 48     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
+|addsub384   | (C'+A':B'+CARRYCASCIN)' | 30     | 18     | 48     | -      | 48     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
+|addsub384   | (C'+A':B'+CARRYCASCIN)' | 30     | 18     | 48     | -      | 48     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
+|addsub384   | (C'+A':B'+CARRYCASCIN)' | 30     | 18     | 48     | -      | 48     | 1    | 1    | 1    | -    | -     | 0    | 1    | 
+|madd64      | (C'+(A'*B')')'          | 17     | 17     | 17     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN+C')'              | -      | -      | -      | -      | 0      | -    | -    | -    | -    | -     | 0    | 1    | 
+|madd64      | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN+(A''*B'')')'      | 17     | 13     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64      | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 26     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (C'+(A'*B')')'          | 17     | 17     | 17     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN+C')'              | -      | -      | -      | -      | 0      | -    | -    | -    | -    | -     | 0    | 1    | 
+|madd64_6    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN+(A''*B'')')'      | 17     | 13     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_6    | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 26     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (C'+(A'*B')')'          | 17     | 17     | 17     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN+C')'              | -      | -      | -      | -      | 0      | -    | -    | -    | -    | -     | 0    | 1    | 
+|madd64_7    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN+(A''*B'')')'      | 17     | 13     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_7    | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 26     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (C'+(A'*B')')'          | 17     | 17     | 17     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN+C')'              | -      | -      | -      | -      | 0      | -    | -    | -    | -    | -     | 0    | 1    | 
+|madd64_8    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN+(A''*B'')')'      | 17     | 13     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_8    | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 26     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (C'+(A'*B')')'          | 17     | 17     | 17     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN+C')'              | -      | -      | -      | -      | 0      | -    | -    | -    | -    | -     | 0    | 1    | 
+|madd64_9    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN+(A''*B'')')'      | 17     | 13     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_9    | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 26     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (C'+(A'*B')')'          | 17     | 17     | 17     | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN+C')'              | -      | -      | -      | -      | 0      | -    | -    | -    | -    | -     | 0    | 1    | 
+|madd64_10   | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN>>17+(A'*B'')')'   | 0      | 17     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN+(A''*B'')')'      | 17     | 13     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|madd64_10   | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 26     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|mult64x64   | (C+(A'*B')')'           | 17     | 16     | 0      | -      | 17     | 1    | 1    | 1    | -    | -     | 1    | 1    | 
+|mult64x64   | (PCIN>>17+(A'*B'')')'   | 0      | 15     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|mult64x64   | (PCIN+(A''*B'')')'      | 17     | 16     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|mult64x64   | (PCIN>>17+(A''*B')')'   | 17     | 0      | -      | -      | 0      | 2    | 1    | -    | -    | -     | 1    | 1    | 
+|mult64x64   | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|mult64x64   | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|mult64x64   | (PCIN>>17+(A'*B'')')'   | 0      | 13     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|mult64x64   | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|mult64x64   | (PCIN+(A''*B'')')'      | 17     | 17     | -      | -      | 0      | 2    | 2    | -    | -    | -     | 1    | 1    | 
+|mult64x64   | (PCIN+(A''*B'')')'      | 13     | 17     | -      | -      | 17     | 2    | 2    | -    | -    | -     | 1    | 1    | 
++------------+-------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
 
 
 Report BlackBoxes: 
@@ -544,98 +789,270 @@ Report BlackBoxes:
 +-+--------------+----------+
 
 Report Cell Usage: 
-+------+----------------+------+
-|      |Cell            |Count |
-+------+----------------+------+
-|1     |BUFG            |     1|
-|2     |DSP48E2         |    49|
-|3     |DSP_ALU         |     1|
-|4     |DSP_A_B_DATA    |     1|
-|5     |DSP_C_DATA      |     1|
-|6     |DSP_MULTIPLIER  |     1|
-|7     |DSP_M_DATA      |     1|
-|8     |DSP_OUTPUT      |     1|
-|9     |DSP_PREADD      |     1|
-|10    |DSP_PREADD_DATA |     1|
-|11    |LUT1            |     1|
-|12    |LUT2            |   580|
-|13    |LUT3            |   975|
-|14    |LUT4            |   199|
-|15    |LUT5            |  1508|
-|16    |LUT6            |  4586|
-|17    |FDRE            |  1941|
-|18    |FDSE            |     4|
-|19    |IBUF            |   389|
-|20    |OBUF            |   388|
-+------+----------------+------+
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |BUFG    |     1|
+|2     |DSP48E2 |   120|
+|3     |LUT1    |     1|
+|4     |LUT2    |   698|
+|5     |LUT3    |   387|
+|6     |LUT4    |   265|
+|7     |LUT5    |   445|
+|8     |LUT6    |  1741|
+|9     |MUXF7   |   128|
+|10    |SRL16E  |  3278|
+|11    |FDRE    |  6047|
+|12    |FDSE    |     1|
+|13    |IBUF    |   773|
+|14    |OBUF    |   388|
++------+--------+------+
 
 Report Instance Areas: 
-+------+------------------------------+----------------------------------+------+
-|      |Instance                      |Module                            |Cells |
-+------+------------------------------+----------------------------------+------+
-|1     |top                           |                                  | 10629|
-|2     |  mult24x24_inst              |mult24x24                         |   290|
-|3     |    \PL_reg[2]                |\mult24x24_inst/PL_reg[2]_funnel  |     8|
-|4     |  mult384x24_inst             |mult384x24                        |  5813|
-|5     |    add24_last                |add24                             |    31|
-|6     |    \genblk1[0].madd24_inst   |madd24                            |   240|
-|7     |    \genblk1[10].madd24_inst  |madd24_0                          |    43|
-|8     |    \genblk1[11].madd24_inst  |madd24_1                          |    43|
-|9     |    \genblk1[12].madd24_inst  |madd24_2                          |    43|
-|10    |    \genblk1[13].madd24_inst  |madd24_3                          |    43|
-|11    |    \genblk1[14].madd24_inst  |madd24_4                          |    43|
-|12    |    \genblk1[15].madd24_inst  |madd24_5                          |    43|
-|13    |    \genblk1[1].madd24_inst   |madd24_6                          |    43|
-|14    |    \genblk1[2].madd24_inst   |madd24_7                          |    43|
-|15    |    \genblk1[3].madd24_inst   |madd24_8                          |    43|
-|16    |    \genblk1[4].madd24_inst   |madd24_9                          |    43|
-|17    |    \genblk1[5].madd24_inst   |madd24_10                         |    43|
-|18    |    \genblk1[6].madd24_inst   |madd24_11                         |    43|
-|19    |    \genblk1[7].madd24_inst   |madd24_12                         |    43|
-|20    |    \genblk1[8].madd24_inst   |madd24_13                         |    43|
-|21    |    \genblk1[9].madd24_inst   |madd24_14                         |    43|
-|22    |    \genblk2[0].add24_inst    |add24_15                          |   266|
-|23    |    \genblk2[10].add24_inst   |add24_16                          |   626|
-|24    |    \genblk2[11].add24_inst   |add24_17                          |    26|
-|25    |    \genblk2[12].add24_inst   |add24_18                          |   177|
-|26    |    \genblk2[13].add24_inst   |add24_19                          |   319|
-|27    |    \genblk2[14].add24_inst   |add24_20                          |    62|
-|28    |    \genblk2[1].add24_inst    |add24_21                          |   503|
-|29    |    \genblk2[2].add24_inst    |add24_22                          |   397|
-|30    |    \genblk2[3].add24_inst    |add24_23                          |    69|
-|31    |    \genblk2[4].add24_inst    |add24_24                          |   917|
-|32    |    \genblk2[5].add24_inst    |add24_25                          |   354|
-|33    |    \genblk2[6].add24_inst    |add24_26                          |   257|
-|34    |    \genblk2[7].add24_inst    |add24_27                          |   350|
-|35    |    \genblk2[8].add24_inst    |add24_28                          |   224|
-|36    |    \genblk2[9].add24_inst    |add24_29                          |   350|
-+------+------------------------------+----------------------------------+------+
++------+-----------------------------+--------------------------------+------+
+|      |Instance                     |Module                          |Cells |
++------+-----------------------------+--------------------------------+------+
+|1     |top                          |                                | 14273|
+|2     |  mult384x32_inst            |mult384x64                      |  8024|
+|3     |    add384_inst              |addsub384                       |  1528|
+|4     |    \genblk1[0].madd64_inst  |madd64                          |  1211|
+|5     |      delayA10               |delay_line__parameterized8_154  |    26|
+|6     |      delayA12               |delay_line__parameterized11_155 |    34|
+|7     |      delayA13               |delay_line__parameterized12_156 |    34|
+|8     |      delayA14               |delay_line__parameterized14_157 |    34|
+|9     |      delayA15               |delay_line__parameterized15_158 |    26|
+|10    |      delayA3                |delay_line__parameterized1_159  |    34|
+|11    |      delayA4                |delay_line__parameterized2_160  |    34|
+|12    |      delayA5                |delay_line__parameterized3_161  |    34|
+|13    |      delayA6                |delay_line__parameterized4_162  |    34|
+|14    |      delayA8                |delay_line__parameterized6_163  |    34|
+|15    |      delayA9                |delay_line__parameterized7_164  |    34|
+|16    |      delayB10               |delay_line__parameterized9_165  |    34|
+|17    |      delayB11               |delay_line__parameterized10_166 |    34|
+|18    |      delayB12               |delay_line__parameterized11_167 |    34|
+|19    |      delayB13               |delay_line__parameterized13_168 |    26|
+|20    |      delayB15               |delay_line__parameterized16_169 |    34|
+|21    |      delayB16               |delay_line__parameterized17_170 |    26|
+|22    |      delayB3                |delay_line__parameterized1_171  |    34|
+|23    |      delayB5                |delay_line__parameterized3_172  |    34|
+|24    |      delayB6                |delay_line__parameterized4_173  |    34|
+|25    |      delayB7                |delay_line__parameterized5_174  |    26|
+|26    |      delayB8                |delay_line__parameterized6_175  |    34|
+|27    |      delayB9                |delay_line__parameterized7_176  |    34|
+|28    |      delayC1                |delay_line_177                  |    17|
+|29    |      delayC2                |delay_line__parameterized0_178  |    94|
+|30    |      delayP1                |delay_line__parameterized19_179 |    75|
+|31    |      delayP10               |delay_line__parameterized18_180 |    63|
+|32    |      delayP13               |delay_line__parameterized2_181  |    34|
+|33    |      delayP15               |delay_line_182                  |    17|
+|34    |      delayP3                |delay_line__parameterized14_183 |    76|
+|35    |      delayP6                |delay_line__parameterized10_184 |    76|
+|36    |    \genblk1[1].madd64_inst  |madd64_6                        |  1057|
+|37    |      delayA10               |delay_line__parameterized8_123  |    26|
+|38    |      delayA12               |delay_line__parameterized11_124 |    34|
+|39    |      delayA13               |delay_line__parameterized12_125 |    34|
+|40    |      delayA14               |delay_line__parameterized14_126 |    34|
+|41    |      delayA15               |delay_line__parameterized15_127 |    26|
+|42    |      delayA3                |delay_line__parameterized1_128  |    34|
+|43    |      delayA4                |delay_line__parameterized2_129  |    34|
+|44    |      delayA5                |delay_line__parameterized3_130  |    34|
+|45    |      delayA6                |delay_line__parameterized4_131  |    34|
+|46    |      delayA8                |delay_line__parameterized6_132  |    34|
+|47    |      delayA9                |delay_line__parameterized7_133  |    34|
+|48    |      delayB10               |delay_line__parameterized9_134  |    34|
+|49    |      delayB11               |delay_line__parameterized10_135 |    34|
+|50    |      delayB12               |delay_line__parameterized11_136 |    34|
+|51    |      delayB13               |delay_line__parameterized13_137 |    26|
+|52    |      delayB15               |delay_line__parameterized16_138 |    34|
+|53    |      delayB16               |delay_line__parameterized17_139 |    26|
+|54    |      delayB3                |delay_line__parameterized1_140  |    34|
+|55    |      delayB5                |delay_line__parameterized3_141  |    34|
+|56    |      delayB6                |delay_line__parameterized4_142  |    34|
+|57    |      delayB7                |delay_line__parameterized5_143  |    26|
+|58    |      delayB8                |delay_line__parameterized6_144  |    34|
+|59    |      delayB9                |delay_line__parameterized7_145  |    34|
+|60    |      delayC1                |delay_line_146                  |    17|
+|61    |      delayC2                |delay_line__parameterized0_147  |    94|
+|62    |      delayP1                |delay_line__parameterized19_148 |    34|
+|63    |      delayP10               |delay_line__parameterized18_149 |    34|
+|64    |      delayP13               |delay_line__parameterized2_150  |    34|
+|65    |      delayP15               |delay_line_151                  |    17|
+|66    |      delayP3                |delay_line__parameterized14_152 |    34|
+|67    |      delayP6                |delay_line__parameterized10_153 |    34|
+|68    |    \genblk1[2].madd64_inst  |madd64_7                        |  1057|
+|69    |      delayA10               |delay_line__parameterized8_92   |    26|
+|70    |      delayA12               |delay_line__parameterized11_93  |    34|
+|71    |      delayA13               |delay_line__parameterized12_94  |    34|
+|72    |      delayA14               |delay_line__parameterized14_95  |    34|
+|73    |      delayA15               |delay_line__parameterized15_96  |    26|
+|74    |      delayA3                |delay_line__parameterized1_97   |    34|
+|75    |      delayA4                |delay_line__parameterized2_98   |    34|
+|76    |      delayA5                |delay_line__parameterized3_99   |    34|
+|77    |      delayA6                |delay_line__parameterized4_100  |    34|
+|78    |      delayA8                |delay_line__parameterized6_101  |    34|
+|79    |      delayA9                |delay_line__parameterized7_102  |    34|
+|80    |      delayB10               |delay_line__parameterized9_103  |    34|
+|81    |      delayB11               |delay_line__parameterized10_104 |    34|
+|82    |      delayB12               |delay_line__parameterized11_105 |    34|
+|83    |      delayB13               |delay_line__parameterized13_106 |    26|
+|84    |      delayB15               |delay_line__parameterized16_107 |    34|
+|85    |      delayB16               |delay_line__parameterized17_108 |    26|
+|86    |      delayB3                |delay_line__parameterized1_109  |    34|
+|87    |      delayB5                |delay_line__parameterized3_110  |    34|
+|88    |      delayB6                |delay_line__parameterized4_111  |    34|
+|89    |      delayB7                |delay_line__parameterized5_112  |    26|
+|90    |      delayB8                |delay_line__parameterized6_113  |    34|
+|91    |      delayB9                |delay_line__parameterized7_114  |    34|
+|92    |      delayC1                |delay_line_115                  |    17|
+|93    |      delayC2                |delay_line__parameterized0_116  |    94|
+|94    |      delayP1                |delay_line__parameterized19_117 |    34|
+|95    |      delayP10               |delay_line__parameterized18_118 |    34|
+|96    |      delayP13               |delay_line__parameterized2_119  |    34|
+|97    |      delayP15               |delay_line_120                  |    17|
+|98    |      delayP3                |delay_line__parameterized14_121 |    34|
+|99    |      delayP6                |delay_line__parameterized10_122 |    34|
+|100   |    \genblk1[3].madd64_inst  |madd64_8                        |  1057|
+|101   |      delayA10               |delay_line__parameterized8_61   |    26|
+|102   |      delayA12               |delay_line__parameterized11_62  |    34|
+|103   |      delayA13               |delay_line__parameterized12_63  |    34|
+|104   |      delayA14               |delay_line__parameterized14_64  |    34|
+|105   |      delayA15               |delay_line__parameterized15_65  |    26|
+|106   |      delayA3                |delay_line__parameterized1_66   |    34|
+|107   |      delayA4                |delay_line__parameterized2_67   |    34|
+|108   |      delayA5                |delay_line__parameterized3_68   |    34|
+|109   |      delayA6                |delay_line__parameterized4_69   |    34|
+|110   |      delayA8                |delay_line__parameterized6_70   |    34|
+|111   |      delayA9                |delay_line__parameterized7_71   |    34|
+|112   |      delayB10               |delay_line__parameterized9_72   |    34|
+|113   |      delayB11               |delay_line__parameterized10_73  |    34|
+|114   |      delayB12               |delay_line__parameterized11_74  |    34|
+|115   |      delayB13               |delay_line__parameterized13_75  |    26|
+|116   |      delayB15               |delay_line__parameterized16_76  |    34|
+|117   |      delayB16               |delay_line__parameterized17_77  |    26|
+|118   |      delayB3                |delay_line__parameterized1_78   |    34|
+|119   |      delayB5                |delay_line__parameterized3_79   |    34|
+|120   |      delayB6                |delay_line__parameterized4_80   |    34|
+|121   |      delayB7                |delay_line__parameterized5_81   |    26|
+|122   |      delayB8                |delay_line__parameterized6_82   |    34|
+|123   |      delayB9                |delay_line__parameterized7_83   |    34|
+|124   |      delayC1                |delay_line_84                   |    17|
+|125   |      delayC2                |delay_line__parameterized0_85   |    94|
+|126   |      delayP1                |delay_line__parameterized19_86  |    34|
+|127   |      delayP10               |delay_line__parameterized18_87  |    34|
+|128   |      delayP13               |delay_line__parameterized2_88   |    34|
+|129   |      delayP15               |delay_line_89                   |    17|
+|130   |      delayP3                |delay_line__parameterized14_90  |    34|
+|131   |      delayP6                |delay_line__parameterized10_91  |    34|
+|132   |    \genblk1[4].madd64_inst  |madd64_9                        |  1057|
+|133   |      delayA10               |delay_line__parameterized8_30   |    26|
+|134   |      delayA12               |delay_line__parameterized11_31  |    34|
+|135   |      delayA13               |delay_line__parameterized12_32  |    34|
+|136   |      delayA14               |delay_line__parameterized14_33  |    34|
+|137   |      delayA15               |delay_line__parameterized15_34  |    26|
+|138   |      delayA3                |delay_line__parameterized1_35   |    34|
+|139   |      delayA4                |delay_line__parameterized2_36   |    34|
+|140   |      delayA5                |delay_line__parameterized3_37   |    34|
+|141   |      delayA6                |delay_line__parameterized4_38   |    34|
+|142   |      delayA8                |delay_line__parameterized6_39   |    34|
+|143   |      delayA9                |delay_line__parameterized7_40   |    34|
+|144   |      delayB10               |delay_line__parameterized9_41   |    34|
+|145   |      delayB11               |delay_line__parameterized10_42  |    34|
+|146   |      delayB12               |delay_line__parameterized11_43  |    34|
+|147   |      delayB13               |delay_line__parameterized13_44  |    26|
+|148   |      delayB15               |delay_line__parameterized16_45  |    34|
+|149   |      delayB16               |delay_line__parameterized17_46  |    26|
+|150   |      delayB3                |delay_line__parameterized1_47   |    34|
+|151   |      delayB5                |delay_line__parameterized3_48   |    34|
+|152   |      delayB6                |delay_line__parameterized4_49   |    34|
+|153   |      delayB7                |delay_line__parameterized5_50   |    26|
+|154   |      delayB8                |delay_line__parameterized6_51   |    34|
+|155   |      delayB9                |delay_line__parameterized7_52   |    34|
+|156   |      delayC1                |delay_line_53                   |    17|
+|157   |      delayC2                |delay_line__parameterized0_54   |    94|
+|158   |      delayP1                |delay_line__parameterized19_55  |    34|
+|159   |      delayP10               |delay_line__parameterized18_56  |    34|
+|160   |      delayP13               |delay_line__parameterized2_57   |    34|
+|161   |      delayP15               |delay_line_58                   |    17|
+|162   |      delayP3                |delay_line__parameterized14_59  |    34|
+|163   |      delayP6                |delay_line__parameterized10_60  |    34|
+|164   |    \genblk1[5].madd64_inst  |madd64_10                       |  1057|
+|165   |      delayA10               |delay_line__parameterized8      |    26|
+|166   |      delayA12               |delay_line__parameterized11     |    34|
+|167   |      delayA13               |delay_line__parameterized12     |    34|
+|168   |      delayA14               |delay_line__parameterized14_11  |    34|
+|169   |      delayA15               |delay_line__parameterized15     |    26|
+|170   |      delayA3                |delay_line__parameterized1_12   |    34|
+|171   |      delayA4                |delay_line__parameterized2_13   |    34|
+|172   |      delayA5                |delay_line__parameterized3_14   |    34|
+|173   |      delayA6                |delay_line__parameterized4      |    34|
+|174   |      delayA8                |delay_line__parameterized6_15   |    34|
+|175   |      delayA9                |delay_line__parameterized7_16   |    34|
+|176   |      delayB10               |delay_line__parameterized9      |    34|
+|177   |      delayB11               |delay_line__parameterized10_17  |    34|
+|178   |      delayB12               |delay_line__parameterized11_18  |    34|
+|179   |      delayB13               |delay_line__parameterized13     |    26|
+|180   |      delayB15               |delay_line__parameterized16     |    34|
+|181   |      delayB16               |delay_line__parameterized17     |    26|
+|182   |      delayB3                |delay_line__parameterized1_19   |    34|
+|183   |      delayB5                |delay_line__parameterized3_20   |    34|
+|184   |      delayB6                |delay_line__parameterized4_21   |    34|
+|185   |      delayB7                |delay_line__parameterized5      |    26|
+|186   |      delayB8                |delay_line__parameterized6_22   |    34|
+|187   |      delayB9                |delay_line__parameterized7_23   |    34|
+|188   |      delayC1                |delay_line_24                   |    17|
+|189   |      delayC2                |delay_line__parameterized0      |    94|
+|190   |      delayP1                |delay_line__parameterized19     |    34|
+|191   |      delayP10               |delay_line__parameterized18_25  |    34|
+|192   |      delayP13               |delay_line__parameterized2_26   |    34|
+|193   |      delayP15               |delay_line_27                   |    17|
+|194   |      delayP3                |delay_line__parameterized14_28  |    34|
+|195   |      delayP6                |delay_line__parameterized10_29  |    34|
+|196   |  mult64x64_inst             |mult64x64                       |   562|
+|197   |    delayA10                 |delay_line__parameterized21     |    26|
+|198   |    delayA3                  |delay_line                      |    17|
+|199   |    delayA4                  |delay_line__parameterized1      |    34|
+|200   |    delayA5                  |delay_line__parameterized2      |    34|
+|201   |    delayA6                  |delay_line__parameterized3      |    34|
+|202   |    delayA8                  |delay_line__parameterized18     |    34|
+|203   |    delayA9                  |delay_line__parameterized6      |    34|
+|204   |    delayB10                 |delay_line__parameterized7      |    34|
+|205   |    delayB3                  |delay_line_0                    |    15|
+|206   |    delayB5                  |delay_line__parameterized2_1    |    34|
+|207   |    delayB6                  |delay_line__parameterized3_2    |    34|
+|208   |    delayB7                  |delay_line__parameterized20     |    26|
+|209   |    delayB8                  |delay_line__parameterized18_3   |    34|
+|210   |    delayB9                  |delay_line__parameterized6_4    |    34|
+|211   |    delayP1                  |delay_line__parameterized24     |    34|
+|212   |    delayP10                 |delay_line__parameterized18_5   |    26|
+|213   |    delayP3                  |delay_line__parameterized14     |    34|
+|214   |    delayP6                  |delay_line__parameterized10     |    34|
++------+-----------------------------+--------------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:44 ; elapsed = 00:00:49 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 9163 ; free virtual = 211743
-Synthesis current peak Physical Memory [PSS] (MB): peak = 2737.633; parent = 2553.845; children = 184.184
-Synthesis current peak Virtual Memory [VSS] (MB): peak = 4602.090; parent = 3623.320; children = 978.770
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:30 ; elapsed = 00:00:39 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46309 ; free virtual = 211975
+Synthesis current peak Physical Memory [PSS] (MB): peak = 2666.364; parent = 2483.189; children = 183.600
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 4387.133; parent = 3401.395; children = 985.738
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 22 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:44 ; elapsed = 00:00:49 . Memory (MB): peak = 3623.316 ; gain = 1906.398 ; free physical = 9171 ; free virtual = 211751
-Synthesis Optimization Complete : Time (s): cpu = 00:00:44 ; elapsed = 00:00:49 . Memory (MB): peak = 3623.324 ; gain = 1906.398 ; free physical = 9274 ; free virtual = 211853
+Synthesis finished with 0 errors, 0 critical warnings and 182 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:30 ; elapsed = 00:00:39 . Memory (MB): peak = 3401.391 ; gain = 1684.219 ; free physical = 46309 ; free virtual = 211976
+Synthesis Optimization Complete : Time (s): cpu = 00:00:30 ; elapsed = 00:00:40 . Memory (MB): peak = 3401.398 ; gain = 1684.219 ; free physical = 46419 ; free virtual = 212086
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.1 . Memory (MB): peak = 3623.324 ; gain = 0.000 ; free physical = 9219 ; free virtual = 211799
-INFO: [Netlist 29-17] Analyzing 440 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.12 . Memory (MB): peak = 3401.398 ; gain = 0.000 ; free physical = 46409 ; free virtual = 212076
+INFO: [Netlist 29-17] Analyzing 1022 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3671.340 ; gain = 0.000 ; free physical = 8366 ; free virtual = 210945
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3498.195 ; gain = 0.000 ; free physical = 46273 ; free virtual = 211940
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 440 instances were transformed.
+  A total of 894 instances were transformed.
   BUFG => BUFGCE: 1 instance 
-  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 50 instances
-  IBUF => IBUF (IBUFCTRL, INBUF): 389 instances
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 120 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 773 instances
 
-Synth Design complete, checksum: 92a1cb30
+Synth Design complete, checksum: 37269e88
 INFO: [Common 17-83] Releasing license: Synthesis
-35 Infos, 22 Warnings, 0 Critical Warnings and 0 Errors encountered.
+108 Infos, 101 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:51 ; elapsed = 00:00:54 . Memory (MB): peak = 3671.340 ; gain = 1960.359 ; free physical = 8263 ; free virtual = 210843
-INFO: [Common 17-1381] The checkpoint '/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1/mont_to_fe_dsp24.dcp' has been generated.
-INFO: [runtcl-4] Executing : report_utilization -file mont_to_fe_dsp24_utilization_synth.rpt -pb mont_to_fe_dsp24_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Thu Aug 10 17:16:22 2023...
+synth_design: Time (s): cpu = 00:00:40 ; elapsed = 00:00:47 . Memory (MB): peak = 3498.195 ; gain = 1786.961 ; free physical = 46496 ; free virtual = 212163
+INFO: [Common 17-1381] The checkpoint '/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_dsp64.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file mont_mult384_dsp64_utilization_synth.rpt -pb mont_mult384_dsp64_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Thu Aug 17 13:40:58 2023...

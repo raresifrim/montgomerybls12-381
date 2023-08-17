@@ -1,5 +1,4 @@
-`timescale 100ps/100ps
-
+//(* use_dsp = "yes" *)
 module karatsuba64 #(
     parameter wI = 64,
     parameter wO = 2 * wI

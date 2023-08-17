@@ -1,3 +1,18 @@
+/* to be placed in RTL Blackbox json file:
+"rtl_performance":{
+	"latency":"321",
+	"II":"321"
+},
+"rtl_resource_usage":{
+	"FF":"1958",
+	"LUT":"7244",
+	"BRAM":"0",
+	"URAM":"0",
+	"DSP":"42"
+}
+*/
+
+
 //this is based on the mont_mult384_dsp24 module modifed in order to accept only one input
 //which will be converted from Montgomery form to Field Element
 module mont_to_fe_dsp24(
@@ -21,10 +36,10 @@ module mont_to_fe_dsp24(
         FINAL_REDUCTION = 2'b11;
         
     reg [23:0] temp [31:0]; //reg memory that holds the full montogmery result
-    reg [383:0] areg, breg;
+    reg [383:0] areg;
     reg [2:0] current_state;
     reg [4:0] counter_i = 0; //reg used for main loop counting
-    reg [4:0] counter_j = 0; //reg used for input loop counting
+    reg [3:0] counter_j = 0; //reg used for input loop counting
     reg [23:0] m; //reg that holds N_prime multiplication
     integer i=0;
     
@@ -58,7 +73,6 @@ module mont_to_fe_dsp24(
             counter_i <= 0;
             counter_j <= 0;
             areg <= 0;
-            breg <= 0;
         end
         else if(ap_ce)
             case(current_state) //start algorithm on active ap_start and reset everything
@@ -82,7 +96,7 @@ module mont_to_fe_dsp24(
                 
                 N_PRIME_STEP: begin //wait for m to be calculated as we can't move further without it
                   //here we only wait for 4 cycles
-                   if(counter_i == 8'd16)
+                   if(counter_i == 5'd16)
                         current_state <= FINAL_REDUCTION;
                   else begin 
                     counter_j <= counter_j + 1'b1;
@@ -107,7 +121,7 @@ module mont_to_fe_dsp24(
                                 temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
                                 temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]};
                     end
-                    else if(counter_j == 5'd22) begin //we now we need 21 cycles for the output to be produced
+                    else if(counter_j == 4'd14) begin //we now we need 13 cycles for the output to be produced
                         current_state <= N_PRIME_STEP;
                         counter_j <= 0;
                         counter_i <= counter_i + 1'b1;

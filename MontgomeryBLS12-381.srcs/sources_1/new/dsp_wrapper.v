@@ -1,3 +1,388 @@
+//DSP wrappers for 24 bit operations such as add, mult, mult-add and row multiplication
+//this file is called dsp_wrapper and not dsp24_wrapper because these wrappers are the starting point
+//afterwards the dsp32, dsp48 and dsp64 wrappers were added in different files that contain the proper name
+
+module addsub384(input clk,
+              input ce,
+              input sclr,
+              input subtract, //0 - addition, 1 - subtraction
+              input [383:0] A, B,
+              output [383:0] P,
+              output CARRYOUT);
+
+//this modules calculates the sum/subtraction of two 384bit numbers
+//be aware the this is not fully pipilined as for this usecase is not required (no extra inputs are fed until final result is done)
+//if pipeline is needed, than each output must pe delayed by a level of registers
+//in this current implementation a new output takes at most 9 cycles to pe computed
+
+wire [8:1] CARRY;
+wire [29:0] Ai [7:0];
+wire [17:0] Bi [7:0];
+wire [47:0] Ci [7:0];
+
+assign CARRYOUT = CARRY[8];
+
+genvar i;
+generate
+for(i=0; i<8;i=i+1) begin
+    
+    assign Ci[i] = A[48*i + 47 : 48*i];
+    assign Ai[i] = B[48*i + 47 : 48*i + 18];
+    assign Bi[i] = B[48*i + 17 : 48*i];
+    
+    if(i == 0) begin //first DSP doesn't need a carryin
+        DSP48E2 #(
+      // Feature Control Attributes: Data Path Selection
+      .AMULTSEL("A"),                    // Selects A input to multiplier (A, AD)
+      .A_INPUT("DIRECT"),                // Selects A input source, "DIRECT" (A port) or "CASCADE" (ACIN port)
+      .BMULTSEL("B"),                    // Selects B input to multiplier (AD, B)
+      .B_INPUT("DIRECT"),                // Selects B input source, "DIRECT" (B port) or "CASCADE" (BCIN port)
+      .PREADDINSEL("A"),                 // Selects input to pre-adder (A, B)
+      .RND(48'h000000000000),            // Rounding Constant
+      .USE_MULT("NONE"),             // Select multiplier usage (DYNAMIC, MULTIPLY, NONE)
+      .USE_SIMD("ONE48"),                // SIMD selection (FOUR12, ONE48, TWO24)
+      .USE_WIDEXOR("FALSE"),             // Use the Wide XOR function (FALSE, TRUE)
+      .XORSIMD("XOR24_48_96"),           // Mode of operation for the Wide XOR (XOR12, XOR24_48_96)
+      // Pattern Detector Attributes: Pattern Detection Configuration
+      .AUTORESET_PATDET("NO_RESET"),     // NO_RESET, RESET_MATCH, RESET_NOT_MATCH
+      .AUTORESET_PRIORITY("RESET"),      // Priority of AUTORESET vs. CEP (CEP, RESET).
+      .MASK(48'h3fffffffffff),           // 48-bit mask value for pattern detect (1=ignore)
+      .PATTERN(48'h000000000000),        // 48-bit pattern match for pattern detect
+      .SEL_MASK("MASK"),                 // C, MASK, ROUNDING_MODE1, ROUNDING_MODE2
+      .SEL_PATTERN("PATTERN"),           // Select pattern value (C, PATTERN)
+      .USE_PATTERN_DETECT("NO_PATDET"),  // Enable pattern detect (NO_PATDET, PATDET)
+      // Programmable Inversion Attributes: Specifies built-in programmable inversion on specific pins
+      .IS_ALUMODE_INVERTED(4'b0000),     // Optional inversion for ALUMODE
+      .IS_CARRYIN_INVERTED(1'b0),        // Optional inversion for CARRYIN
+      .IS_CLK_INVERTED(1'b0),            // Optional inversion for CLK
+      .IS_INMODE_INVERTED(5'b00000),     // Optional inversion for INMODE
+      .IS_OPMODE_INVERTED(9'b000000000), // Optional inversion for OPMODE
+      .IS_RSTALLCARRYIN_INVERTED(1'b0),  // Optional inversion for RSTALLCARRYIN
+      .IS_RSTALUMODE_INVERTED(1'b0),     // Optional inversion for RSTALUMODE
+      .IS_RSTA_INVERTED(1'b0),           // Optional inversion for RSTA
+      .IS_RSTB_INVERTED(1'b0),           // Optional inversion for RSTB
+      .IS_RSTCTRL_INVERTED(1'b0),        // Optional inversion for RSTCTRL
+      .IS_RSTC_INVERTED(1'b0),           // Optional inversion for RSTC
+      .IS_RSTD_INVERTED(1'b0),           // Optional inversion for RSTD
+      .IS_RSTINMODE_INVERTED(1'b0),      // Optional inversion for RSTINMODE
+      .IS_RSTM_INVERTED(1'b0),           // Optional inversion for RSTM
+      .IS_RSTP_INVERTED(1'b0),           // Optional inversion for RSTP
+      // Register Control Attributes: Pipeline Register Configuration
+      .ACASCREG(1),                      // Number of pipeline stages between A/ACIN and ACOUT (0-2)
+      .ADREG(0),                         // Pipeline stages for pre-adder (0-1)
+      .ALUMODEREG(0),                    // Pipeline stages for ALUMODE (0-1)
+      .AREG(1),                          // Pipeline stages for A (0-2)
+      .BCASCREG(1),                      // Number of pipeline stages between B/BCIN and BCOUT (0-2)
+      .BREG(1),                          // Pipeline stages for B (0-2)
+      .CARRYINREG(0),                    // Pipeline stages for CARRYIN (0-1)
+      .CARRYINSELREG(0),                 // Pipeline stages for CARRYINSEL (0-1)
+      .CREG(1),                          // Pipeline stages for C (0-1)
+      .DREG(0),                          // Pipeline stages for D (0-1)
+      .INMODEREG(0),                     // Pipeline stages for INMODE (0-1)
+      .MREG(0),                          // Multiplier pipeline stages (0-1)
+      .OPMODEREG(1),                     // Pipeline stages for OPMODE (0-1)
+      .PREG(1)                           // Number of pipeline stages for P (0-1)
+   )
+   DSP48E2_inst (
+      // Cascade outputs: Cascade Ports
+      .ACOUT(),                   // 30-bit output: A port cascade
+      .BCOUT(),                   // 18-bit output: B cascade
+      .CARRYCASCOUT(CARRY[i+1]),     // 1-bit output: Cascade carry
+      .MULTSIGNOUT(),       // 1-bit output: Multiplier sign cascade
+      .PCOUT(),                   // 48-bit output: Cascade output
+      // Control outputs: Control Inputs/Status Bits
+      .OVERFLOW(),             // 1-bit output: Overflow in add/acc
+      .PATTERNBDETECT(), // 1-bit output: Pattern bar detect
+      .PATTERNDETECT(),   // 1-bit output: Pattern detect
+      .UNDERFLOW(),           // 1-bit output: Underflow in add/acc
+      // Data outputs: Data Ports
+      .CARRYOUT(),             // 4-bit output: Carry
+      .P(P[48*i + 47 : 48*i]),                           // 48-bit output: Primary data
+      .XOROUT(),                 // 8-bit output: XOR data
+      // Cascade inputs: Cascade Ports
+      .ACIN(30'b0),                     // 30-bit input: A cascade data
+      .BCIN(18'b0),                     // 18-bit input: B cascade
+      .CARRYCASCIN(1'b0),       // 1-bit input: Cascade carry
+      .MULTSIGNIN(1'b0),         // 1-bit input: Multiplier sign cascade
+      .PCIN(48'b0),                     // 48-bit input: P cascade
+      // Control inputs: Control Inputs/Status Bits
+      .ALUMODE({2'b00, subtract, subtract}),               // 4-bit input: ALU control
+      .CARRYINSEL(3'b000),         // 3-bit input: Carry select
+      .CLK(clk),                       // 1-bit input: Clock
+      .INMODE(5'b0),                 // 5-bit input: INMODE control
+      .OPMODE(9'b000110011),                 // 9-bit input: Operation mode
+      // Data inputs: Data Ports
+      .A(Ai[i]),                           // 30-bit input: A data
+      .B(Bi[i]),                           // 18-bit input: B data
+      .C(Ci[i]),                           // 48-bit input: C data
+      .CARRYIN(1'b0),               // 1-bit input: Carry-in
+      .D(27'b0),                           // 27-bit input: D data
+      // Reset/Clock Enable inputs: Reset/Clock Enable Inputs
+      .CEA1(1'b0),                     // 1-bit input: Clock enable for 1st stage AREG
+      .CEA2(ce),                     // 1-bit input: Clock enable for 2nd stage AREG
+      .CEAD(1'b0),                     // 1-bit input: Clock enable for ADREG
+      .CEALUMODE(1'b0),           // 1-bit input: Clock enable for ALUMODE
+      .CEB1(1'b0),                     // 1-bit input: Clock enable for 1st stage BREG
+      .CEB2(ce),                     // 1-bit input: Clock enable for 2nd stage BREG
+      .CEC(ce),                       // 1-bit input: Clock enable for CREG
+      .CECARRYIN(1'b0),           // 1-bit input: Clock enable for CARRYINREG
+      .CECTRL(ce),                 // 1-bit input: Clock enable for OPMODEREG and CARRYINSELREG
+      .CED(1'b0),                       // 1-bit input: Clock enable for DREG
+      .CEINMODE(1'b0),             // 1-bit input: Clock enable for INMODEREG
+      .CEM(1'b0),                       // 1-bit input: Clock enable for MREG
+      .CEP(ce),                       // 1-bit input: Clock enable for PREG
+      .RSTA(sclr),                     // 1-bit input: Reset for AREG
+      .RSTALLCARRYIN(1'b0),   // 1-bit input: Reset for CARRYINREG
+      .RSTALUMODE(1'b0),         // 1-bit input: Reset for ALUMODEREG
+      .RSTB(sclr),                     // 1-bit input: Reset for BREG
+      .RSTC(sclr),                     // 1-bit input: Reset for CREG
+      .RSTCTRL(sclr),               // 1-bit input: Reset for OPMODEREG and CARRYINSELREG
+      .RSTD(1'b0),                     // 1-bit input: Reset for DREG and ADREG
+      .RSTINMODE(1'b0),           // 1-bit input: Reset for INMODEREG
+      .RSTM(1'b0),                     // 1-bit input: Reset for MREG
+      .RSTP(sclr)                      // 1-bit input: Reset for PREG
+   );
+    end
+    else if(i > 0 && i < 7) begin
+    
+    DSP48E2 #(
+      // Feature Control Attributes: Data Path Selection
+      .AMULTSEL("A"),                    // Selects A input to multiplier (A, AD)
+      .A_INPUT("DIRECT"),                // Selects A input source, "DIRECT" (A port) or "CASCADE" (ACIN port)
+      .BMULTSEL("B"),                    // Selects B input to multiplier (AD, B)
+      .B_INPUT("DIRECT"),                // Selects B input source, "DIRECT" (B port) or "CASCADE" (BCIN port)
+      .PREADDINSEL("A"),                 // Selects input to pre-adder (A, B)
+      .RND(48'h000000000000),            // Rounding Constant
+      .USE_MULT("NONE"),             // Select multiplier usage (DYNAMIC, MULTIPLY, NONE)
+      .USE_SIMD("ONE48"),                // SIMD selection (FOUR12, ONE48, TWO24)
+      .USE_WIDEXOR("FALSE"),             // Use the Wide XOR function (FALSE, TRUE)
+      .XORSIMD("XOR24_48_96"),           // Mode of operation for the Wide XOR (XOR12, XOR24_48_96)
+      // Pattern Detector Attributes: Pattern Detection Configuration
+      .AUTORESET_PATDET("NO_RESET"),     // NO_RESET, RESET_MATCH, RESET_NOT_MATCH
+      .AUTORESET_PRIORITY("RESET"),      // Priority of AUTORESET vs. CEP (CEP, RESET).
+      .MASK(48'h3fffffffffff),           // 48-bit mask value for pattern detect (1=ignore)
+      .PATTERN(48'h000000000000),        // 48-bit pattern match for pattern detect
+      .SEL_MASK("MASK"),                 // C, MASK, ROUNDING_MODE1, ROUNDING_MODE2
+      .SEL_PATTERN("PATTERN"),           // Select pattern value (C, PATTERN)
+      .USE_PATTERN_DETECT("NO_PATDET"),  // Enable pattern detect (NO_PATDET, PATDET)
+      // Programmable Inversion Attributes: Specifies built-in programmable inversion on specific pins
+      .IS_ALUMODE_INVERTED(4'b0000),     // Optional inversion for ALUMODE
+      .IS_CARRYIN_INVERTED(1'b0),        // Optional inversion for CARRYIN
+      .IS_CLK_INVERTED(1'b0),            // Optional inversion for CLK
+      .IS_INMODE_INVERTED(5'b00000),     // Optional inversion for INMODE
+      .IS_OPMODE_INVERTED(9'b000000000), // Optional inversion for OPMODE
+      .IS_RSTALLCARRYIN_INVERTED(1'b0),  // Optional inversion for RSTALLCARRYIN
+      .IS_RSTALUMODE_INVERTED(1'b0),     // Optional inversion for RSTALUMODE
+      .IS_RSTA_INVERTED(1'b0),           // Optional inversion for RSTA
+      .IS_RSTB_INVERTED(1'b0),           // Optional inversion for RSTB
+      .IS_RSTCTRL_INVERTED(1'b0),        // Optional inversion for RSTCTRL
+      .IS_RSTC_INVERTED(1'b0),           // Optional inversion for RSTC
+      .IS_RSTD_INVERTED(1'b0),           // Optional inversion for RSTD
+      .IS_RSTINMODE_INVERTED(1'b0),      // Optional inversion for RSTINMODE
+      .IS_RSTM_INVERTED(1'b0),           // Optional inversion for RSTM
+      .IS_RSTP_INVERTED(1'b0),           // Optional inversion for RSTP
+      // Register Control Attributes: Pipeline Register Configuration
+      .ACASCREG(1),                      // Number of pipeline stages between A/ACIN and ACOUT (0-2)
+      .ADREG(0),                         // Pipeline stages for pre-adder (0-1)
+      .ALUMODEREG(0),                    // Pipeline stages for ALUMODE (0-1)
+      .AREG(1),                          // Pipeline stages for A (0-2)
+      .BCASCREG(1),                      // Number of pipeline stages between B/BCIN and BCOUT (0-2)
+      .BREG(1),                          // Pipeline stages for B (0-2)
+      .CARRYINREG(0),                    // Pipeline stages for CARRYIN (0-1)
+      .CARRYINSELREG(0),                 // Pipeline stages for CARRYINSEL (0-1)
+      .CREG(1),                          // Pipeline stages for C (0-1)
+      .DREG(0),                          // Pipeline stages for D (0-1)
+      .INMODEREG(0),                     // Pipeline stages for INMODE (0-1)
+      .MREG(0),                          // Multiplier pipeline stages (0-1)
+      .OPMODEREG(1),                     // Pipeline stages for OPMODE (0-1)
+      .PREG(1)                           // Number of pipeline stages for P (0-1)
+   )
+   DSP48E2_inst (
+      // Cascade outputs: Cascade Ports
+      .ACOUT(),                   // 30-bit output: A port cascade
+      .BCOUT(),                   // 18-bit output: B cascade
+      .CARRYCASCOUT(CARRY[i+1]),     // 1-bit output: Cascade carry
+      .MULTSIGNOUT(),       // 1-bit output: Multiplier sign cascade
+      .PCOUT(),                   // 48-bit output: Cascade output
+      // Control outputs: Control Inputs/Status Bits
+      .OVERFLOW(),             // 1-bit output: Overflow in add/acc
+      .PATTERNBDETECT(), // 1-bit output: Pattern bar detect
+      .PATTERNDETECT(),   // 1-bit output: Pattern detect
+      .UNDERFLOW(),           // 1-bit output: Underflow in add/acc
+      // Data outputs: Data Ports
+      .CARRYOUT(),             // 4-bit output: Carry
+      .P(P[48*i + 47 : 48*i]),                           // 48-bit output: Primary data
+      .XOROUT(),                 // 8-bit output: XOR data
+      // Cascade inputs: Cascade Ports
+      .ACIN(30'b0),                     // 30-bit input: A cascade data
+      .BCIN(18'b0),                     // 18-bit input: B cascade
+      .CARRYCASCIN(CARRY[i]),       // 1-bit input: Cascade carry
+      .MULTSIGNIN(1'b0),         // 1-bit input: Multiplier sign cascade
+      .PCIN(48'b0),                     // 48-bit input: P cascade
+      // Control inputs: Control Inputs/Status Bits
+      .ALUMODE({2'b00, subtract, subtract}),               // 4-bit input: ALU control
+      .CARRYINSEL(3'b010),         // 3-bit input: Carry select
+      .CLK(clk),                       // 1-bit input: Clock
+      .INMODE(5'b0),                 // 5-bit input: INMODE control
+      .OPMODE(9'b000110011),                 // 9-bit input: Operation mode
+      // Data inputs: Data Ports
+      .A(Ai[i]),                           // 30-bit input: A data
+      .B(Bi[i]),                           // 18-bit input: B data
+      .C(Ci[i]),                           // 48-bit input: C data
+      .CARRYIN(1'b0),               // 1-bit input: Carry-in
+      .D(27'b0),                           // 27-bit input: D data
+      // Reset/Clock Enable inputs: Reset/Clock Enable Inputs
+      .CEA1(1'b0),                     // 1-bit input: Clock enable for 1st stage AREG
+      .CEA2(ce),                     // 1-bit input: Clock enable for 2nd stage AREG
+      .CEAD(1'b0),                     // 1-bit input: Clock enable for ADREG
+      .CEALUMODE(1'b0),           // 1-bit input: Clock enable for ALUMODE
+      .CEB1(1'b0),                     // 1-bit input: Clock enable for 1st stage BREG
+      .CEB2(ce),                     // 1-bit input: Clock enable for 2nd stage BREG
+      .CEC(ce),                       // 1-bit input: Clock enable for CREG
+      .CECARRYIN(1'b0),           // 1-bit input: Clock enable for CARRYINREG
+      .CECTRL(ce),                 // 1-bit input: Clock enable for OPMODEREG and CARRYINSELREG
+      .CED(1'b0),                       // 1-bit input: Clock enable for DREG
+      .CEINMODE(1'b0),             // 1-bit input: Clock enable for INMODEREG
+      .CEM(1'b0),                       // 1-bit input: Clock enable for MREG
+      .CEP(ce),                       // 1-bit input: Clock enable for PREG
+      .RSTA(sclr),                     // 1-bit input: Reset for AREG
+      .RSTALLCARRYIN(1'b0),   // 1-bit input: Reset for CARRYINREG
+      .RSTALUMODE(1'b0),         // 1-bit input: Reset for ALUMODEREG
+      .RSTB(sclr),                     // 1-bit input: Reset for BREG
+      .RSTC(sclr),                     // 1-bit input: Reset for CREG
+      .RSTCTRL(sclr),               // 1-bit input: Reset for OPMODEREG and CARRYINSELREG
+      .RSTD(1'b0),                     // 1-bit input: Reset for DREG and ADREG
+      .RSTINMODE(1'b0),           // 1-bit input: Reset for INMODEREG
+      .RSTM(1'b0),                     // 1-bit input: Reset for MREG
+      .RSTP(sclr)                      // 1-bit input: Reset for PREG
+   );
+   
+   end
+   else begin
+   
+   wire [2:0] TEMP_CARRY;
+   
+   DSP48E2 #(
+      // Feature Control Attributes: Data Path Selection
+      .AMULTSEL("A"),                    // Selects A input to multiplier (A, AD)
+      .A_INPUT("DIRECT"),                // Selects A input source, "DIRECT" (A port) or "CASCADE" (ACIN port)
+      .BMULTSEL("B"),                    // Selects B input to multiplier (AD, B)
+      .B_INPUT("DIRECT"),                // Selects B input source, "DIRECT" (B port) or "CASCADE" (BCIN port)
+      .PREADDINSEL("A"),                 // Selects input to pre-adder (A, B)
+      .RND(48'h000000000000),            // Rounding Constant
+      .USE_MULT("NONE"),             // Select multiplier usage (DYNAMIC, MULTIPLY, NONE)
+      .USE_SIMD("ONE48"),                // SIMD selection (FOUR12, ONE48, TWO24)
+      .USE_WIDEXOR("FALSE"),             // Use the Wide XOR function (FALSE, TRUE)
+      .XORSIMD("XOR24_48_96"),           // Mode of operation for the Wide XOR (XOR12, XOR24_48_96)
+      // Pattern Detector Attributes: Pattern Detection Configuration
+      .AUTORESET_PATDET("NO_RESET"),     // NO_RESET, RESET_MATCH, RESET_NOT_MATCH
+      .AUTORESET_PRIORITY("RESET"),      // Priority of AUTORESET vs. CEP (CEP, RESET).
+      .MASK(48'h3fffffffffff),           // 48-bit mask value for pattern detect (1=ignore)
+      .PATTERN(48'h000000000000),        // 48-bit pattern match for pattern detect
+      .SEL_MASK("MASK"),                 // C, MASK, ROUNDING_MODE1, ROUNDING_MODE2
+      .SEL_PATTERN("PATTERN"),           // Select pattern value (C, PATTERN)
+      .USE_PATTERN_DETECT("NO_PATDET"),  // Enable pattern detect (NO_PATDET, PATDET)
+      // Programmable Inversion Attributes: Specifies built-in programmable inversion on specific pins
+      .IS_ALUMODE_INVERTED(4'b0000),     // Optional inversion for ALUMODE
+      .IS_CARRYIN_INVERTED(1'b0),        // Optional inversion for CARRYIN
+      .IS_CLK_INVERTED(1'b0),            // Optional inversion for CLK
+      .IS_INMODE_INVERTED(5'b00000),     // Optional inversion for INMODE
+      .IS_OPMODE_INVERTED(9'b000000000), // Optional inversion for OPMODE
+      .IS_RSTALLCARRYIN_INVERTED(1'b0),  // Optional inversion for RSTALLCARRYIN
+      .IS_RSTALUMODE_INVERTED(1'b0),     // Optional inversion for RSTALUMODE
+      .IS_RSTA_INVERTED(1'b0),           // Optional inversion for RSTA
+      .IS_RSTB_INVERTED(1'b0),           // Optional inversion for RSTB
+      .IS_RSTCTRL_INVERTED(1'b0),        // Optional inversion for RSTCTRL
+      .IS_RSTC_INVERTED(1'b0),           // Optional inversion for RSTC
+      .IS_RSTD_INVERTED(1'b0),           // Optional inversion for RSTD
+      .IS_RSTINMODE_INVERTED(1'b0),      // Optional inversion for RSTINMODE
+      .IS_RSTM_INVERTED(1'b0),           // Optional inversion for RSTM
+      .IS_RSTP_INVERTED(1'b0),           // Optional inversion for RSTP
+      // Register Control Attributes: Pipeline Register Configuration
+      .ACASCREG(1),                      // Number of pipeline stages between A/ACIN and ACOUT (0-2)
+      .ADREG(0),                         // Pipeline stages for pre-adder (0-1)
+      .ALUMODEREG(0),                    // Pipeline stages for ALUMODE (0-1)
+      .AREG(1),                          // Pipeline stages for A (0-2)
+      .BCASCREG(1),                      // Number of pipeline stages between B/BCIN and BCOUT (0-2)
+      .BREG(1),                          // Pipeline stages for B (0-2)
+      .CARRYINREG(0),                    // Pipeline stages for CARRYIN (0-1)
+      .CARRYINSELREG(0),                 // Pipeline stages for CARRYINSEL (0-1)
+      .CREG(1),                          // Pipeline stages for C (0-1)
+      .DREG(0),                          // Pipeline stages for D (0-1)
+      .INMODEREG(0),                     // Pipeline stages for INMODE (0-1)
+      .MREG(0),                          // Multiplier pipeline stages (0-1)
+      .OPMODEREG(1),                     // Pipeline stages for OPMODE (0-1)
+      .PREG(1)                           // Number of pipeline stages for P (0-1)
+   )
+   DSP48E2_inst (
+      // Cascade outputs: Cascade Ports
+      .ACOUT(),                   // 30-bit output: A port cascade
+      .BCOUT(),                   // 18-bit output: B cascade
+      .CARRYCASCOUT(),     // 1-bit output: Cascade carry
+      .MULTSIGNOUT(),       // 1-bit output: Multiplier sign cascade
+      .PCOUT(),                   // 48-bit output: Cascade output
+      // Control outputs: Control Inputs/Status Bits
+      .OVERFLOW(),             // 1-bit output: Overflow in add/acc
+      .PATTERNBDETECT(), // 1-bit output: Pattern bar detect
+      .PATTERNDETECT(),   // 1-bit output: Pattern detect
+      .UNDERFLOW(),           // 1-bit output: Underflow in add/acc
+      // Data outputs: Data Ports
+      .CARRYOUT({CARRY[i+1], TEMP_CARRY}),             // 4-bit output: Carry
+      .P(P[48*i + 47 : 48*i]),                           // 48-bit output: Primary data
+      .XOROUT(),                 // 8-bit output: XOR data
+      // Cascade inputs: Cascade Ports
+      .ACIN(30'b0),                     // 30-bit input: A cascade data
+      .BCIN(18'b0),                     // 18-bit input: B cascade
+      .CARRYCASCIN(CARRY[i]),       // 1-bit input: Cascade carry
+      .MULTSIGNIN(1'b0),         // 1-bit input: Multiplier sign cascade
+      .PCIN(48'b0),                     // 48-bit input: P cascade
+      // Control inputs: Control Inputs/Status Bits
+      .ALUMODE({2'b00, subtract, subtract}),               // 4-bit input: ALU control
+      .CARRYINSEL(3'b010),         // 3-bit input: Carry select
+      .CLK(clk),                       // 1-bit input: Clock
+      .INMODE(5'b0),                 // 5-bit input: INMODE control
+      .OPMODE(9'b000110011),                 // 9-bit input: Operation mode
+      // Data inputs: Data Ports
+      .A(Ai[i]),                           // 30-bit input: A data
+      .B(Bi[i]),                           // 18-bit input: B data
+      .C(Ci[i]),                           // 48-bit input: C data
+      .CARRYIN(1'b0),               // 1-bit input: Carry-in
+      .D(27'b0),                           // 27-bit input: D data
+      // Reset/Clock Enable inputs: Reset/Clock Enable Inputs
+      .CEA1(1'b0),                     // 1-bit input: Clock enable for 1st stage AREG
+      .CEA2(ce),                     // 1-bit input: Clock enable for 2nd stage AREG
+      .CEAD(1'b0),                     // 1-bit input: Clock enable for ADREG
+      .CEALUMODE(1'b0),           // 1-bit input: Clock enable for ALUMODE
+      .CEB1(1'b0),                     // 1-bit input: Clock enable for 1st stage BREG
+      .CEB2(ce),                     // 1-bit input: Clock enable for 2nd stage BREG
+      .CEC(ce),                       // 1-bit input: Clock enable for CREG
+      .CECARRYIN(1'b0),           // 1-bit input: Clock enable for CARRYINREG
+      .CECTRL(ce),                 // 1-bit input: Clock enable for OPMODEREG and CARRYINSELREG
+      .CED(1'b0),                       // 1-bit input: Clock enable for DREG
+      .CEINMODE(1'b0),             // 1-bit input: Clock enable for INMODEREG
+      .CEM(1'b0),                       // 1-bit input: Clock enable for MREG
+      .CEP(ce),                       // 1-bit input: Clock enable for PREG
+      .RSTA(sclr),                     // 1-bit input: Reset for AREG
+      .RSTALLCARRYIN(1'b0),   // 1-bit input: Reset for CARRYINREG
+      .RSTALUMODE(1'b0),         // 1-bit input: Reset for ALUMODEREG
+      .RSTB(sclr),                     // 1-bit input: Reset for BREG
+      .RSTC(sclr),                     // 1-bit input: Reset for CREG
+      .RSTCTRL(sclr),               // 1-bit input: Reset for OPMODEREG and CARRYINSELREG
+      .RSTD(1'b0),                     // 1-bit input: Reset for DREG and ADREG
+      .RSTINMODE(1'b0),           // 1-bit input: Reset for INMODEREG
+      .RSTM(1'b0),                     // 1-bit input: Reset for MREG
+      .RSTP(sclr)                      // 1-bit input: Reset for PREG
+    );
+    
+    end
+
+end
+
+endgenerate
+              
+endmodule              
+
+
 (* use_dsp = "yes" *)
 module mult24x24 (input clk,
                   input [23:0] A,
@@ -327,11 +712,11 @@ module mult384x24(input clk,
                   output [407:0] result); //result + extra carry
 
     wire [47:0] p [15:0];
-    wire [23:0] s [15:0];
-    wire [16:0] carry;
-    assign carry[0] = 1'b0;
     
-    genvar i,j,k;
+    wire [383:0] A, B;    
+    wire carryout;
+    
+    genvar i;
     generate
     for(i=0; i<16; i=i+1) begin
         madd24 madd24_inst(clk, ce, sclr,
@@ -341,28 +726,27 @@ module mult384x24(input clk,
                            p[i]);        
     end
     
-    for(j=0; j<15; j=j+1) begin
-        add24 add24_inst(clk,
-                         carry[j],
-                         p[j][47:24],
-                         p[j+1][23:0],
-                         s[j],          
-                         carry[j+1]); 
+    for(i=1; i<16; i=i+1) begin
+        assign A[24*(i-1) + 23 : 24*(i-1)] = p[i-1][47:24]; 
+        assign B[24*(i-1) + 23 : 24*(i-1)] = p[i][23:0];
     end
     
-    add24 add24_last(clk,
-                     carry[15],
-                     c[407: 384],
-                     p[15][47:24],
-                     s[15],          
-                     carry[16]); 
+    assign A[383:360] = p[15][47:24];
+    assign B[383:360] = c[407:384];
     
-    for(k=0;k<16;k=k+1) begin
-        assign result[24*(k+1) + 23 : (k+1)*24] = s[k];
-    end
+    endgenerate    
+    
+    addsub384 add384_inst(clk,
+                          ce,
+                          sclr,
+                          1'b0,
+                          A, B,
+                          result[407:24],
+                          carryout);
     
     assign result[23:0] = p[0][23:0];
     
-    endgenerate    
 endmodule
+
+
 

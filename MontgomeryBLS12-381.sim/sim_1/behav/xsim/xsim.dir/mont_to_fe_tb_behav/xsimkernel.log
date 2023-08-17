@@ -1,4 +1,0 @@
-Running: xsim.dir/mont_to_fe_tb_behav/xsimk -simmode gui -wdb mont_to_fe_tb_behav.wdb -simrunnum 0 -socket 39455
-Design successfully loaded
-Design Loading Memory Usage: 32988 KB (Peak: 32988 KB)
-Design Loading CPU Usage: 150 ms

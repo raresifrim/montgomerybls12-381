@@ -1,0 +1,167 @@
+//processes the 384bit inputs as 64bit words in a digit-parallel manner
+//using a parallel DSP Multiplier for the partial products, the FSM is sending a row of 64bit words
+//afterwards the partial products are processed by a series of cascaded DSPs that act as adders
+//the processing is done by the mult384x64 module which performs the Multiply and Add operations on DSPs only
+//total latency is of 415 cycles and maximum frequency achieved with HLS wrapper(for AXI interfaces) is XXX MHz
+//can perform over XXX operations per second in a HLS design wrapper with AXIM interface to the host
+/* to be placed in RTL Blackbox json file:
+"rtl_performance":{
+	"latency":"415",
+	"II":"415"
+},
+"rtl_resource_usage":{
+	"FF":"6048",
+	"LUT":"6258",
+	"BRAM":"0",
+	"URAM":"0",
+	"DSP":"120"
+}
+*/
+module mont_mult384_dsp64(
+        input  ap_clk, ap_rst, 
+        input  ap_ce, ap_start, ap_continue,
+        input  [383:0] a, b,
+        output ap_idle, ap_done, ap_ready,
+        output [383:0] result,
+        output result_valid
+    );
+    
+    //Modulus prime defined as constant for now
+    localparam [383:0] N = 384'h1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab;
+    localparam [63:0] N_prime = 64'h89f3fffcfffcfffd;
+    
+    //FSM states
+    localparam [2:0] 
+        START = 3'b000,
+        LOOP_1 = 3'b001,
+        N_PRIME_STEP = 3'b010,
+        LOOP_2 = 3'b011,
+        FINAL_REDUCTION = 3'b100;
+        
+    reg [63:0] temp [11:0]; //reg memory that holds the full montogmery result
+    reg [383:0] areg, breg;
+    reg [2:0] current_state;
+    reg [2:0] counter_i = 0; //reg used for main loop counting
+    reg [4:0] counter_j = 0; //reg used for input loop counting
+    reg [63:0] m; //reg that holds N_prime multiplication
+    integer i=0;
+    
+    //comb logic for calculating temp mem address
+    wire [8:0] i_shift_64; assign i_shift_64 = (counter_i << 6);
+    
+    reg [383:0] current_row;  //current row to be multiplied
+    reg [63:0]  current_word; //current word to be multiplied
+    reg [447:0] current_acc;  //current accumulator to be added
+    wire [447:0] current_result; 
+    
+    mult384x64 mult384x32_inst(ap_clk,
+                               ap_ce,
+                               ap_rst,
+                               current_row,
+                               current_word,
+                               current_acc,
+                               current_result); //result + extra carry
+    
+    wire [127:0] P;
+    mult64x64 mult64x64_inst(ap_clk,
+                             ap_ce,
+                             ap_rst,
+                             current_result[63:0], //this will always be temp[counter[i]] which is the first calculated
+                             N_prime,
+                             P);
+      
+    always@(posedge ap_clk) begin
+        if(ap_rst) begin
+            current_state <= START;
+            for(i=0; i<12; i=i+1)
+                temp[i] <= 0;
+            counter_i <= 0;
+            counter_j <= 0;
+            areg <= 0;
+            breg <= 0;
+        end
+        else if(ap_ce)
+            case(current_state) //start algorithm on active ap_start and reset everything
+                START: if(ap_start) begin
+                    current_state <= LOOP_1;
+                    counter_i <= 0;
+                    counter_j <= 0;
+                    for(i=0; i<12; i=i+1)
+                        temp[i] <= 0;
+                    areg <= a;
+                    breg <= b;
+                end
+            
+                LOOP_1: begin //this is the first inner loop of the algorithm
+                    if(counter_i == 3'd6)
+                        current_state <= FINAL_REDUCTION;
+                    else begin 
+                        counter_j <= counter_j + 1'b1;
+                        if(counter_j == 5'd0) begin
+                            current_row  <= areg;
+                            current_word <= breg >> i_shift_64;
+                            current_acc <= {temp[counter_i + 6], 
+                                temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
+                                temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]};
+                        end
+                        else if(counter_j == 5'd29) begin //now we need 29 cycles for the output to be produced
+                            current_state <= N_PRIME_STEP;
+                            counter_j <= 0;
+                            //save output
+                            {temp[counter_i + 6], 
+                             temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
+                             temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]} <= current_result;
+                        end
+                    end
+                end
+            
+                
+                N_PRIME_STEP: begin //wait for m to be calculated as we can't move further without it
+                  //we need 10 extra cycles for the mult64x64 module to produce m
+                  counter_j <= counter_j + 1'b1;
+                  if(counter_j == 5'd8) begin
+                    m <= P[63:0];
+                    current_state <= LOOP_2;
+                    counter_j <= 0;
+                  end
+                end
+            
+                
+                LOOP_2: begin //this is the second inner loop of the algorithm
+                    counter_j <= counter_j + 1'b1;
+                    if(counter_j == 5'd0) begin
+                        current_row  <= N;
+                        current_word <= m;
+                        current_acc <= {temp[counter_i + 6], 
+                                temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
+                                temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]};
+                    end
+                    else if(counter_j == 5'd29) begin //we now we need 15 cycles for the output to be produced
+                        current_state <= LOOP_1;
+                        counter_j <= 0;
+                        counter_i <= counter_i + 1'b1;
+                        //save output
+                        {temp[counter_i + 6], 
+                         temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
+                         temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]} <= current_result;
+                    end
+                end
+              
+                FINAL_REDUCTION: begin
+                    if(ap_continue)
+                        current_state <= START;
+                end
+            
+        endcase
+    end
+    
+    assign result = current_state == FINAL_REDUCTION ? {
+                         temp[11], temp[10], temp[9], 
+                         temp[8], temp[7], temp[6]} : 384'b0;
+    
+    assign ap_idle = ~ap_start;
+    assign ap_ready = current_state == START;
+    assign ap_done = current_state == FINAL_REDUCTION;
+    assign result_valid = current_state == FINAL_REDUCTION;
+
+endmodule

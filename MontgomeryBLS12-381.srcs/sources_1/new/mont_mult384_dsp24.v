@@ -2,8 +2,23 @@
 //using a parallel DSP Multiplier for the partial products, the FSM is sending a row of 24bit words
 //afterwards the partial products are processed by a series of cascaded DSPs that act as adders
 //the processing is done by the mult384x24 module which performs the Multiply and Add operations on DSPs only
-//total latency is of XXX cycles and maximum frequency achieved with HLS wrapper is XXX MHz
+//total latency is of 497 cycles and maximum frequency achieved with HLS wrapper is 490 MHz
 //can perform over XXX operations per second in a HLS design wrapper with interface to the host
+
+/* to be placed in RTL Blackbox json file:
+"rtl_performance":{
+	"latency":"497",
+	"II":"497"
+},
+"rtl_resource_usage":{
+	"FF":"3102",
+	"LUT":"7006",
+	"BRAM":"0",
+	"URAM":"0",
+	"DSP":"42"
+}
+*/
+
 module mont_mult384_dsp24(
         input  ap_clk, ap_rst, 
         input  ap_ce, ap_start, ap_continue,
@@ -29,7 +44,7 @@ module mont_mult384_dsp24(
     reg [383:0] areg, breg;
     reg [2:0] current_state;
     reg [4:0] counter_i = 0; //reg used for main loop counting
-    reg [4:0] counter_j = 0; //reg used for input loop counting
+    reg [3:0] counter_j = 0; //reg used for input loop counting
     reg [23:0] m; //reg that holds N_prime multiplication
     integer i=0;
     
@@ -51,7 +66,7 @@ module mont_mult384_dsp24(
     
     wire [47:0] P;
     mult24x24 mult24x24_inst(ap_clk,
-                             temp[counter_i],
+                             current_result[23:0],
                              N_prime,
                              P);
       
@@ -78,11 +93,11 @@ module mont_mult384_dsp24(
                 end
             
                 LOOP_1: begin //this is the first inner loop of the algorithm
-                    if(counter_i == 8'd16)
+                    if(counter_i == 5'd16)
                         current_state <= FINAL_REDUCTION;
                     else begin 
                         counter_j <= counter_j + 1'b1;
-                        if(counter_j == 5'd0) begin
+                        if(counter_j == 4'd0) begin
                             current_row  <= areg;
                             current_word <= breg >> i_shift_24;
                             current_acc <= {temp[counter_i + 16], temp[counter_i + 15],
@@ -92,7 +107,7 @@ module mont_mult384_dsp24(
                                 temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
                                 temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]};
                         end
-                        else if(counter_j == 5'd22) begin //now we need 21 cycles for the output to be produced
+                        else if(counter_j == 4'd14) begin //now we need 13 cycles for the output to be produced
                             current_state <= N_PRIME_STEP;
                             counter_j <= 0;
                             //save output
@@ -108,19 +123,15 @@ module mont_mult384_dsp24(
             
                 
                 N_PRIME_STEP: begin //wait for m to be calculated as we can't move further without it
-                  //here we only wait for 4 cycles
-                  counter_j <= counter_j + 1'b1;
-                  if(counter_j == 6'd4) begin
-                    m <= P[23:0];
-                    counter_j <= 0;
-                    current_state <= LOOP_2;
-                  end
+                  //no need to wait as m will be calculated by the time we arrive here
+                  m <= P[23:0];
+                  current_state <= LOOP_2;
                 end
             
                 
                 LOOP_2: begin //this is the second inner loop of the algorithm
                     counter_j <= counter_j + 1'b1;
-                    if(counter_j == 5'd0) begin
+                    if(counter_j == 4'd0) begin
                         current_row  <= N;
                         current_word <= m;
                         current_acc <= {temp[counter_i + 16], temp[counter_i + 15],
@@ -130,7 +141,7 @@ module mont_mult384_dsp24(
                                 temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
                                 temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]};
                     end
-                    else if(counter_j == 5'd22) begin //we now we need 21 cycles for the output to be produced
+                    else if(counter_j == 4'd14) begin //we now we need 21 cycles for the output to be produced
                         current_state <= LOOP_1;
                         counter_j <= 0;
                         counter_i <= counter_i + 1'b1;

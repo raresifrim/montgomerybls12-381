@@ -1,17 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xcu55n-fsvh2892-2L-e" LaunchTime="1691658902" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/fe_to_mont.dcp">
-  <File Type="VDS-TIMING-PB" Name="mont_to_fe_dsp24_timing_summary_synth.pb"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="mont_to_fe_dsp24_timing_summary_synth.rpt"/>
-  <File Type="RDS-DCP" Name="mont_to_fe_dsp24.dcp"/>
-  <File Type="RDS-UTIL-PB" Name="mont_to_fe_dsp24_utilization_synth.pb"/>
-  <File Type="RDS-UTIL" Name="mont_to_fe_dsp24_utilization_synth.rpt"/>
-  <File Type="RDS-PROPCONSTRS" Name="mont_to_fe_dsp24_drc_synth.rpt"/>
-  <File Type="RDS-RDS" Name="mont_to_fe_dsp24.vds"/>
-  <File Type="REPORTS-TCL" Name="mont_to_fe_dsp24_reports.tcl"/>
-  <File Type="PA-TCL" Name="mont_to_fe_dsp24.tcl"/>
+<GenRun Id="synth_1" LaunchPart="xcu55n-fsvh2892-2L-e" LaunchTime="1692250783" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/fe_to_mont.dcp">
+  <File Type="VDS-TIMING-PB" Name="mont_mult384_dsp64_timing_summary_synth.pb"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="mont_mult384_dsp64_timing_summary_synth.rpt"/>
+  <File Type="RDS-DCP" Name="mont_mult384_dsp64.dcp"/>
+  <File Type="RDS-UTIL-PB" Name="mont_mult384_dsp64_utilization_synth.pb"/>
+  <File Type="RDS-UTIL" Name="mont_mult384_dsp64_utilization_synth.rpt"/>
+  <File Type="RDS-PROPCONSTRS" Name="mont_mult384_dsp64_drc_synth.rpt"/>
+  <File Type="RDS-RDS" Name="mont_mult384_dsp64.vds"/>
+  <File Type="REPORTS-TCL" Name="mont_mult384_dsp64_reports.tcl"/>
+  <File Type="PA-TCL" Name="mont_mult384_dsp64.tcl"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/new/dsp_wrapper.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/fe_to_mont.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/fe_to_mont_dsp24.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/karatsuba32.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/karatsuba64.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/mont_add384.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/mont_mult384.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/mont_mult384_dsp24.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/mont_sub384.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/mont_to_fe.v">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -25,73 +88,43 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/fe_to_mont_dsp24.v">
+    <File Path="$PSRCDIR/sources_1/new/dsp32_wrapper.v">
       <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/mont_mult384_dsp24.v">
+    <File Path="$PSRCDIR/sources_1/new/dsp64_wrapper.v">
       <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/mont_mult384.v">
+    <File Path="$PSRCDIR/sources_1/new/mont_mult384_dsp32.v">
       <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/fe_to_mont.v">
+    <File Path="$PSRCDIR/sources_1/new/mont_to_fe_dsp32.v">
       <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/karatsuba32.v">
+    <File Path="$PSRCDIR/sources_1/new/fe_to_mont_dsp32.v">
       <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PSRCDIR/sources_1/new/karatsuba64.v">
+    <File Path="$PSRCDIR/sources_1/new/mont_mult384_dsp64.v">
       <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="implementation"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PSRCDIR/sources_1/new/mont_add384.v">
-      <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="implementation"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PSRCDIR/sources_1/new/mont_sub384.v">
-      <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="implementation"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PSRCDIR/sources_1/new/mont_to_fe.v">
-      <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -99,7 +132,7 @@
     </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="mont_to_fe_dsp24"/>
+      <Option Name="TopModule" Val="mont_mult384_dsp64"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">
