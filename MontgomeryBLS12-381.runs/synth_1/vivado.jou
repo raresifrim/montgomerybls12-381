@@ -2,12 +2,12 @@
 # Vivado v2022.2 (64-bit)
 # SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
 # IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
-# Start of session at: Thu Aug 17 13:39:48 2023
-# Process ID: 2853774
+# Start of session at: Sun Aug 20 23:13:21 2023
+# Process ID: 2234367
 # Current directory: /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1
-# Command line: vivado -log mont_mult384_dsp64.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_mult384_dsp64.tcl
-# Log file: /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_dsp64.vds
+# Command line: vivado -log mont_mult384_dsp24.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_mult384_dsp24.tcl
+# Log file: /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_dsp24.vds
 # Journal file: /home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1/vivado.jou
 # Running On: hacchead, OS: Linux, CPU Frequency: 2999.998 MHz, CPU Physical cores: 32, Host memory: 132821 MB
 #-----------------------------------------------------------
-source mont_mult384_dsp64.tcl -notrace
+source mont_mult384_dsp24.tcl -notrace
