@@ -70,9 +70,10 @@ module mont_mult384_k64(
                     karat_done,
                     limb_result);
     
-    wire [64:0] carry;
-    assign carry = temp[i_plus_k] + carry_next;
-
+    /*(* use_dsp = "yes" *)*/ wire [127:0] hilo;
+    /*(* use_dsp = "yes" *)*/ wire [63:0] hilo_last;
+    assign hilo = limb_result + temp[i_plus_k] + carry_next;
+    assign hilo_last = temp[i_plus_6] + carry_next;
       
     always@(posedge ap_clk) begin
         if(ap_rst) begin
@@ -119,7 +120,7 @@ module mont_mult384_k64(
                         //second reads back all outputs in advance
                         if(counter_k < 3'h6) begin
                             if(karat_done) begin
-                                {carry_next, temp[i_plus_k]} <= limb_result + carry;
+                                {carry_next, temp[i_plus_k]} <= hilo;
                                 counter_k <= counter_k + 1'b1;
                             end 
                             else begin
@@ -141,7 +142,7 @@ module mont_mult384_k64(
                             counter_j <= 0;
                             counter_k <= 0;
                             carry_next <= 0;
-                            temp[i_plus_6] <= temp[i_plus_6] + carry_next;
+                            temp[i_plus_6] <= hilo_last;
                         end
                     end
                 end
@@ -169,7 +170,7 @@ module mont_mult384_k64(
                         
                         //wait for results to be outputed one by one 
                         if(karat_done) begin
-                            {carry_next, temp[i_plus_k]} <= limb_result + carry;
+                            {carry_next, temp[i_plus_k]} <= hilo;
                             counter_k <= counter_k + 1'b1;
                         end 
                         else begin
@@ -183,7 +184,7 @@ module mont_mult384_k64(
                         counter_k <= 0;
                         counter_i <= counter_i + 1'b1;
                         carry_next <= 0;
-                        temp[i_plus_6] <= temp[i_plus_6] + carry_next;
+                        temp[i_plus_6] <= hilo_last;
                     end 
                 end
               
@@ -268,8 +269,10 @@ module mont_mult384_k32(
                     karat_done,
                     limb_result);
     
-    wire [32:0] carry;
-    assign carry = temp[i_plus_k] + carry_next;
+    /*(* use_dsp = "yes" *)*/ wire [63:0] hilo;
+    /*(* use_dsp = "yes" *)*/ wire [31:0] hilo_last;
+    assign hilo = limb_result + temp[i_plus_k] + carry_next;
+    assign hilo_last = temp[i_plus_12] + carry_next;
 
       
     always@(posedge ap_clk) begin
@@ -322,7 +325,7 @@ module mont_mult384_k32(
                         //second reads back all outputs in advance
                         if(counter_k < 4'd12) begin
                             if(karat_done) begin
-                                {carry_next, temp[i_plus_k]} <= limb_result + carry;
+                                {carry_next, temp[i_plus_k]} <= hilo;
                                 counter_k <= counter_k + 1'b1;
                             end 
                             else begin
@@ -343,7 +346,7 @@ module mont_mult384_k32(
                             counter_j <= 0;
                             counter_k <= 0;
                             carry_next <= 0;
-                            temp[i_plus_12] <= temp[i_plus_12] + carry_next;
+                            temp[i_plus_12] <= hilo_last;
                         end
                     end
                 end
@@ -360,7 +363,7 @@ module mont_mult384_k32(
                         
                         //wait for results to be outputed one by one 
                         if(karat_done) begin
-                            {carry_next, temp[i_plus_k]} <= limb_result + carry;
+                            {carry_next, temp[i_plus_k]} <= hilo;
                             counter_k <= counter_k + 1'b1;
                         end 
                         else begin
@@ -374,7 +377,7 @@ module mont_mult384_k32(
                         counter_k <= 0;
                         counter_i <= counter_i + 1'b1;
                         carry_next <= 0;
-                        temp[i_plus_12] <= temp[i_plus_12] + carry_next;
+                        temp[i_plus_12] <= hilo_last;
                     end 
                 end
               
