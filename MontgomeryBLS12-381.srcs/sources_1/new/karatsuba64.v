@@ -1,4 +1,4 @@
-//(* use_dsp = "yes" *)
+(* use_dsp = "yes" *)
 module karatsuba64 #(
     parameter wI = 64,
     parameter wO = 2 * wI

@@ -7,9 +7,9 @@
 # 
 
 if [ -z "$PATH" ]; then
-  PATH=/tools/Xilinx/Vitis/2022.2/bin:/tools/Xilinx/Vivado/2022.2/ids_lite/ISE/bin/lin64:/tools/Xilinx/Vivado/2022.2/bin
+  PATH=/tools/Xilinx/Vivado/2022.2/ids_lite/ISE/bin/lin64:/tools/Xilinx/Vivado/2022.2/bin
 else
-  PATH=/tools/Xilinx/Vitis/2022.2/bin:/tools/Xilinx/Vivado/2022.2/ids_lite/ISE/bin/lin64:/tools/Xilinx/Vivado/2022.2/bin:$PATH
+  PATH=/tools/Xilinx/Vivado/2022.2/ids_lite/ISE/bin/lin64:/tools/Xilinx/Vivado/2022.2/bin:$PATH
 fi
 export PATH
 
@@ -20,7 +20,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.runs/synth_1'
+HD_PWD='/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.runs/synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log
@@ -36,4 +36,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log mont_mult384_dsp24.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_mult384_dsp24.tcl
+EAStep vivado -log mont_mult384_dsp64_rs.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_mult384_dsp64_rs.tcl

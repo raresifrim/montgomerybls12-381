@@ -1,0 +1,38 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/dsp_wrapper.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/fe_to_mont.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/fe_to_mont_dsp24.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/karatsuba32.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/mont_add384.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/mont_sub384.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp24.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/dsp32_wrapper.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/dsp64_wrapper.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp32.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp32.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/fe_to_mont_dsp32.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp64.v" \
+"../../../../MontgomeryBLS12-381.srcs/sources_1/new/xilinx_ultraram_simple_dual_port.v" \
+"../../../../MontgomeryBLS12-381.srcs/sim_1/new/mont_to_fe_tb.v" \
+"../../../../MontgomeryBLS12-381.srcs/sim_1/new/fe_to_mont_tb.v" \
+"../../../../MontgomeryBLS12-381.srcs/sim_1/new/mont_mult384_tb.v" \
+"../../../../MontgomeryBLS12-381.srcs/sim_1/new/dsp_wrapper_tb.v" \
+"../../../../MontgomeryBLS12-381.srcs/sim_1/new/mont_add384_tb.v" \
+"../../../../MontgomeryBLS12-381.srcs/sim_1/new/mont_sub384_tb.v" \
+
+sv xil_defaultlib  \
+"../../../../MontgomeryBLS12-381.srcs/sim_1/new/karatsuba32_tb.v" \
+"../../../../MontgomeryBLS12-381.srcs/sim_1/new/karatsuba64_tb.v" \
+
+verilog xil_defaultlib  \
+"../../../../MontgomeryBLS12-381.srcs/sim_1/new/add_384_tb.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

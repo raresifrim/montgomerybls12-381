@@ -17,7 +17,7 @@
 	"DSP":"120"
 }
 */
-module mont_mult384_dsp64(
+module mont_mult384_dsp64_rp(
         input  ap_clk, ap_rst, 
         input  ap_ce, ap_start, ap_continue,
         input  [383:0] a, b,
@@ -145,6 +145,203 @@ module mont_mult384_dsp64(
                          temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
                          temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]} <= current_result;
                     end
+                end
+              
+                FINAL_REDUCTION: begin
+                    if(ap_continue)
+                        current_state <= START;
+                end
+            
+        endcase
+    end
+    
+    assign result = current_state == FINAL_REDUCTION ? {
+                         temp[11], temp[10], temp[9], 
+                         temp[8], temp[7], temp[6]} : 384'b0;
+    
+    assign ap_idle = ~ap_start;
+    assign ap_ready = current_state == START;
+    assign ap_done = current_state == FINAL_REDUCTION;
+    assign result_valid = current_state == FINAL_REDUCTION;
+
+endmodule
+
+
+/* to be placed in RTL Blackbox json file:
+"rtl_performance":{
+	"latency":"475",
+	"II":"475"
+},
+"rtl_resource_usage":{
+	"FF":"2497",
+	"LUT":"2136",
+	"BRAM":"0",
+	"URAM":"0",
+	"DSP":"19"
+}
+*/
+module mont_mult384_dsp64_rs(
+        input  ap_clk, ap_rst, 
+        input  ap_ce, ap_start, ap_continue,
+        input  [383:0] a, b,
+        output ap_idle, ap_done, ap_ready,
+        output [383:0] result,
+        output result_valid
+    );
+    
+    //Modulus prime defined as constant for now
+    localparam [383:0] N = 384'h1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab;
+    localparam [63:0] N_prime = 64'h89f3fffcfffcfffd;
+    
+    //FSM states
+    localparam [1:0] 
+        START = 2'b00,
+        LOOP_1 = 2'b01,
+        LOOP_2 = 2'b10,
+        FINAL_REDUCTION = 2'b11;
+        
+    reg [63:0] temp [11:0]; //reg memory that holds the full montogmery result
+    reg [383:0] areg = 0, breg = 0;
+    reg [1:0] current_state = 0;
+    reg [2:0] counter_i = 0; //reg used for main loop counting
+    reg [2:0] counter_j = 0; //reg used for input loop counting
+    reg [2:0] counter_k = 0; //reg used for output loop counting
+    reg [63:0] m; //reg that holds N_prime multiplication
+    integer i=0;
+    
+    //comb logic for calculating temp mem address
+    wire [3:0] i_plus_k; assign i_plus_k = counter_i + counter_k;
+    wire [3:0] i_plus_j; assign i_plus_j = counter_i + counter_j;
+    wire [8:0] i_shift_64; assign i_shift_64 = counter_i << 6;
+    wire [8:0] j_shift_64; assign j_shift_64 = counter_j << 6;
+    
+    //will use only one karatsuba multiplier to process each word serial
+    reg m_start = 0;
+    wire m_done; 
+    reg [63:0] limb_a = 0, limb_b = 0, limb_c = 0;
+    wire [63:0] limb_result;
+    
+    maddcarry64 maddcarry64_inst(
+            ap_clk, ap_ce, ap_rst, 
+            m_start, 
+            limb_a, limb_b, limb_c, 
+            limb_result, 
+            m_done
+    );
+      
+    always@(posedge ap_clk) begin
+        if(ap_rst) begin
+            current_state <= START;
+            for(i=0; i<12; i=i+1)
+                temp[i] <= 0;
+            counter_i <= 0;
+            counter_j <= 0;
+            counter_k <= 0;
+            m_start <= 0;
+            areg <= 0;
+            breg <= 0;
+            limb_a <= 0;
+            limb_b <= 0;
+            limb_c <= 0;
+        end
+        else if(ap_ce)
+            case(current_state) //start algorithm on active ap_start and reset everything
+                START: if(ap_start) begin
+                    current_state <= LOOP_1;
+                    counter_i <= 0;
+                    counter_j <= 0;
+                    counter_k <= 0;
+                    m_start <= 0;
+                    limb_a <= 0;
+                    limb_b <= 0;
+                    limb_c <= 0;
+                    for(i=0; i<12; i=i+1)
+                        temp[i] <= 0;
+                    areg <= a;
+                    breg <= b;
+                end
+            
+                LOOP_1: begin //this is the first inner loop of the algorithm
+                    if(counter_i == 3'd6)
+                        current_state <= FINAL_REDUCTION;
+                    else begin 
+                        counter_j <= counter_j == 3'd7 ? counter_j : counter_j + 1'b1;
+                        m_start <= (counter_j < 3'd7) || counter_k == 3'd1; 
+                        //here we run with two parallel counters
+                        //first pushes all inputs
+                        if(counter_j < 4'd6) begin //push all words one by one into the pipeline
+                            limb_a <= areg >> j_shift_64;
+                            limb_b <= breg >> i_shift_64;
+                            limb_c <= temp[i_plus_j];
+                        end
+                        else if(counter_j == 4'd6) begin //now send 0 as inputs to get last carry for extra temp
+                            limb_a <= 0;
+                            limb_b <= 0;
+                            limb_c <= temp[i_plus_j];
+                        end
+                        else if(counter_k == 3'd1) begin //after all inputs are sent, and we get the first result we send the inputs for calculating m
+                            limb_a <= temp[counter_i];
+                            limb_b <= N_prime;
+                            limb_c <= 0;
+                        end
+                        else begin //send 0 to clear all registers for next loop
+                            limb_a <= 0;
+                            limb_b <= 0;
+                            limb_c <= 0;
+                       end
+                        
+                        //second reads back all outputs in advance
+                        if(counter_k < 3'd7) begin
+                            if(m_done) begin
+                                temp[i_plus_k] <= limb_result;
+                                counter_k <= counter_k + 1'b1;
+                            end 
+                        end
+                        else begin 
+                            if(m_done) begin
+                                m <= limb_result;
+                                current_state <= LOOP_2;
+                                counter_j <= 0;
+                                counter_k <= 0;
+                            end
+                        end
+                    end
+                end
+               
+                LOOP_2: begin //this is the second inner loop of the algorithm
+                    counter_j <= counter_j == 3'd7 ? counter_j : counter_j + 1'b1;
+                    m_start <= (counter_j < 3'd7); 
+                        
+                    if(counter_j < 3'd6) begin //push all words one by one into the pipeline
+                       limb_a <= m;
+                       limb_b <= N >> j_shift_64;
+                       limb_c <= temp[i_plus_j];
+                    end
+                    else if(counter_j == 3'd6) begin //now send 0 as inputs to get last carry for extra temp
+                       limb_a <= 0;
+                       limb_b <= 0;
+                       limb_c <= temp[i_plus_j];
+                    end
+                    else begin //send 0 to clear all registers for next loop
+                       limb_a <= 0;
+                       limb_b <= 0;
+                       limb_c <= 0;
+                    end
+                        
+                    //wait for results to be outputed one by one
+                    //here counter_k should be incremented only when m_done is high 
+                    if(counter_k < 3'd7) begin
+                        if(m_done) begin
+                            temp[i_plus_k] <= limb_result;
+                            counter_k <= counter_k + 1'b1;
+                        end
+                    end    
+                    else begin
+                        current_state <= LOOP_1;
+                        counter_j <= 0;
+                        counter_k <= 0;
+                        counter_i <= counter_i + 1'b1;            
+                   end
                 end
               
                 FINAL_REDUCTION: begin

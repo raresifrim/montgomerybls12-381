@@ -1,3 +1,3 @@
 Time resolution is 1 ps
-$finish called at time : 330 ns : File "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sim_1/new/dsp_wrapper_tb.v" Line 200
-INFO: xsimkernel Simulation Memory Usage: 1123744 KB (Peak: 1175780 KB), Simulation CPU Usage: 4250 ms
+$finish called at time : 440 ns : File "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sim_1/new/dsp_wrapper_tb.v" Line 392
+INFO: xsimkernel Simulation Memory Usage: 721816 KB (Peak: 771980 KB), Simulation CPU Usage: 2600 ms

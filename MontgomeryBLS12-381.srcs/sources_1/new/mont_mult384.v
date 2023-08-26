@@ -8,18 +8,33 @@
 //can perform over 1.000.000 operations per second in a HLS design wrapper with interface to the host
 
 /* to be placed in RTL Blackbox json file:
+//Resources without use_dsp 
 "rtl_performance":{
-	"latency":"289",
-	"II":"289"
+	"latency":"290",
+	"II":"290"
 },
 "rtl_resource_usage":{
-	"FF":"1806",
-	"LUT":"3057",
+	"FF":"3716",
+	"LUT":"2192",
 	"BRAM":"0",
 	"URAM":"0",
-	"DSP":"25"
+	"DSP":"12"
+}
+
+//Resources with use_dsp 
+"rtl_performance":{
+	"latency":"290",
+	"II":"290"
+},
+"rtl_resource_usage":{
+	"FF":"3116",
+	"LUT":"1716",
+	"BRAM":"0",
+	"URAM":"0",
+	"DSP":"37"
 }
 */
+
 
 module mont_mult384_k64(
         input  ap_clk, ap_rst, 
@@ -70,8 +85,8 @@ module mont_mult384_k64(
                     karat_done,
                     limb_result);
     
-    /*(* use_dsp = "yes" *)*/ wire [127:0] hilo;
-    /*(* use_dsp = "yes" *)*/ wire [63:0] hilo_last;
+    (* use_dsp = "yes" *) wire [127:0] hilo;
+    (* use_dsp = "yes" *) wire [63:0] hilo_last;
     assign hilo = limb_result + temp[i_plus_k] + carry_next;
     assign hilo_last = temp[i_plus_6] + carry_next;
       
@@ -205,19 +220,31 @@ module mont_mult384_k64(
 
 endmodule
 
-
-
 /* to be placed in RTL Blackbox json file:
+//Resources without use_dsp 
 "rtl_performance":{
 	"latency":"493",
 	"II":"493"
 },
 "rtl_resource_usage":{
-	"FF":"1833",
-	"LUT":"1257",
+	"FF":"1923",
+	"LUT":"1648",
 	"BRAM":"0",
 	"URAM":"0",
-	"DSP":"8"
+	"DSP":"4"
+}
+
+//Resources with use_dsp 
+"rtl_performance":{
+	"latency":"493",
+	"II":"493"
+},
+"rtl_resource_usage":{
+	"FF":"1832",
+	"LUT":"1520",
+	"BRAM":"0",
+	"URAM":"0",
+	"DSP":"9"
 }
 */
 

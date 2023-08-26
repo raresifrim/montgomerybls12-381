@@ -1,0 +1,19 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"maddcarry64_tb_func_synth.v" \
+"../../../../../MontgomeryBLS12-381.srcs/sim_1/new/mont_to_fe_tb.v" \
+"../../../../../MontgomeryBLS12-381.srcs/sim_1/new/fe_to_mont_tb.v" \
+"../../../../../MontgomeryBLS12-381.srcs/sim_1/new/mont_mult384_tb.v" \
+"../../../../../MontgomeryBLS12-381.srcs/sim_1/new/dsp_wrapper_tb.v" \
+"../../../../../MontgomeryBLS12-381.srcs/sim_1/new/mont_add384_tb.v" \
+"../../../../../MontgomeryBLS12-381.srcs/sim_1/new/mont_sub384_tb.v" \
+
+sv xil_defaultlib  \
+"../../../../../MontgomeryBLS12-381.srcs/sim_1/new/karatsuba32_tb.v" \
+"../../../../../MontgomeryBLS12-381.srcs/sim_1/new/karatsuba64_tb.v" \
+
+verilog xil_defaultlib  \
+"../../../../../MontgomeryBLS12-381.srcs/sim_1/new/add_384_tb.v" \
+
+# Do not sort compile order
+nosort
