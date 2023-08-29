@@ -3303,14 +3303,10 @@ module maddcarry64(input clk,
                    start_carry,
                    ap_done);
     
-    wire [63:0] Aw, Bw, Cw;
-    assign Aw = ap_start ? A : 64'b0;
-    assign Bw = ap_start ? B : 64'b0;
-    assign Cw = ap_start ? C : 64'b0;
-    
+ 
     //the Multiply and Add module
     madd64 madd64_inst(clk, ce, sclr,
-                       Aw, Bw, Cw,
+                       A, B, C,
                        S);    
   
    

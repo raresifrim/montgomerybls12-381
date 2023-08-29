@@ -764,7 +764,7 @@ module maddcarry24(input clk,
                    output ap_done);
     
     wire [47:0] S, PCARRY; //PCARRY represents P + accumulated carry
-    reg  [23:0] CARRY_REG; 
+    reg  [23:0] CARRY_REG = 0; 
     
     wire start_carry;
     

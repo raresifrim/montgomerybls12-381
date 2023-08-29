@@ -383,13 +383,13 @@ endmodule
 
 /* to be placed in RTL Blackbox json file:
 "rtl_performance":{
-	"latency":"801",
-	"II":"801"
+	"latency":"917",
+	"II":"917"
 },
 "rtl_resource_usage":{
-	"FF":"1380",
-	"LUT":"1049",
-	"BRAM":"0.5",
+	"FF":"1378",
+	"LUT":"1055",
+	"BRAM":"1",
 	"URAM":"0",
 	"DSP":"3"
 }
@@ -416,53 +416,52 @@ module mont_mult384_dsp24_bram(
         READ_RESULT = 3'b011,
         DONE        = 3'b100;
         
-  //reg [23:0] temp [31:0]; //reg memory that holds the full montogmery result
+   //reg [23:0] temp [31:0]; //reg memory that holds the full montogmery result
     
-  //  Xilinx Simple Dual Port Single Clock RAM
-  parameter RAM_WIDTH = 64; //this is a combination for a single block
-  parameter RAM_DEPTH = 512; 
+   //  Xilinx Simple Dual Port Single Clock RAM
+   parameter RAM_WIDTH = 64; //this is a combination for a single block
+   parameter RAM_DEPTH = 512; 
   
-  reg [clogb2(RAM_DEPTH-1)-1:0] addra; // Write address bus, width determined from RAM_DEPTH
-  reg [clogb2(RAM_DEPTH-1)-1:0] addrb; // Read address bus, width determined from RAM_DEPTH
-  reg [RAM_WIDTH-1:0] dina;          // RAM input data
-  reg wea;                           // Write enable
-  reg enb;                           // Read Enable, for additional power savings, disable when not in use
-  reg rstb;                          // Output reset (does not affect memory contents)
-  wire [RAM_WIDTH-1:0] doutb; 
-  
-  xilinx_simple_dual_port_1_clock_ram temp_regs(
-    .addra(addra),   // Write address bus, width determined from RAM_DEPTH
-    .addrb(addrb),   // Read address bus, width determined from RAM_DEPTH
-    .dina(dina),     // RAM input data, width determined from RAM_WIDTH
-    .clka(ap_clk),   // Clock
-    .wea(wea),       // Write enable
-    .enb(enb),	     // Read Enable, for additional power savings, disable when not in use
-    .rstb(rstb),     // Output reset (does not affect memory contents)
-    .regceb(1'b1),   // Output register enable
-    .doutb(doutb)    // RAM output data, width determined from RAM_WIDTH
-  );
+   reg [clogb2(RAM_DEPTH-1)-1:0] addra = 0; // Write address bus, width determined from RAM_DEPTH
+   reg [clogb2(RAM_DEPTH-1)-1:0] addrb = 0; // Read address bus, width determined from RAM_DEPTH
+   reg [RAM_WIDTH-1:0] dina = 0;          // RAM input data
+   reg wea = 0;                           // Write enable
+   reg enb = 0;                           // Read Enable, for additional power savings, disable when not in use
+   wire [RAM_WIDTH-1:0] doutb; 
+   
+    xilinx_simple_dual_port_1_clock_ram temp_regs(
+     .addra(addra),   // Write address bus, width determined from RAM_DEPTH
+     .addrb(addrb),   // Read address bus, width determined from RAM_DEPTH
+     .dina(dina),     // RAM input data, width determined from RAM_WIDTH
+     .clka(ap_clk),   // Clock
+     .wea(wea),       // Write enable
+     .enb(enb),	     // Read Enable, for additional power savings, disable when not in use
+     .rstb(1'b0),     // Output reset (does not affect memory contents)
+     .regceb(1'b1),   // Output register enable
+     .doutb(doutb)    // RAM output data, width determined from RAM_WIDTH
+    );
     
     reg [383:0] result_reg = 0;
-    reg [383:0] areg, breg;
-    reg [2:0] current_state;
+    reg [383:0] areg = 0, breg = 0;
+    reg [2:0] current_state = 0;
     reg [4:0] counter_i = 0; //reg used for main loop counting
     reg [4:0] counter_j = 0; //reg used for input loop counting
+    wire [4:0] counter_j_delayed; //reg used for input loop counting
     reg [4:0] counter_k = 0; //reg used for output loop counting
-    reg [23:0] m; //reg that holds N_prime multiplication
+    reg [23:0] m = 0; //reg that holds N_prime multiplication
     integer i=0;
     
     //comb logic for calculating temp mem address
     wire [4:0] i_plus_k; assign i_plus_k = counter_i + counter_k;
     wire [4:0] i_plus_j; assign i_plus_j = counter_i + counter_j;
     wire [8:0] i_shift_24; assign i_shift_24 = (counter_i << 4) + (counter_i << 3);
-    wire [8:0] j_shift_24; assign j_shift_24 = (counter_j << 4) + (counter_j_ << 3);
+    wire [8:0] j_shift_24; assign j_shift_24 = (counter_j_delayed << 4) + (counter_j_delayed << 3);
     
     //will use only one karatsuba multiplier to process each word serial
-    reg m_start;
+    reg m_start = 0;
     wire m_start_delayed;
     wire m_done; 
-    reg [23:0] limb_a, limb_b, limb_c;
-    wire [23:0] limb_a_delayed, limb_b_delayed, limb_c_delayed;
+    reg [23:0] limb_a = 0, limb_b = 0, limb_c = 0;
     wire [23:0] limb_result;
     
     maddcarry24 maddcarry24_inst(
@@ -474,30 +473,153 @@ module mont_mult384_dsp24_bram(
     );
     
     
-     delay_line#(.WIDTH(1),.LENGTH(1)) delay_mstart(
+    delay_line#(.WIDTH(1),.LENGTH(3)) delay_mstart(
                    ap_clk, ap_ce,
                    m_start,
                    m_start_delayed);
                    
+    delay_line#(.WIDTH(5),.LENGTH(3)) delay_counterj(
+                   ap_clk, ap_ce,
+                   counter_j,
+                   counter_j_delayed);               
 
     
-    reg new_transaction; //flag for signaling the start of a new transaction
-     
+    //logic for the control and data path
+    always@(posedge ap_clk) begin
+        if(ap_rst) begin
+            m_start <= 0;
+            limb_a  <= 0;
+            limb_b  <= 0;
+            limb_c  <= 0;
+            wea     <= 0;
+            enb     <= 0;
+            addra   <= 0; 
+            dina    <= 0;
+            addrb   <= 0;
+        end
+        else if(ap_ce)
+        case(current_state)
+        START: begin
+             m_start <= 0;
+             limb_a  <= 0;
+             limb_b  <= 0;
+             limb_c  <= 0;
+             wea     <= 0;
+             enb     <= 0;
+             addra   <= 0; 
+             dina    <= 0;
+             addrb   <= 0;
+        end
+        
+        LOOP_1: begin
+            addrb   <= (counter_j == 5'd17) ? {4'b0, counter_i} : {4'b0, i_plus_j}; 
+            m_start <= (counter_j < 5'd18);
+            enb     <= (counter_j < 5'd18); 
+            
+            if(counter_j_delayed < 5'd16 && counter_j > 5'd1) begin //push all words one by one into the pipeline
+                limb_a <= areg >> j_shift_24;
+                limb_b <= breg >> i_shift_24;
+                limb_c <= doutb[23:0]; //temp[i_plus_j];
+            end
+            else if(counter_j_delayed == 5'd16) begin //now send 0 as inputs to get last carry for extra temp
+                limb_a <= 0;
+                limb_b <= 0;
+                limb_c <= doutb[23:0];
+            end
+            else if(counter_j_delayed == 5'd17) begin //after all inputs are sent, we send the inputs for calculating m
+                limb_a <= doutb[23:0]; //temp[counter_i];
+                limb_b <= N_prime;
+                limb_c <= 0;
+            end
+            else begin //send 0 to clear all registers for next loop
+                 limb_a <= 0;
+                 limb_b <= 0;
+                 limb_c <= 0;
+            end
+            
+            
+            if(counter_k < 5'd17 && m_done) begin
+                 addra <= {4'b0, i_plus_k}; 
+                 dina  <= {40'b0, limb_result};
+                 wea   <= 1'b1;
+            end 
+            else begin
+                wea   <= 0;
+                addra <= 0; 
+                dina  <= 0;
+            end
+        end
+        
+        LOOP_2: begin
+            m_start <= (counter_j < 5'd17);
+            enb     <= (counter_j < 5'd17);
+            addrb   <= {4'b0, i_plus_j};  
+            
+            if(counter_j_delayed < 5'd16 && counter_j > 5'd1) begin //push all words one by one into the pipeline
+                limb_a <= m;
+                limb_b <= N >> j_shift_24;
+                limb_c <= doutb[23:0]; //temp[i_plus_j];
+            end
+            else if(counter_j_delayed == 5'd16) begin //now send 0 as inputs to get last carry for extra temp
+                limb_a <= 0;
+                limb_b <= 0;
+                limb_c <= doutb[23:0]; //temp[i_plus_j];
+            end
+            else begin //send 0 to clear all registers for next loop
+                limb_a <= 0;
+                limb_b <= 0;
+                limb_c <= 0;
+            end
+            
+           
+            if(counter_k < 5'd17 && m_done) begin
+                addra <= {4'b0, i_plus_k}; 
+                dina  <= {40'b0, limb_result};
+                wea   <= 1'b1;
+            end
+            else begin
+                 wea   <= 0;
+                 addra <= 0; 
+                 dina  <= 0;
+            end                
+        end
+        
+        READ_RESULT: begin
+             limb_a  <= 0;
+             limb_b  <= 0;
+             limb_c  <= 0;
+             wea     <= (counter_j < 5'd17);
+             addra   <= {4'b0, counter_j + 5'd16}; 
+             dina    <= 0;
+             m_start <= 0;
+             enb     <= (counter_j < 5'd17);
+             addrb   <= {4'b0, counter_j + 5'd16}; 
+        end
+        
+        default: begin
+            wea     <= 0;
+            addra   <= 0; 
+            dina    <= 0;
+            enb     <= 0;
+            addrb   <= 0;
+            limb_a  <= 0;
+            limb_b  <= 0;
+            limb_c  <= 0;
+            m_start <= 0; 
+        end
+        endcase
+    end 
+   
+    //logic of the FSM and counters  
     always@(posedge ap_clk) begin
         if(ap_rst) begin
             current_state <= START;
             counter_i     <= 0;
             counter_j     <= 0;
             counter_k     <= 0;
-            m_start       <= 0;
             areg          <= 0;
             breg          <= 0;
-            limb_a        <= 0;
-            limb_b        <= 0;
-            limb_c        <= 0;
-            wea           <= 0;
-            enb           <= 0;
-            rstb          <= 0;
+            m             <= 0;
         end
         else if(ap_ce)
             case(current_state) //start algorithm on active ap_start and reset everything
@@ -506,15 +628,9 @@ module mont_mult384_dsp24_bram(
                     counter_i     <= 0;
                     counter_j     <= 0;
                     counter_k     <= 0;
-                    m_start       <= 0;
-                    limb_a        <= 0;
-                    limb_b        <= 0;
-                    limb_c        <= 0;
                     areg          <= a;
                     breg          <= b;
-                    wea           <= 0;
-                    enb           <= 0;
-                    new_transaction <= 1'b1;
+                    m             <= 0;
                 end
             
                 LOOP_1: begin //this is the first inner loop of the algorithm
@@ -522,104 +638,36 @@ module mont_mult384_dsp24_bram(
                         current_state <= READ_RESULT;
                     end
                     else begin 
-                        m_start <= (counter_j < 5'd18);
-                        enb <= (counter_j < 5'd18); 
                         counter_j <= (counter_j < 5'd18) ? counter_j + 1'b1 : counter_j;
-                        addrb <= (counter_j == 5'd16) ? {4'b0, counter_i} : {4'b0, i_plus_j}; 
-                        rstb <= new_transaction && (counter_j < 5'd17);
-                        //here we run with two parallel counters
-                        //first pushes all inputs
-                        if(counter_j_delayed < 5'd16 && counter_j > 5'd1) begin //push all words one by one into the pipeline
-                            limb_a <= areg >> i_shift_24;
-                            limb_b <= breg >> j_shift_24;
-                            limb_c <= doutb[23:0]; //temp[i_plus_j];
-                        end
-                        else if(counter_j_delayed == 5'd16) begin //now send 0 as inputs to get last carry for extra temp
-                            limb_a <= 0;
-                            limb_b <= 0;
-                            limb_c <= doutb[23:0];
-                        end
-                        else if(counter_j_delayed == 5'd17) begin //after all inputs are sent, we send the inputs for calculating m
-                            limb_a <= doutb[23:0]; //temp[counter_i];
-                            limb_b <= N_prime;
-                            limb_c <= 0;
-                        end
-                        else begin //send 0 to clear all registers for next loop
-                            limb_a <= 0;
-                            limb_b <= 0;
-                            limb_c <= 0;
-                            
-                       end
                         
-                        //second counter reads back all outputs in advance
-                        if(counter_k < 5'd17) begin
-                            if(m_done) begin
-                                addra <= {4'b0, i_plus_k}; 
-                                dina <= {40'b0, limb_result};
-                                counter_k <= counter_k + 1'b1;
-                                wea  <= 1'b1;
-                            end 
-                        end
+                        if(counter_k < 5'd17)
+                           counter_k <= m_done ? counter_k + 1'b1 : counter_k;
                         else begin 
-                            new_transaction <= 1'b0;
-                            wea  <= 1'b0;
-                            if(m_done) begin
-                                m <= limb_result;
-                                current_state <= LOOP_2;
-                                counter_j <= 0;
-                                counter_k <= 0;
-                            end
+                           m <= limb_result;
+                           current_state <= LOOP_2;
+                           counter_j <= 0;
+                           counter_k <= 0;
                         end
                     end
                 end
                
                 LOOP_2: begin //this is the second inner loop of the algorithm
-                    m_start <= (counter_j < 5'd17);
-                    enb <= (counter_j < 5'd17); 
-                    counter_j <= (counter_j < 5'd17) ? counter_j + 1'b1 : counter_j;
-                    addrb <= i_plus_j; 
                     
-                    if(counter_j_delayed < 5'd16 && counter_j > 5'd1) begin //push all words one by one into the pipeline
-                       limb_a <= m;
-                       limb_b <= N >> j_shift_24;
-                       limb_c <= doutb[23:0]; //temp[i_plus_j];
-                    end
-                    else if(counter_j_delayed == 5'd16) begin //now send 0 as inputs to get last carry for extra temp
-                       limb_a <= 0;
-                       limb_b <= 0;
-                       limb_c <= doutb[23:0]; //temp[i_plus_j];
-                    end
-                    else begin //send 0 to clear all registers for next loop
-                       limb_a <= 0;
-                       limb_b <= 0;
-                       limb_c <= 0;
-                    end
+                    counter_j <= (counter_j < 5'd17) ? counter_j + 1'b1 : counter_j;
                         
-                    //wait for results to be outputed one by one
-                    //here counter_k should be incremented only when m_done is high 
-                    if(counter_k < 5'd17) begin
-                        if(m_done) begin
-                            addra <= {4'b0, i_plus_k}; 
-                            dina  <= {40'b0, limb_result};
-                            counter_k <= counter_k + 1'b1;
-                            wea  <= 1'b1;
-                        end
-                    end    
+                    if(counter_k < 5'd17)
+                        counter_k <= m_done ? counter_k + 1'b1 : counter_k;
                     else begin
-                        wea  <= 1'b0;
                         current_state <= LOOP_1;
                         counter_j <= 0;
                         counter_k <= 0;
-                        counter_i <= counter_i + 1'b1;            
-                   end
+                        counter_i <= counter_i + 1'b1;
+                    end
                 end
-              
+                
                 READ_RESULT: begin
-                    enb <= (counter_j < 5'd17); 
-                    counter_j <= (counter_j < 5'd17) ? counter_j + 1'b1 : counter_j;
-                    addrb <= {4'b0, counter_j + 5'd16};
-                    
-                    if(counter_j_delayed < 5'd17 || counter_j < 5'd17)
+                    counter_j <= (counter_j < 5'd16) ? counter_j + 1'b1 : counter_j;
+                    if(counter_j_delayed < 5'd16 || counter_j < 5'd16)
                         result_reg <= {doutb[23:0], result_reg[383:24]};
                     else
                         current_state <= DONE;
@@ -631,7 +679,7 @@ module mont_mult384_dsp24_bram(
         endcase
     end
     
-   assign result = current_state == DONE ? result_reg : 384'b0;
+    assign result = current_state == DONE ? result_reg : 384'b0;
     
     assign ap_idle = ~ap_start;
     assign ap_ready = current_state == START;

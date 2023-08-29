@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xcu55c-fsvh2892-2L-e" LaunchTime="1693035331" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/mont_mult384_dsp64.dcp">
-  <File Type="VDS-TIMING-PB" Name="mont_mult384_dsp64_rs_timing_summary_synth.pb"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="mont_mult384_dsp64_rs_timing_summary_synth.rpt"/>
-  <File Type="RDS-DCP" Name="mont_mult384_dsp64_rs.dcp"/>
-  <File Type="RDS-UTIL-PB" Name="mont_mult384_dsp64_rs_utilization_synth.pb"/>
-  <File Type="RDS-UTIL" Name="mont_mult384_dsp64_rs_utilization_synth.rpt"/>
-  <File Type="RDS-PROPCONSTRS" Name="mont_mult384_dsp64_rs_drc_synth.rpt"/>
-  <File Type="RDS-RDS" Name="mont_mult384_dsp64_rs.vds"/>
-  <File Type="REPORTS-TCL" Name="mont_mult384_dsp64_rs_reports.tcl"/>
-  <File Type="PA-TCL" Name="mont_mult384_dsp64_rs.tcl"/>
+<GenRun Id="synth_1" LaunchPart="xcu55c-fsvh2892-2L-e" LaunchTime="1693296096" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/mont_mult384_dsp64.dcp">
+  <File Type="VDS-TIMING-PB" Name="mont_mult384_dsp64_bram_timing_summary_synth.pb"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="mont_mult384_dsp64_bram_timing_summary_synth.rpt"/>
+  <File Type="RDS-DCP" Name="mont_mult384_dsp64_bram.dcp"/>
+  <File Type="RDS-UTIL-PB" Name="mont_mult384_dsp64_bram_utilization_synth.pb"/>
+  <File Type="RDS-UTIL" Name="mont_mult384_dsp64_bram_utilization_synth.rpt"/>
+  <File Type="RDS-PROPCONSTRS" Name="mont_mult384_dsp64_bram_drc_synth.rpt"/>
+  <File Type="RDS-RDS" Name="mont_mult384_dsp64_bram.vds"/>
+  <File Type="REPORTS-TCL" Name="mont_mult384_dsp64_bram_reports.tcl"/>
+  <File Type="PA-TCL" Name="mont_mult384_dsp64_bram.tcl"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/new/dsp_wrapper.v">
@@ -62,7 +62,6 @@
     </File>
     <File Path="$PSRCDIR/sources_1/new/mont_mult384_dsp24.v">
       <FileInfo>
-        <Attr Name="UserDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -140,7 +139,7 @@
     </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="mont_mult384_dsp64_rs"/>
+      <Option Name="TopModule" Val="mont_mult384_dsp64_bram"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">

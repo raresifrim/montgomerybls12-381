@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_dsp64_rs.tcl"
+  variable script "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_dsp64_bram.tcl"
   variable category "vivado_synth"
 }
 
@@ -70,10 +70,6 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param power.BramSDPPropagationFix 1
-set_param power.enableCarry8RouteBelPower 1
-set_param power.enableUnconnectedCarry8PinPower 1
-set_param power.enableLutRouteBelPower 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xcu55c-fsvh2892-2L-e
 
@@ -96,6 +92,7 @@ read_verilog -library xil_defaultlib {
   /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/karatsuba64.v
   /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_add384.v
   /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384.v
+  /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp24.v
   /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_sub384.v
   /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe.v
   /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp24.v
@@ -122,7 +119,7 @@ read_checkpoint -auto_incremental -incremental /home/rares/Vivado/montgomerybls1
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
-synth_design -top mont_mult384_dsp64_rs -part xcu55c-fsvh2892-2L-e -directive PerformanceOptimized -fsm_extraction one_hot -keep_equivalent_registers -resource_sharing off -no_lc -shreg_min_size 5
+synth_design -top mont_mult384_dsp64_bram -part xcu55c-fsvh2892-2L-e -directive PerformanceOptimized -fsm_extraction one_hot -keep_equivalent_registers -resource_sharing off -no_lc -shreg_min_size 5
 OPTRACE "synth_design" END { }
 if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
  send_msg_id runtcl-6 info "Synthesis results are not added to the cache due to CRITICAL_WARNING"
@@ -132,10 +129,10 @@ if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
 OPTRACE "write_checkpoint" START { CHECKPOINT }
 # disable binary constraint mode for synth run checkpoints
 set_param constraints.enableBinaryConstraints false
-write_checkpoint -force -noxdef mont_mult384_dsp64_rs.dcp
+write_checkpoint -force -noxdef mont_mult384_dsp64_bram.dcp
 OPTRACE "write_checkpoint" END { }
 OPTRACE "synth reports" START { REPORT }
-create_report "synth_1_synth_report_utilization_0" "report_utilization -file mont_mult384_dsp64_rs_utilization_synth.rpt -pb mont_mult384_dsp64_rs_utilization_synth.pb"
+create_report "synth_1_synth_report_utilization_0" "report_utilization -file mont_mult384_dsp64_bram_utilization_synth.rpt -pb mont_mult384_dsp64_bram_utilization_synth.pb"
 OPTRACE "synth reports" END { }
 file delete __synthesis_is_running__
 close [open __synthesis_is_complete__ w]

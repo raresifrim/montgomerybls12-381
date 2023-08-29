@@ -19,6 +19,10 @@ INFO: [VRFC 10-311] analyzing module mont_add384
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module mont_mult384_k64
 INFO: [VRFC 10-311] analyzing module mont_mult384_k32
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp24.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mont_mult384_dsp24_rp
+INFO: [VRFC 10-311] analyzing module mont_mult384_dsp24_rs
+INFO: [VRFC 10-311] analyzing module mont_mult384_dsp24_bram
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_sub384.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module mont_sub384
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe.v" into library xil_defaultlib
@@ -41,6 +45,7 @@ INFO: [VRFC 10-311] analyzing module maddcarry64
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp32.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module mont_mult384_dsp32_rp
 INFO: [VRFC 10-311] analyzing module mont_mult384_dsp32_rs
+INFO: [VRFC 10-311] analyzing module mont_mult384_dsp32_bram
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_to_fe_dsp32.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module mont_to_fe_dsp32
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/fe_to_mont_dsp32.v" into library xil_defaultlib
@@ -48,6 +53,7 @@ INFO: [VRFC 10-311] analyzing module fe_to_mont_dsp32
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp64.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module mont_mult384_dsp64_rp
 INFO: [VRFC 10-311] analyzing module mont_mult384_dsp64_rs
+INFO: [VRFC 10-311] analyzing module mont_mult384_dsp64_bram
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/xilinx_ultraram_simple_dual_port.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module xilinx_simple_dual_port_1_clock_ram
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sim_1/new/mont_to_fe_tb.v" into library xil_defaultlib
@@ -68,8 +74,10 @@ INFO: [VRFC 10-311] analyzing module mont_mult384_dsp24_rs_tb
 INFO: [VRFC 10-311] analyzing module mont_mult384_dsp24_bram_tb
 INFO: [VRFC 10-311] analyzing module mont_mult384_dsp32_rp_tb
 INFO: [VRFC 10-311] analyzing module mont_mult384_dsp32_rs_tb
+INFO: [VRFC 10-311] analyzing module mont_mult384_dsp32_bram_tb
 INFO: [VRFC 10-311] analyzing module mont_mult384_dsp64_rs_tb
 INFO: [VRFC 10-311] analyzing module mont_mult384_dsp64_rp_tb
+INFO: [VRFC 10-311] analyzing module mont_mult384_dsp64_bram_tb
 INFO: [VRFC 10-2263] Analyzing Verilog file "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sim_1/new/dsp_wrapper_tb.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module madd24_tb
 INFO: [VRFC 10-311] analyzing module maddcarry24_tb
