@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xcu55c-fsvh2892-2L-e" LaunchTime="1693296096" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/mont_mult384_dsp64.dcp">
-  <File Type="RDS-RDS" Name="mont_mult384_dsp64_bram.vds"/>
-  <File Type="REPORTS-TCL" Name="mont_mult384_dsp64_bram_reports.tcl"/>
-  <File Type="PA-TCL" Name="mont_mult384_dsp64_bram.tcl"/>
-  <File Type="RDS-DCP" Name="mont_mult384_dsp64_bram.dcp"/>
+<GenRun Id="synth_1" LaunchPart="xcu55c-fsvh2892-2L-e" LaunchTime="1693820659" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/mont_mult384_dsp64.dcp">
+  <File Type="VDS-TIMING-PB" Name="mont_mult384_dsp_pipe_timing_summary_synth.pb"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="mont_mult384_dsp_pipe_timing_summary_synth.rpt"/>
+  <File Type="RDS-DCP" Name="mont_mult384_dsp_pipe.dcp"/>
+  <File Type="RDS-UTIL-PB" Name="mont_mult384_dsp_pipe_utilization_synth.pb"/>
+  <File Type="RDS-UTIL" Name="mont_mult384_dsp_pipe_utilization_synth.rpt"/>
+  <File Type="RDS-PROPCONSTRS" Name="mont_mult384_dsp_pipe_drc_synth.rpt"/>
+  <File Type="RDS-RDS" Name="mont_mult384_dsp_pipe.vds"/>
+  <File Type="REPORTS-TCL" Name="mont_mult384_dsp_pipe_reports.tcl"/>
+  <File Type="PA-TCL" Name="mont_mult384_dsp_pipe.tcl"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/new/dsp_wrapper.v">
@@ -132,9 +137,16 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/new/mont_mult384_dsp_pipe.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="mont_mult384_dsp64_bram"/>
+      <Option Name="TopModule" Val="mont_mult384_dsp_pipe"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">
@@ -160,12 +172,12 @@
   <Strategy Version="1" Minor="2">
     <StratHandle Name="Flow_PerfOptimized_high" Flow="Vivado Synthesis 2022"/>
     <Step Id="synth_design">
-      <Option Id="FsmExtraction">1</Option>
-      <Option Id="Directive">7</Option>
-      <Option Id="NoCombineLuts">1</Option>
       <Option Id="ResourceSharing">2</Option>
       <Option Id="KeepEquivalentRegisters">1</Option>
       <Option Id="ShregMinSize">5</Option>
+      <Option Id="NoCombineLuts">1</Option>
+      <Option Id="Directive">7</Option>
+      <Option Id="FsmExtraction">1</Option>
     </Step>
   </Strategy>
 </GenRun>

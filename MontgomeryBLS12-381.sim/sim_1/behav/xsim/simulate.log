@@ -1,59 +1,26 @@
 Time resolution is 1 ps
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 345.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.first_stage.\genblk2.maddcarry64_inst .DSP48E2_inst2
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 345.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.first_stage.\genblk3.maddcarry64_inst .DSP48E2_inst2
 
 The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
 
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 865.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk2.genblk1[1].n_stage .\genblk2.maddcarry64_inst .DSP48E2_inst2
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 1155.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk1[1].n_stage .\genblk3.maddcarry64_inst .DSP48E2_inst2
 
 The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
 
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 345.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.first_stage.\genblk2.maddcarry64_inst .DSP48E2_inst2
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 2005.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk1[2].n_stage .\genblk3.maddcarry64_inst .DSP48E2_inst2
 
 The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
 
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 865.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk2.genblk1[1].n_stage .\genblk2.maddcarry64_inst .DSP48E2_inst2
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 2775.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk1[3].n_stage .\genblk3.maddcarry64_inst .DSP48E2_inst2
 
 The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
 
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 1345.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk2.genblk1[2].n_stage .\genblk2.maddcarry64_inst .DSP48E2_inst2
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 3585.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk1[4].n_stage .\genblk3.maddcarry64_inst .DSP48E2_inst2
 
 The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
 
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 1875.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk2.genblk1[3].n_stage .\genblk2.maddcarry64_inst .DSP48E2_inst2
+DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 4415.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.last_stage.\genblk3.maddcarry64_inst .DSP48E2_inst2
 
 The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
 
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 2345.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk2.genblk1[4].n_stage .\genblk2.maddcarry64_inst .DSP48E2_inst2
-
-The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
-
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 2865.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.last_stage.\genblk2.maddcarry64_inst .DSP48E2_inst2
-
-The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
-
-$finish called at time : 10110 ns : File "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sim_1/new/mont_mult384_tb.v" Line 454
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 345.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.first_stage.\genblk2.maddcarry64_inst .DSP48E2_inst2
-
-The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
-
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 865.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk2.genblk1[1].n_stage .\genblk2.maddcarry64_inst .DSP48E2_inst2
-
-The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
-
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 1345.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk2.genblk1[2].n_stage .\genblk2.maddcarry64_inst .DSP48E2_inst2
-
-The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
-
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 1875.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk2.genblk1[3].n_stage .\genblk2.maddcarry64_inst .DSP48E2_inst2
-
-The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
-
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 2345.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.\genblk2.genblk1[4].n_stage .\genblk2.maddcarry64_inst .DSP48E2_inst2
-
-The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
-
-DRC warning : [Unisim DSP48E2-7] CARRYCASCIN can only be used in the current DSP48E2 if the previous DSP48E2 is performing a two input ADD or SUBRTACT operation or the current DSP48E2 is configured in the MAC extend opmode 7'b1001000 at 2865.000 ns. Instance mont_mult384_dsp_pipe_tb.DUT.last_stage.\genblk2.maddcarry64_inst .DSP48E2_inst2
-
-The simulation model does not know the placement of the DSP48E2 slices used, so it cannot fully confirm the above warning. It is necessary to view the placement of the DSP48E2 slices and ensure that these warnings are not being breached
-
-$finish called at time : 10110 ns : File "/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sim_1/new/mont_mult384_tb.v" Line 454
+$finish called at time : 5120 ns : File "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sim_1/new/mont_mult384_tb.v" Line 454

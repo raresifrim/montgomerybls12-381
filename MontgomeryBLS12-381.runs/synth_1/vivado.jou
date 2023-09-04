@@ -2,12 +2,12 @@
 # Vivado v2022.2 (64-bit)
 # SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
 # IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
-# Start of session at: Tue Aug 29 16:01:40 2023
-# Process ID: 150583
+# Start of session at: Mon Sep  4 17:44:22 2023
+# Process ID: 74090
 # Current directory: /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.runs/synth_1
-# Command line: vivado -log mont_mult384_dsp64_bram.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_mult384_dsp64_bram.tcl
-# Log file: /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_dsp64_bram.vds
+# Command line: vivado -log mont_mult384_dsp_pipe.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_mult384_dsp_pipe.tcl
+# Log file: /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_dsp_pipe.vds
 # Journal file: /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.runs/synth_1/vivado.jou
-# Running On: elrond, OS: Linux, CPU Frequency: 1198.112 MHz, CPU Physical cores: 10, Host memory: 67345 MB
+# Running On: elrond, OS: Linux, CPU Frequency: 1197.739 MHz, CPU Physical cores: 10, Host memory: 67345 MB
 #-----------------------------------------------------------
-source mont_mult384_dsp64_bram.tcl -notrace
+source mont_mult384_dsp_pipe.tcl -notrace

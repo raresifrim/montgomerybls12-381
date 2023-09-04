@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_dsp64_bram.tcl"
+  variable script "/home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.runs/synth_1/mont_mult384_dsp_pipe.tcl"
   variable category "vivado_synth"
 }
 
@@ -103,6 +103,7 @@ read_verilog -library xil_defaultlib {
   /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/fe_to_mont_dsp32.v
   /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp64.v
   /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/xilinx_ultraram_simple_dual_port.v
+  /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp_pipe.v
 }
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -119,7 +120,7 @@ read_checkpoint -auto_incremental -incremental /home/rares/Vivado/montgomerybls1
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
-synth_design -top mont_mult384_dsp64_bram -part xcu55c-fsvh2892-2L-e -directive PerformanceOptimized -fsm_extraction one_hot -keep_equivalent_registers -resource_sharing off -no_lc -shreg_min_size 5
+synth_design -top mont_mult384_dsp_pipe -part xcu55c-fsvh2892-2L-e -directive PerformanceOptimized -fsm_extraction one_hot -keep_equivalent_registers -resource_sharing off -no_lc -shreg_min_size 5
 OPTRACE "synth_design" END { }
 if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
  send_msg_id runtcl-6 info "Synthesis results are not added to the cache due to CRITICAL_WARNING"
@@ -129,10 +130,10 @@ if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
 OPTRACE "write_checkpoint" START { CHECKPOINT }
 # disable binary constraint mode for synth run checkpoints
 set_param constraints.enableBinaryConstraints false
-write_checkpoint -force -noxdef mont_mult384_dsp64_bram.dcp
+write_checkpoint -force -noxdef mont_mult384_dsp_pipe.dcp
 OPTRACE "write_checkpoint" END { }
 OPTRACE "synth reports" START { REPORT }
-create_report "synth_1_synth_report_utilization_0" "report_utilization -file mont_mult384_dsp64_bram_utilization_synth.rpt -pb mont_mult384_dsp64_bram_utilization_synth.pb"
+create_report "synth_1_synth_report_utilization_0" "report_utilization -file mont_mult384_dsp_pipe_utilization_synth.rpt -pb mont_mult384_dsp_pipe_utilization_synth.pb"
 OPTRACE "synth reports" END { }
 file delete __synthesis_is_running__
 close [open __synthesis_is_complete__ w]

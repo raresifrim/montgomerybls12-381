@@ -36,4 +36,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log mont_mult384_dsp64_bram.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_mult384_dsp64_bram.tcl
+EAStep vivado -log mont_mult384_dsp_pipe.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mont_mult384_dsp_pipe.tcl

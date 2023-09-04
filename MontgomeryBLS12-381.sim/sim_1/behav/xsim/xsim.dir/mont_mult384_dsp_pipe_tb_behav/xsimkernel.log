@@ -1,7 +1,7 @@
-Running: xsim.dir/mont_mult384_dsp_pipe_tb_behav/xsimk -simmode gui -wdb mont_mult384_dsp_pipe_tb_behav.wdb -simrunnum 0 -socket 41227
+Running: xsim.dir/mont_mult384_dsp_pipe_tb_behav/xsimk -simmode gui -wdb mont_mult384_dsp_pipe_tb_behav.wdb -simrunnum 0 -socket 41121
 Design successfully loaded
-Design Loading Memory Usage: 66024 KB (Peak: 66024 KB)
-Design Loading CPU Usage: 160 ms
+Design Loading Memory Usage: 66000 KB (Peak: 66000 KB)
+Design Loading CPU Usage: 150 ms
 Simulation completed
-Simulation Memory Usage: 113996 KB (Peak: 205292 KB)
-Simulation CPU Usage: 5490 ms
+Simulation Memory Usage: 150672 KB (Peak: 205268 KB)
+Simulation CPU Usage: 2610 ms
