@@ -36,17 +36,17 @@ endgenerate
         NEXT_STAGE = 2'b11; //here the module sends the result to the next pipe stage
         
     reg [WORD_SIZE - 1:0] temp [PARAMS.NO_OF_REGS - 1 : 0]; //reg memory that holds the full montogmery result
-    reg [383:0] areg, breg;
-    reg [1:0] current_state;
+    reg [383:0] areg=0, breg=0;
+    reg [1:0] current_state=0;
     reg [4:0] counter_j = 0; //reg used for input loop counting
     reg [4:0] counter_k = 0; //reg used for output loop counting
-    reg [WORD_SIZE - 1 : 0] m; //reg that holds N_prime multiplication
+    reg [WORD_SIZE - 1 : 0] m=0; //reg that holds N_prime multiplication
     integer i=0;
     
     wire [8:0] shift_size;
-    reg  m_start;
+    reg  m_start=0;
     wire m_done; 
-    reg  [WORD_SIZE - 1 : 0] limb_a, limb_b, limb_c;
+    reg  [WORD_SIZE - 1 : 0] limb_a=0, limb_b=0, limb_c=0;
     wire [WORD_SIZE - 1 : 0] limb_result;
     
 generate    
@@ -80,10 +80,7 @@ generate
             m_done
         );
     end    
-endgenerate    
-    
-    
-   
+endgenerate       
       
     always@(posedge ap_clk) begin
         if(ap_rst) begin
@@ -116,7 +113,7 @@ endgenerate
                 end
             
                 LOOP_1: begin //this is the first inner loop of the algorithm
-                    m_start <= (counter_j < (PARAMS.NO_OF_REGS + 1)) || (counter_k == 5'd1); 
+                    m_start <= (counter_j < PARAMS.NO_OF_REGS) || (counter_k == 5'd1); 
                     
                     if(counter_j < PARAMS.NO_OF_REGS - 1) begin //push all words one by one into the pipeline
                         limb_a <= areg >> shift_size;
@@ -201,11 +198,21 @@ endgenerate
     end
     
 
+    generate       
     genvar j;
-    for(j=0; j<PARAMS.NO_OF_REGS;j=j+1) begin
-        assign result[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
-        assign result[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
-    end
+    if(WORD_SIZE == 24)
+        for(j=0; j<17;j=j+1) begin
+            assign result[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
+        end
+    else if(WORD_SIZE == 24)
+        for(j=0; j<13;j=j+1) begin
+            assign result[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
+        end
+    else
+        for(j=0; j<7;j=j+1) begin
+            assign result[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
+        end
+    endgenerate
     
     assign a_o = current_state == NEXT_STAGE ? areg : 0;
     assign b_o = current_state == NEXT_STAGE ? breg[383 : WORD_SIZE] : 0;
@@ -258,18 +265,20 @@ endgenerate
         NEXT_STAGE = 2'b11; //here the module sends the result to the next pipe stage
         
     reg [WORD_SIZE - 1:0] temp [PARAMS.NO_OF_REGS - 1 : 0]; //reg memory that holds the full montogmery result
-    reg [383:0] areg; 
-    reg [(383 - WORD_SIZE*STAGE_NUMBER) : 0] breg;
-    reg [1:0] current_state;
+    reg [383:0] a_ireg=0, a_oreg=0; 
+    reg [(383 - WORD_SIZE*STAGE_NUMBER) : 0] b_ireg=0;
+    reg [(383 - WORD_SIZE*(STAGE_NUMBER+1)) : 0] b_oreg=0;
+    reg [(WORD_SIZE + 383) : 0] result_reg = 0;
+    reg [1:0] current_state=0;
     reg [4:0] counter_j = 0; //reg used for input loop counting
     reg [4:0] counter_k = 0; //reg used for output loop counting
-    reg [WORD_SIZE - 1 : 0] m; //reg that holds N_prime multiplication
+    reg [WORD_SIZE - 1 : 0] m=0; //reg that holds N_prime multiplication
     integer i=0;
     
     wire [8:0] shift_size;
-    reg  m_start;
+    reg  m_start=0;
     wire m_done; 
-    reg  [WORD_SIZE - 1 : 0] limb_a, limb_b, limb_c;
+    reg  [WORD_SIZE - 1 : 0] limb_a=0, limb_b=0, limb_c=0;
     wire [WORD_SIZE - 1 : 0] limb_result;
     
 generate    
@@ -303,24 +312,24 @@ generate
             m_done
         );
     end    
-endgenerate    
-    
-    
-   
+endgenerate       
       
     always@(posedge ap_clk) begin
         if(ap_rst) begin
             current_state <= START;
             for(i=0; i<PARAMS.NO_OF_REGS; i=i+1)
                 temp[i] <= 0;
-            counter_j <= 0;
-            counter_k <= 0;
-            m_start <= 0;
-            areg <= 0;
-            breg <= 0;
-            limb_a <= 0;
-            limb_b <= 0;
-            limb_c <= 0;
+            counter_j  <= 0;
+            counter_k  <= 0;
+            m_start    <= 0;
+            a_ireg     <= 0;
+            a_oreg     <= 0;
+            b_ireg     <= 0;
+            b_oreg     <= 0;
+            result_reg <= 0;
+            limb_a     <= 0;
+            limb_b     <= 0;
+            limb_c     <= 0;
         end
         else if(ap_ce)
             case(current_state) //start algorithm on active ap_start and reset everything
@@ -334,16 +343,16 @@ endgenerate
                     limb_c <= 0;
                     for(i=0; i<PARAMS.NO_OF_REGS; i=i+1)
                         temp[i] <= result_i[i*WORD_SIZE +: (WORD_SIZE-1)];
-                    areg <= a_i;
-                    breg <= b_i;
+                    a_ireg <= a_i;
+                    b_ireg <= b_i;
                 end
             
                 LOOP_1: begin //this is the first inner loop of the algorithm
-                    m_start <= (counter_j < (PARAMS.NO_OF_REGS + 1)) || (counter_k == 5'd1); 
+                    m_start <= (counter_j < PARAMS.NO_OF_REGS) || (counter_k == 5'd1); 
                     
                     if(counter_j < PARAMS.NO_OF_REGS - 1) begin //push all words one by one into the pipeline
-                        limb_a <= areg >> shift_size;
-                        limb_b <= breg [(WORD_SIZE - 1):0];
+                        limb_a <= a_ireg >> shift_size;
+                        limb_b <= b_ireg [(WORD_SIZE - 1):0];
                         limb_c <= temp[counter_j];
                         counter_j <= counter_j + 1'b1;
                     end
@@ -416,6 +425,11 @@ endgenerate
                 end
               
                 NEXT_STAGE: begin
+                    for(i=0; i<PARAMS.NO_OF_REGS;i=i+1) begin
+                        result_reg[i*WORD_SIZE +: (WORD_SIZE-1)] <= temp[i];
+                    end
+                    a_oreg <= a_ireg;
+                    b_oreg <= b_ireg;
                     if(ap_continue)
                         current_state <= START;
                 end
@@ -423,18 +437,12 @@ endgenerate
         endcase
     end
     
-
-    genvar j;
-    for(j=0; j<PARAMS.NO_OF_REGS;j=j+1) begin
-        assign result_o[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
-        assign result_o[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
-    end
-    
-    assign a_o = current_state == NEXT_STAGE ? areg : 0;
-    assign b_o = current_state == NEXT_STAGE ? breg[(383 - WORD_SIZE*STAGE_NUMBER) : WORD_SIZE] : 0;
+    assign result_o = result_reg;
+    assign a_o = a_oreg;
+    assign b_o = b_oreg;
     
     assign ap_ready = current_state == START;
-    assign ap_done = current_state == NEXT_STAGE;
+    assign ap_done = current_state == START;
     
 endmodule
 
@@ -442,8 +450,7 @@ endmodule
 module mont_mult384_pipe_stage_last #(
         parameter WORD_SIZE = 24
      
-)(
-        input  ap_clk, ap_rst, 
+)(      input  ap_clk, ap_rst, 
         input  ap_ce, ap_start, ap_continue,
         input  [383:0] a_i, 
         input  [WORD_SIZE-1 : 0] b_i,
@@ -479,18 +486,18 @@ endgenerate
         NEXT_STAGE = 2'b11; //here the module sends the result to the next pipe stage
         
     reg [WORD_SIZE - 1:0] temp [PARAMS.NO_OF_REGS - 1 : 0]; //reg memory that holds the full montogmery result
-    reg [383:0] areg; 
-    reg [WORD_SIZE-1 : 0] breg;
-    reg [1:0] current_state;
+    reg [383:0] areg=0; 
+    reg [WORD_SIZE-1 : 0] breg=0;
+    reg [1:0] current_state=0;
     reg [4:0] counter_j = 0; //reg used for input loop counting
     reg [4:0] counter_k = 0; //reg used for output loop counting
-    reg [WORD_SIZE - 1 : 0] m; //reg that holds N_prime multiplication
+    reg [WORD_SIZE - 1 : 0] m=0; //reg that holds N_prime multiplication
     integer i=0;
     
     wire [8:0] shift_size;
-    reg  m_start;
+    reg  m_start=0;
     wire m_done; 
-    reg  [WORD_SIZE - 1 : 0] limb_a, limb_b, limb_c;
+    reg  [WORD_SIZE - 1 : 0] limb_a=0, limb_b=0, limb_c=0;
     wire [WORD_SIZE - 1 : 0] limb_result;
     
 generate    
@@ -524,10 +531,7 @@ generate
             m_done
         );
     end    
-endgenerate    
-    
-    
-   
+endgenerate       
       
     always@(posedge ap_clk) begin
         if(ap_rst) begin
@@ -560,7 +564,7 @@ endgenerate
                 end
             
                 LOOP_1: begin //this is the first inner loop of the algorithm
-                    m_start <= (counter_j < (PARAMS.NO_OF_REGS + 1)) || (counter_k == 5'd1); 
+                    m_start <= (counter_j < PARAMS.NO_OF_REGS) || (counter_k == 5'd1); 
                     
                     if(counter_j < PARAMS.NO_OF_REGS - 1) begin //push all words one by one into the pipeline
                         limb_a <= areg >> shift_size;
@@ -645,11 +649,21 @@ endgenerate
     end
     
 
+     generate       
     genvar j;
-    for(j=0; j<PARAMS.NO_OF_REGS-1;j=j+1) begin
-        assign result_o[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
-        assign result_o[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
-    end
+    if(WORD_SIZE == 24)
+        for(j=0; j<16;j=j+1) begin
+            assign result_o[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
+        end
+    else if(WORD_SIZE == 32)
+        for(j=0; j<12;j=j+1) begin
+            assign result_o[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
+        end
+    else
+        for(j=0; j<6;j=j+1) begin
+            assign result_o[j*WORD_SIZE + (WORD_SIZE - 1): j * WORD_SIZE] = current_state == NEXT_STAGE ? temp[j] : 0;
+        end
+    endgenerate
     
     assign ap_ready = current_state == START;
     assign ap_done = current_state == NEXT_STAGE;
@@ -682,63 +696,117 @@ module mont_mult384_dsp_pipe#(
         end
     endgenerate
     
-    wire [(WORD_SIZE + 383) : 0]       stage_result [PARAMS.NO_OF_STAGES - 1 : 0];
-    wire [383 : 0]                     stage_a [PARAMS.NO_OF_STAGES - 1 : 0];
-    wire [383 : 0]                     stage_b [PARAMS.NO_OF_STAGES - 1 : 0];
-    wire [PARAMS.NO_OF_STAGES - 1 : 0] stage_continue;
-    wire [PARAMS.NO_OF_STAGES - 1 : 0] stage_ready;
-    wire [PARAMS.NO_OF_STAGES - 1 : 0] stage_done;
-
-    assign ap_ready = stage_ready[0];
-    assign stage_continue[5] = ap_continue;
-    
+    wire [(WORD_SIZE + 383) : 0]       stage_result [PARAMS.NO_OF_STAGES - 2 : 0];
+    wire [383 : 0]                     stage_a [PARAMS.NO_OF_STAGES - 2 : 0];
+    wire [383 : 0]                     stage_b [PARAMS.NO_OF_STAGES - 2 : 0];
+    wire [PARAMS.NO_OF_STAGES - 2 : 0] stage_ready;
+    wire [PARAMS.NO_OF_STAGES - 2 : 0] stage_done;
+   
     mont_mult384_pipe_stage_first #(
         .WORD_SIZE(WORD_SIZE)
     )
     first_stage(
-        ap_clk, ap_rst, 
-        ap_ce, ap_start, 
-        stage_continue[0],
-        a, b,
-        ap_idle, stage_done[0], stage_ready[0],
-        stage_result[0],
-        stage_a[0],
-        stage_b[0]
+        .ap_clk(ap_clk),
+        .ap_rst(ap_rst), 
+        .ap_ce(ap_ce),
+        .ap_start(ap_start),
+        .ap_continue(stage_ready[0]),
+        .a_i(a),
+        .b_i(b),
+        .ap_idle(ap_idle),
+        .ap_done(stage_done[0]),
+        .ap_ready(ap_ready),
+        .result(stage_result[0]),
+        .a_o(stage_a[0]),
+        .b_o(stage_b[0])
     );
     
-    genvar i;
-    for(i=1; i<=PARAMS.NO_OF_STAGES; i=i+1) begin
-        
-        mont_mult384_pipe_stage_n #(
-            .WORD_SIZE(WORD_SIZE),
-            .STAGE_NUMBER(i) 
-        )
-        n_stage(
-            ap_clk, ap_rst, 
-            ap_ce, ap_start, ap_continue,
-            stage_a[i-1], 
-            stage_b[i-1],
-            stage_result[i-1],
-            ap_done, ap_ready,
-            stage_result[i],
-            stage_a[i],
-            stage_b[i]
-        );
-    
-    end
+    generate
+        genvar i;
+        if(WORD_SIZE==24)
+        for(i=1; i<=14; i=i+1) begin
+            mont_mult384_pipe_stage_n #(
+                .WORD_SIZE(WORD_SIZE),
+                .STAGE_NUMBER(i) 
+            )
+            n_stage(
+                .ap_clk(ap_clk),
+                .ap_rst(ap_rst), 
+                .ap_ce(ap_ce),
+                .ap_start(stage_done[i-1]),
+                .ap_continue(stage_ready[i]),
+                .a_i(stage_a[i-1]), 
+                .b_i(stage_b[i-1]),
+                .result_i(stage_result[i-1]),
+                .ap_done(stage_done[i]),
+                .ap_ready(stage_ready[i-1]),
+                .result_o(stage_result[i]),
+                .a_o(stage_a[i]),
+                .b_o(stage_b[i])
+            );
+        end
+        else if(WORD_SIZE==32)
+        for(i=1; i<=10; i=i+1) begin
+            mont_mult384_pipe_stage_n #(
+                .WORD_SIZE(WORD_SIZE),
+                .STAGE_NUMBER(i) 
+            )
+            n_stage(
+                .ap_clk(ap_clk),
+                .ap_rst(ap_rst), 
+                .ap_ce(ap_ce),
+                .ap_start(stage_done[i-1]),
+                .ap_continue(stage_ready[i]),
+                .a_i(stage_a[i-1]), 
+                .b_i(stage_b[i-1]),
+                .result_i(stage_result[i-1]),
+                .ap_done(stage_done[i]),
+                .ap_ready(stage_ready[i-1]),
+                .result_o(stage_result[i]),
+                .a_o(stage_a[i]),
+                .b_o(stage_b[i])
+            );
+        end
+        else 
+        for(i=1; i<=4; i=i+1) begin
+            mont_mult384_pipe_stage_n #(
+                .WORD_SIZE(WORD_SIZE),
+                .STAGE_NUMBER(i) 
+            )
+            n_stage(
+                .ap_clk(ap_clk),
+                .ap_rst(ap_rst), 
+                .ap_ce(ap_ce),
+                .ap_start(stage_done[i-1]),
+                .ap_continue(stage_ready[i]),
+                .a_i(stage_a[i-1]), 
+                .b_i(stage_b[i-1]),
+                .result_i(stage_result[i-1]),
+                .ap_done(stage_done[i]),
+                .ap_ready(stage_ready[i-1]),
+                .result_o(stage_result[i]),
+                .a_o(stage_a[i]),
+                .b_o(stage_b[i])
+            );
+        end
+    endgenerate
     
     mont_mult384_pipe_stage_last #(
         .WORD_SIZE(WORD_SIZE) 
     )
     last_stage(
-        ap_clk, ap_rst, 
-        ap_ce, ap_start, ap_continue,
-        stage_a[NO_OF_STAGES-1], 
-        stage_b[NO_OF_STAGES-1],
-        stage_result[NO_OF_STAGES-1],
-        ap_done, ap_ready,
-        result,
-        result_valid
-);
+        .ap_clk(ap_clk),
+        .ap_rst(ap_rst), 
+        .ap_ce(ap_ce),
+        .ap_start(stage_done[PARAMS.NO_OF_STAGES - 2]),
+        .ap_continue(ap_continue),
+        .a_i(stage_a[PARAMS.NO_OF_STAGES - 2]), 
+        .b_i(stage_b[PARAMS.NO_OF_STAGES - 2]),
+        .result_i(stage_result[PARAMS.NO_OF_STAGES - 2]),
+        .ap_done(ap_done),
+        .ap_ready(stage_ready[PARAMS.NO_OF_STAGES - 2]),
+        .result_o(result),
+        .result_valid(result_valid)
+    );
     
 endmodule

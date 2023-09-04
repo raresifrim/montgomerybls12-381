@@ -1,50 +1,12 @@
 Vivado Simulator v2022.2
 Copyright 1986-1999, 2001-2022 Xilinx, Inc. All Rights Reserved.
-Running: /tools/Xilinx/Vivado/2022.2/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot mont_mult384_dsp64_bram_tb_behav xil_defaultlib.mont_mult384_dsp64_bram_tb xil_defaultlib.glbl -log elaborate.log 
+Running: /tools/Xilinx/Vivado/2022.2/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot mont_mult384_dsp_pipe_tb_behav xil_defaultlib.mont_mult384_dsp_pipe_tb xil_defaultlib.glbl -log elaborate.log 
 Using 8 slave threads.
-WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by Xilinx, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
 Starting static elaboration
 Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3091] actual bit length 384 differs from formal bit length 320 for port 'b_o' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp_pipe.v:728]
+WARNING: [VRFC 10-3091] actual bit length 384 differs from formal bit length 64 for port 'b_i' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp_pipe.v:811]
+WARNING: [VRFC 10-3091] actual bit length 384 differs from formal bit length 320 for port 'b_i' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp_pipe.v:790]
+WARNING: [VRFC 10-3091] actual bit length 384 differs from formal bit length 256 for port 'b_o' [/home/rares_ifrim/Vivado/MontgomeryBLS12-381/MontgomeryBLS12-381.srcs/sources_1/new/mont_mult384_dsp_pipe.v:796]
 Completed static elaboration
-Starting simulation data flow analysis
-Completed simulation data flow analysis
-Time Resolution for simulation is 1ps
-Compiling module xil_defaultlib.xilinx_simple_dual_port_1_clock_...
-Compiling module unisims_ver.SRLC32E_default
-Compiling module unisims_ver.FDRE_default
-Compiling module unisims_ver.SRL16E_default
-Compiling module xil_defaultlib.delay_line(WIDTH=1,LENGTH=3)
-Compiling module xil_defaultlib.delay_line_default
-Compiling module xil_defaultlib.delay_line(WIDTH=47,LENGTH=3)
-Compiling module xil_defaultlib.delay_line(LENGTH=2)
-Compiling module xil_defaultlib.delay_line(LENGTH=3)
-Compiling module xil_defaultlib.delay_line(LENGTH=4)
-Compiling module xil_defaultlib.delay_line(LENGTH=5)
-Compiling module xil_defaultlib.delay_line(WIDTH=13,LENGTH=6)
-Compiling module xil_defaultlib.delay_line(LENGTH=7)
-Compiling module xil_defaultlib.delay_line(LENGTH=8)
-Compiling module xil_defaultlib.delay_line(WIDTH=13,LENGTH=9)
-Compiling module xil_defaultlib.delay_line(LENGTH=9)
-Compiling module xil_defaultlib.delay_line(LENGTH=10)
-Compiling module xil_defaultlib.delay_line(LENGTH=11)
-Compiling module xil_defaultlib.delay_line(LENGTH=12)
-Compiling module xil_defaultlib.delay_line(WIDTH=13,LENGTH=12)
-Compiling module xil_defaultlib.delay_line(LENGTH=13)
-Compiling module xil_defaultlib.delay_line(WIDTH=13,LENGTH=14)
-Compiling module xil_defaultlib.delay_line(LENGTH=14)
-Compiling module xil_defaultlib.delay_line(WIDTH=13,LENGTH=15)
-Compiling module unisims_ver.DSP48E2(ADREG=0,ALUMODEREG=0,CAR...
-Compiling module unisims_ver.DSP48E2(ADREG=0,ALUMODEREG=0,A_I...
-Compiling module unisims_ver.DSP48E2(ADREG=0,ALUMODEREG=0,CAR...
-Compiling module unisims_ver.DSP48E2(ADREG=0,ALUMODEREG=0,B_I...
-Compiling module xil_defaultlib.delay_line(LENGTH=6)
-Compiling module xil_defaultlib.delay_line(LENGTH=16)
-Compiling module xil_defaultlib.madd64
-Compiling module xil_defaultlib.delay_line(WIDTH=16)
-Compiling module xil_defaultlib.delay_line(WIDTH=64)
-Compiling module xil_defaultlib.maddcarry64
-Compiling module xil_defaultlib.delay_line(WIDTH=5,LENGTH=3)
-Compiling module xil_defaultlib.mont_mult384_dsp64_bram
-Compiling module xil_defaultlib.mont_mult384_dsp64_bram_tb
-Compiling module xil_defaultlib.glbl
-Built simulation snapshot mont_mult384_dsp64_bram_tb_behav
+INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
