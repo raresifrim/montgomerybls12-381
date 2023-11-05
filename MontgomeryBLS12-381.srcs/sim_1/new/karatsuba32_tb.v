@@ -1,7 +1,7 @@
 //TESTBENCH FOR KARATSUBA MULTIPLIER
 module karat32_mult_tb();
 
-parameter wI = 33;
+parameter wI = 32;
 parameter wO = 2 * wI;
 parameter CLK_PERIOD = 10;
 
@@ -31,13 +31,6 @@ initial
 begin: sim_ctrl
     #0 ap_clk = 1; ap_rst = 1; ap_start = 0;
     #(CLK_PERIOD) ap_rst = 0; ap_start = 1;
-    //these are some hardcoded values that we encounter in a real Montgomery multiplication
-    //              iX = 64'h6ccd29e427af6005; 
-    //              iY = 64'hf4df1f341c341746;
-    //#(CLK_PERIOD) iX = 64'h25161fd16f864fcb;
-    //              iY = 64'hf4df1f341c341746;
-    //#(CLK_PERIOD) iX = 64'h235664d97aaaa383;
-    //              iY = 64'hf4df1f341c341746;
     #(CLK_PERIOD*10);ap_start = 0;
     #(CLK_PERIOD*15);ap_start = 1;
     #(CLK_PERIOD*100);

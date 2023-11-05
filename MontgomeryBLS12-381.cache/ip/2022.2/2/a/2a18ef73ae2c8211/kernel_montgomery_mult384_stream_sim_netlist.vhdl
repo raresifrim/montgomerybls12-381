@@ -1,0 +1,12 @@
+-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+-- --------------------------------------------------------------------------------
+-- Tool Version: Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+-- Date        : Fri Sep  8 12:03:33 2023
+-- Host        : elrond running 64-bit Ubuntu 20.04.5 LTS
+-- Command     : write_vhdl -force -mode funcsim -rename_top decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix -prefix
+--               decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_ kernel_montgomery_mult384_stream_sim_netlist.vhdl
+-- Design      : kernel_montgomery_mult384_stream
+-- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
+--               synthesized. This netlist cannot be used for SDF annotated simulation.
+-- Device      : xcu55c-fsvh2892-2L-e
+-- --------------------------------------------------------------------------------

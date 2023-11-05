@@ -9,8 +9,8 @@
 	"II":"497"
 },
 "rtl_resource_usage":{
-	"FF":"3103",
-	"LUT":"8354",
+	"FF":"2707",
+	"LUT":"1692",
 	"BRAM":"0",
 	"URAM":"0",
 	"DSP":"42"
@@ -38,7 +38,7 @@ module mont_mult384_dsp24_rp(
         LOOP_2 = 3'b011,
         FINAL_REDUCTION = 3'b100;
         
-    reg [23:0] temp [31:0]; //reg memory that holds the full montogmery result
+    reg [407:0] temp; //reg memory that holds the full montogmery result
     reg [383:0] areg, breg;
     reg [2:0] current_state;
     reg [4:0] counter_i = 0; //reg used for main loop counting
@@ -71,8 +71,7 @@ module mont_mult384_dsp24_rp(
     always@(posedge ap_clk) begin
         if(ap_rst) begin
             current_state <= START;
-            for(i=0; i<32; i=i+1)
-                temp[i] <= 0;
+            temp <= 0;
             counter_i <= 0;
             counter_j <= 0;
             areg <= 0;
@@ -84,8 +83,7 @@ module mont_mult384_dsp24_rp(
                     current_state <= LOOP_1;
                     counter_i <= 0;
                     counter_j <= 0;
-                    for(i=0; i<32; i=i+1)
-                        temp[i] <= 0;
+                    temp <= 0;
                     areg <= a;
                     breg <= b;
                 end
@@ -98,23 +96,13 @@ module mont_mult384_dsp24_rp(
                         if(counter_j == 4'd0) begin
                             current_row  <= areg;
                             current_word <= breg >> i_shift_24;
-                            current_acc <= {temp[counter_i + 16], temp[counter_i + 15],
-                                temp[counter_i + 14], temp[counter_i + 13], temp[counter_i + 12],
-                                temp[counter_i + 11], temp[counter_i + 10], temp[counter_i + 9],
-                                temp[counter_i + 8], temp[counter_i + 7], temp[counter_i + 6], 
-                                temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
-                                temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]};
+                            current_acc <= {23'h0, temp[407:24]};
                         end
                         else if(counter_j == 4'd14) begin //now we need 13 cycles for the output to be produced
                             current_state <= N_PRIME_STEP;
                             counter_j <= 0;
                             //save output
-                            {temp[counter_i + 16], temp[counter_i + 15],
-                             temp[counter_i + 14], temp[counter_i + 13], temp[counter_i + 12],
-                             temp[counter_i + 11], temp[counter_i + 10], temp[counter_i + 9],
-                             temp[counter_i + 8], temp[counter_i + 7], temp[counter_i + 6], 
-                             temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
-                             temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]} <= current_result;
+                            temp <= current_result;
                         end
                     end
                 end
@@ -132,24 +120,14 @@ module mont_mult384_dsp24_rp(
                     if(counter_j == 4'd0) begin
                         current_row  <= N;
                         current_word <= m;
-                        current_acc <= {temp[counter_i + 16], temp[counter_i + 15],
-                                temp[counter_i + 14], temp[counter_i + 13], temp[counter_i + 12],
-                                temp[counter_i + 11], temp[counter_i + 10], temp[counter_i + 9],
-                                temp[counter_i + 8], temp[counter_i + 7], temp[counter_i + 6], 
-                                temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
-                                temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]};
+                        current_acc <= temp;
                     end
                     else if(counter_j == 4'd14) begin //we now we need 21 cycles for the output to be produced
                         current_state <= LOOP_1;
                         counter_j <= 0;
                         counter_i <= counter_i + 1'b1;
                         //save output
-                        {temp[counter_i + 16], temp[counter_i + 15],
-                         temp[counter_i + 14], temp[counter_i + 13], temp[counter_i + 12],
-                         temp[counter_i + 11], temp[counter_i + 10], temp[counter_i + 9],
-                         temp[counter_i + 8], temp[counter_i + 7], temp[counter_i + 6], 
-                         temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
-                         temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]} <= current_result;
+                        temp <= current_result;
                     end
                 end
               
@@ -161,12 +139,7 @@ module mont_mult384_dsp24_rp(
         endcase
     end
     
-    assign result = current_state == FINAL_REDUCTION ? {temp[31], temp[30],
-                         temp[29], temp[28], temp[27],
-                         temp[26], temp[25], temp[24],
-                         temp[23], temp[22], temp[21], 
-                         temp[20], temp[19], temp[18],
-                         temp[17], temp[16]} : 384'b0;
+    assign result = current_state == FINAL_REDUCTION ? temp[407:24] : 384'b0;
     
     assign ap_idle = ~ap_start;
     assign ap_ready = current_state == START;
@@ -178,12 +151,12 @@ endmodule
 
 /* to be placed in RTL Blackbox json file:
 "rtl_performance":{
-	"latency":"801",
-	"II":"801"
+	"latency":"802",
+	"II":"802"
 },
 "rtl_resource_usage":{
-	"FF":"1724",
-	"LUT":"1544",
+	"FF":"1748",
+	"LUT":"1050",
 	"BRAM":"0",
 	"URAM":"0",
 	"DSP":"3"
@@ -200,7 +173,7 @@ module mont_mult384_dsp24_rs(
     );
     
     //Modulus prime defined as constant for now
-    localparam [383:0] N = 384'h1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab;
+    //localparam [383:0] N = 384'h1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab;
     localparam [23:0] N_prime = 24'hfcfffd;
     
     //FSM states
@@ -210,8 +183,11 @@ module mont_mult384_dsp24_rs(
         LOOP_2 = 2'b10,
         FINAL_REDUCTION = 2'b11;
         
-    reg [23:0] temp [31:0]; //reg memory that holds the full montogmery result
-    reg [383:0] areg, breg;
+    reg [23:0] temp [16:0]; //reg memory that holds the full montogmery result
+    reg [23:0] areg [15:0]; 
+    reg [23:0] breg [15:0]; 
+    reg [383:0] creg=0;
+    reg dreg = 0;
     reg [1:0] current_state;
     reg [4:0] counter_i = 0; //reg used for main loop counting
     reg [4:0] counter_j = 0; //reg used for input loop counting
@@ -219,11 +195,26 @@ module mont_mult384_dsp24_rs(
     reg [23:0] m; //reg that holds N_prime multiplication
     integer i=0;
     
-    //comb logic for calculating temp mem address
-    wire [4:0] i_plus_k; assign i_plus_k = counter_i + counter_k;
-    wire [4:0] i_plus_j; assign i_plus_j = counter_i + counter_j;
-    wire [8:0] i_shift_24; assign i_shift_24 = (counter_i << 4) + (counter_i << 3);
-    wire [8:0] j_shift_24; assign j_shift_24 = (counter_j << 4) + (counter_j << 3);
+     //we store our modulus in a separate rom memory
+    (*rom_style = "distributed" *) reg [23:0] N [15:0];
+    initial begin
+       N[0]  = 24'hffaaab;
+       N[1]  = 24'hffffff;
+       N[2]  = 24'hffb9fe;
+       N[3]  = 24'hb153ff;
+       N[4]  = 24'habfffe;
+       N[5]  = 24'hf6241e;
+       N[6]  = 24'ha0f6b0;
+       N[7]  = 24'h6730d2;
+       N[8]  = 24'h8512bf; 
+       N[9]  = 24'h4b84f3;
+       N[10] = 24'hd76477;
+       N[11] = 24'h434bac;
+       N[12] = 24'h1ba7b6;
+       N[13] = 24'he69a4b;
+       N[14] = 24'hea397f; 
+       N[15] = 24'h1a0111;
+    end
     
     //will use only one karatsuba multiplier to process each word serial
     reg m_start;
@@ -242,14 +233,18 @@ module mont_mult384_dsp24_rs(
     always@(posedge ap_clk) begin
         if(ap_rst) begin
             current_state <= START;
-            for(i=0; i<32; i=i+1)
+           for(i=0; i<17; i=i+1)
                 temp[i] <= 0;
+            for(i=0; i<16; i=i+1)
+                areg[i] <= 0;
+            for(i=0; i<16; i=i+1)
+                breg[i] <= 0;
+            creg <= 0;
+            dreg <= 0;
             counter_i <= 0;
             counter_j <= 0;
             counter_k <= 0;
             m_start <= 0;
-            areg <= 0;
-            breg <= 0;
             limb_a <= 0;
             limb_b <= 0;
             limb_c <= 0;
@@ -265,36 +260,38 @@ module mont_mult384_dsp24_rs(
                     limb_a <= 0;
                     limb_b <= 0;
                     limb_c <= 0;
-                    for(i=0; i<32; i=i+1)
+                    for(i=0; i<17; i=i+1)
                         temp[i] <= 0;
-                    areg <= a;
-                    breg <= b;
+                    for(i=0; i<16; i=i+1)
+                        areg[i] <= a[i*24 +: 24];
+                    for(i=0; i<16; i=i+1)
+                        breg[i] <= b[i*24 +: 24];
+                    creg <= 0;
+                    dreg <= 0;
                 end
             
                 LOOP_1: begin //this is the first inner loop of the algorithm
                     if(counter_i == 5'd16)
                         current_state <= FINAL_REDUCTION;
                     else begin 
+                        counter_j <= counter_j == 5'd18 ? counter_j : counter_j + 1'b1;
                         m_start <= (counter_j < 5'd18); 
                         //here we run with two parallel counters
                         //first pushes all inputs
                         if(counter_j < 5'd16) begin //push all words one by one into the pipeline
-                            limb_a <= areg >> j_shift_24;
-                            limb_b <= breg >> i_shift_24;
-                            limb_c <= temp[i_plus_j];
-                            counter_j <= counter_j + 1'b1;
+                            limb_a <= areg[counter_j];
+                            limb_b <= breg[counter_i];
+                            limb_c <= temp[counter_j+1];
                         end
                         else if(counter_j == 5'd16) begin //now send 0 as inputs to get last carry for extra temp
                             limb_a <= 0;
                             limb_b <= 0;
-                            limb_c <= temp[i_plus_j];
-                            counter_j <= counter_j + 1'b1;
+                            limb_c <= 0;
                         end
                         else if(counter_j == 5'd17) begin //after all inputs are sent, we send the inputs for calculating m
-                            limb_a <= temp[counter_i];
+                            limb_a <= temp[0];
                             limb_b <= N_prime;
                             limb_c <= 0;
-                            counter_j <= counter_j + 1'b1;
                         end
                         else begin //send 0 to clear all registers for next loop
                             limb_a <= 0;
@@ -306,7 +303,7 @@ module mont_mult384_dsp24_rs(
                         //second reads back all outputs in advance
                         if(counter_k < 5'd17) begin
                             if(m_done) begin
-                                temp[i_plus_k] <= limb_result;
+                                temp[counter_k] <= limb_result;
                                 counter_k <= counter_k + 1'b1;
                             end 
                         end
@@ -322,19 +319,18 @@ module mont_mult384_dsp24_rs(
                 end
                
                 LOOP_2: begin //this is the second inner loop of the algorithm
+                    counter_j <= counter_j == 5'd17 ? counter_j : counter_j + 1'b1;
                     m_start <= (counter_j < 5'd17); 
                         
                     if(counter_j < 5'd16) begin //push all words one by one into the pipeline
                        limb_a <= m;
-                       limb_b <= N >> j_shift_24;
-                       limb_c <= temp[i_plus_j];
-                       counter_j <= counter_j + 1'b1;
+                       limb_b <= N[counter_j];
+                       limb_c <= temp[counter_j];
                     end
                     else if(counter_j == 5'd16) begin //now send 0 as inputs to get last carry for extra temp
                        limb_a <= 0;
                        limb_b <= 0;
-                       limb_c <= temp[i_plus_j];
-                       counter_j <= counter_j + 1'b1;
+                       limb_c <= temp[counter_j];
                     end
                     else begin //send 0 to clear all registers for next loop
                        limb_a <= 0;
@@ -346,7 +342,7 @@ module mont_mult384_dsp24_rs(
                     //here counter_k should be incremented only when m_done is high 
                     if(counter_k < 5'd17) begin
                         if(m_done) begin
-                            temp[i_plus_k] <= limb_result;
+                            temp[counter_k] <= limb_result;
                             counter_k <= counter_k + 1'b1;
                         end
                     end    
@@ -358,7 +354,12 @@ module mont_mult384_dsp24_rs(
                    end
                 end
               
-                FINAL_REDUCTION: begin
+              FINAL_REDUCTION: begin
+                    creg <= {temp[16], temp[15], temp[14], temp[13],
+                             temp[12], temp[11], temp[10], temp[9],
+                             temp[8], temp[7], temp[6], temp[5], 
+                             temp[4], temp[3], temp[2], temp[1]};
+                    dreg <= 1'b1;
                     if(ap_continue)
                         current_state <= START;
                 end
@@ -366,17 +367,12 @@ module mont_mult384_dsp24_rs(
         endcase
     end
     
-   assign result = current_state == FINAL_REDUCTION ? {temp[31], temp[30],
-                         temp[29], temp[28], temp[27],
-                         temp[26], temp[25], temp[24],
-                         temp[23], temp[22], temp[21], 
-                         temp[20], temp[19], temp[18],
-                         temp[17], temp[16]} : 384'b0;
+    assign result = creg;
     
     assign ap_idle = ~ap_start;
     assign ap_ready = current_state == START;
-    assign ap_done = current_state == FINAL_REDUCTION;
-    assign result_valid = current_state == FINAL_REDUCTION;
+    assign ap_done = dreg;
+    assign result_valid = dreg;
     
 endmodule
 

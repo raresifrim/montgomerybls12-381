@@ -2,16 +2,16 @@
 //using a parallel DSP Multiplier for the partial products, the FSM is sending a row of 64bit words
 //afterwards the partial products are processed by a series of cascaded DSPs that act as adders
 //the processing is done by the mult384x64 module which performs the Multiply and Add operations on DSPs only
-//total latency is of 415 cycles and maximum frequency achieved with HLS wrapper(for AXI interfaces) is XXX MHz
+//total latency is of 427 cycles and maximum frequency achieved with HLS wrapper(for AXI interfaces) is XXX MHz
 //can perform over XXX operations per second in a HLS design wrapper with AXIM interface to the host
 /* to be placed in RTL Blackbox json file:
 "rtl_performance":{
-	"latency":"415",
-	"II":"415"
+	"latency":"427",
+	"II":"427"
 },
 "rtl_resource_usage":{
-	"FF":"6045",
-	"LUT":"6793",
+	"FF":"5825",
+	"LUT":"4865",
 	"BRAM":"0",
 	"URAM":"0",
 	"DSP":"120"
@@ -38,7 +38,7 @@ module mont_mult384_dsp64_rp(
         LOOP_2 = 3'b011,
         FINAL_REDUCTION = 3'b100;
         
-    reg [63:0] temp [11:0]; //reg memory that holds the full montogmery result
+    reg [447:0] temp; //reg memory that holds the full montogmery result
     reg [383:0] areg, breg;
     reg [2:0] current_state;
     reg [2:0] counter_i = 0; //reg used for main loop counting
@@ -54,7 +54,7 @@ module mont_mult384_dsp64_rp(
     reg [447:0] current_acc;  //current accumulator to be added
     wire [447:0] current_result; 
     
-    mult384x64 mult384x32_inst(ap_clk,
+    mult384x64 mult384x64_inst(ap_clk,
                                ap_ce,
                                ap_rst,
                                current_row,
@@ -73,8 +73,7 @@ module mont_mult384_dsp64_rp(
     always@(posedge ap_clk) begin
         if(ap_rst) begin
             current_state <= START;
-            for(i=0; i<12; i=i+1)
-                temp[i] <= 0;
+            temp <= 0;
             counter_i <= 0;
             counter_j <= 0;
             areg <= 0;
@@ -86,8 +85,7 @@ module mont_mult384_dsp64_rp(
                     current_state <= LOOP_1;
                     counter_i <= 0;
                     counter_j <= 0;
-                    for(i=0; i<12; i=i+1)
-                        temp[i] <= 0;
+                    temp <= 0;
                     areg <= a;
                     breg <= b;
                 end
@@ -100,17 +98,13 @@ module mont_mult384_dsp64_rp(
                         if(counter_j == 5'd0) begin
                             current_row  <= areg;
                             current_word <= breg >> i_shift_64;
-                            current_acc <= {temp[counter_i + 6], 
-                                temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
-                                temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]};
+                            current_acc <= {64'h0, temp[447:64]};
                         end
-                        else if(counter_j == 5'd29) begin //now we need 29 cycles for the output to be produced
+                        else if(counter_j == 5'd30) begin //now we need 30 cycles for the output to be produced
                             current_state <= N_PRIME_STEP;
                             counter_j <= 0;
                             //save output
-                            {temp[counter_i + 6], 
-                             temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
-                             temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]} <= current_result;
+                            temp <= current_result;
                         end
                     end
                 end
@@ -132,18 +126,14 @@ module mont_mult384_dsp64_rp(
                     if(counter_j == 5'd0) begin
                         current_row  <= N;
                         current_word <= m;
-                        current_acc <= {temp[counter_i + 6], 
-                                temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
-                                temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]};
+                        current_acc <= temp;
                     end
-                    else if(counter_j == 5'd29) begin //we now we need 15 cycles for the output to be produced
+                    else if(counter_j == 5'd30) begin //we now we need 30 cycles for the output to be produced
                         current_state <= LOOP_1;
                         counter_j <= 0;
                         counter_i <= counter_i + 1'b1;
                         //save output
-                        {temp[counter_i + 6], 
-                         temp[counter_i + 5], temp[counter_i + 4], temp[counter_i + 3],
-                         temp[counter_i + 2], temp[counter_i + 1], temp[counter_i]} <= current_result;
+                        temp <= current_result;
                     end
                 end
               
@@ -155,9 +145,7 @@ module mont_mult384_dsp64_rp(
         endcase
     end
     
-    assign result = current_state == FINAL_REDUCTION ? {
-                         temp[11], temp[10], temp[9], 
-                         temp[8], temp[7], temp[6]} : 384'b0;
+    assign result = current_state == FINAL_REDUCTION ? temp[447:64] : 384'b0;
     
     assign ap_idle = ~ap_start;
     assign ap_ready = current_state == START;
@@ -169,12 +157,12 @@ endmodule
 
 /* to be placed in RTL Blackbox json file:
 "rtl_performance":{
-	"latency":"475",
-	"II":"475"
+	"latency":"494",
+	"II":"494"
 },
 "rtl_resource_usage":{
-	"FF":"2496",
-	"LUT":"1943",
+	"FF":"2572",
+	"LUT":"1659",
 	"BRAM":"0",
 	"URAM":"0",
 	"DSP":"19"
@@ -190,7 +178,7 @@ module mont_mult384_dsp64_rs(
     );
     
     //Modulus prime defined as constant for now
-    localparam [383:0] N = 384'h1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab;
+    //localparam [383:0] N = 384'h1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab;
     localparam [63:0] N_prime = 64'h89f3fffcfffcfffd;
     
     //FSM states
@@ -200,27 +188,35 @@ module mont_mult384_dsp64_rs(
         LOOP_2 = 2'b10,
         FINAL_REDUCTION = 2'b11;
         
-    reg [63:0] temp [11:0]; //reg memory that holds the full montogmery result
-    reg [383:0] areg = 0, breg = 0;
+    reg [63:0] temp [6:0]; //reg memory that holds the full montogmery result
+    reg [63:0] areg [5:0]; 
+    reg [63:0] breg [5:0]; 
+    reg [383:0] creg=0;
     reg [1:0] current_state = 0;
     reg [2:0] counter_i = 0; //reg used for main loop counting
     reg [2:0] counter_j = 0; //reg used for input loop counting
     reg [2:0] counter_k = 0; //reg used for output loop counting
     reg [63:0] m; //reg that holds N_prime multiplication
+    reg dreg = 0;
     integer i=0;
     
-    //comb logic for calculating temp mem address
-    wire [3:0] i_plus_k; assign i_plus_k = counter_i + counter_k;
-    wire [3:0] i_plus_j; assign i_plus_j = counter_i + counter_j;
-    wire [8:0] i_shift_64; assign i_shift_64 = counter_i << 6;
-    wire [8:0] j_shift_64; assign j_shift_64 = counter_j << 6;
+    //we store our modulus in a separate rom memory
+    (*rom_style = "distributed" *) reg [63:0] N [5:0];
+    initial begin
+       N[0] = 64'hb9fe_ffff_ffff_aaab;
+       N[1] = 64'h1eab_fffe_b153_ffff;
+       N[2] = 64'h6730_d2a0_f6b0_f624; 
+       N[3] = 64'h6477_4b84_f385_12bf;
+       N[4] = 64'h4b1b_a7b6_434b_acd7; 
+       N[5] = 64'h1a01_11ea_397f_e69a;
+    end
     
     //will use only one karatsuba multiplier to process each word serial
     reg m_start = 0;
     wire m_done; 
     reg [63:0] limb_a = 0, limb_b = 0, limb_c = 0;
     wire [63:0] limb_result;
-    
+       
     maddcarry64 maddcarry64_inst(
             ap_clk, ap_ce, ap_rst, 
             m_start, 
@@ -232,14 +228,18 @@ module mont_mult384_dsp64_rs(
     always@(posedge ap_clk) begin
         if(ap_rst) begin
             current_state <= START;
-            for(i=0; i<12; i=i+1)
+            for(i=0; i<7; i=i+1)
                 temp[i] <= 0;
+            for(i=0; i<6; i=i+1)
+                areg[i] <= 0;
+            for(i=0; i<6; i=i+1)
+                breg[i] <= 0;
             counter_i <= 0;
             counter_j <= 0;
             counter_k <= 0;
             m_start <= 0;
-            areg <= 0;
-            breg <= 0;
+            creg <= 0;
+            dreg <= 0;
             limb_a <= 0;
             limb_b <= 0;
             limb_c <= 0;
@@ -255,10 +255,14 @@ module mont_mult384_dsp64_rs(
                     limb_a <= 0;
                     limb_b <= 0;
                     limb_c <= 0;
-                    for(i=0; i<12; i=i+1)
+                    for(i=0; i<7; i=i+1)
                         temp[i] <= 0;
-                    areg <= a;
-                    breg <= b;
+                    for(i=0; i<6; i=i+1)
+                        areg[i] <= a[i*64 +: 64];
+                    for(i=0; i<6; i=i+1)
+                        breg[i] <= b[i*64 +: 64];
+                    creg <= 0;
+                    dreg <= 0;
                 end
             
                 LOOP_1: begin //this is the first inner loop of the algorithm
@@ -270,17 +274,17 @@ module mont_mult384_dsp64_rs(
                         //here we run with two parallel counters
                         //first pushes all inputs
                         if(counter_j < 4'd6) begin //push all words one by one into the pipeline
-                            limb_a <= areg >> j_shift_64;
-                            limb_b <= breg >> i_shift_64;
-                            limb_c <= temp[i_plus_j];
+                            limb_a <= areg[counter_j];
+                            limb_b <= breg[counter_i];
+                            limb_c <= temp[counter_j+1];
                         end
                         else if(counter_j == 4'd6) begin //now send 0 as inputs to get last carry for extra temp
                             limb_a <= 0;
                             limb_b <= 0;
-                            limb_c <= temp[i_plus_j];
+                            limb_c <= 0;
                         end
                         else if(counter_k == 3'd1) begin //after all inputs are sent, and we get the first result we send the inputs for calculating m
-                            limb_a <= temp[counter_i];
+                            limb_a <= temp[0];
                             limb_b <= N_prime;
                             limb_c <= 0;
                         end
@@ -293,7 +297,7 @@ module mont_mult384_dsp64_rs(
                         //second reads back all outputs in advance
                         if(counter_k < 3'd7) begin
                             if(m_done) begin
-                                temp[i_plus_k] <= limb_result;
+                                temp[counter_k] <= limb_result;
                                 counter_k <= counter_k + 1'b1;
                             end 
                         end
@@ -314,13 +318,13 @@ module mont_mult384_dsp64_rs(
                         
                     if(counter_j < 3'd6) begin //push all words one by one into the pipeline
                        limb_a <= m;
-                       limb_b <= N >> j_shift_64;
-                       limb_c <= temp[i_plus_j];
+                       limb_b <= N[counter_j];
+                       limb_c <= temp[counter_j];
                     end
                     else if(counter_j == 3'd6) begin //now send 0 as inputs to get last carry for extra temp
                        limb_a <= 0;
                        limb_b <= 0;
-                       limb_c <= temp[i_plus_j];
+                       limb_c <= temp[counter_j];
                     end
                     else begin //send 0 to clear all registers for next loop
                        limb_a <= 0;
@@ -332,7 +336,7 @@ module mont_mult384_dsp64_rs(
                     //here counter_k should be incremented only when m_done is high 
                     if(counter_k < 3'd7) begin
                         if(m_done) begin
-                            temp[i_plus_k] <= limb_result;
+                            temp[counter_k] <= limb_result;
                             counter_k <= counter_k + 1'b1;
                         end
                     end    
@@ -345,6 +349,9 @@ module mont_mult384_dsp64_rs(
                 end
               
                 FINAL_REDUCTION: begin
+                    creg <= {temp[6], temp[5], temp[4], 
+                             temp[3], temp[2], temp[1]};
+                    dreg <= 1'b1;
                     if(ap_continue)
                         current_state <= START;
                 end
@@ -352,14 +359,12 @@ module mont_mult384_dsp64_rs(
         endcase
     end
     
-    assign result = current_state == FINAL_REDUCTION ? {
-                         temp[11], temp[10], temp[9], 
-                         temp[8], temp[7], temp[6]} : 384'b0;
+    assign result = creg;
     
     assign ap_idle = ~ap_start;
     assign ap_ready = current_state == START;
-    assign ap_done = current_state == FINAL_REDUCTION;
-    assign result_valid = current_state == FINAL_REDUCTION;
+    assign ap_done = dreg;
+    assign result_valid = dreg;
 
 endmodule
 
@@ -367,12 +372,12 @@ endmodule
 
 /* to be placed in RTL Blackbox json file:
 "rtl_performance":{
-	"latency":"539",
-	"II":"539"
+	"latency":"557",
+	"II":"557"
 },
 "rtl_resource_usage":{
-	"FF":"2192",
-	"LUT":"1599",
+	"FF":"2209",
+	"LUT":"1582",
 	"BRAM":"1",
 	"URAM":"0",
 	"DSP":"19"

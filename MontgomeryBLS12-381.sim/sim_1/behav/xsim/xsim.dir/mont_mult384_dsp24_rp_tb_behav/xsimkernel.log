@@ -1,0 +1,7 @@
+Running: xsim.dir/mont_mult384_dsp24_rp_tb_behav/xsimk -simmode gui -wdb mont_mult384_dsp24_rp_tb_behav.wdb -simrunnum 0 -socket 55713
+Design successfully loaded
+Design Loading Memory Usage: 34256 KB (Peak: 34256 KB)
+Design Loading CPU Usage: 50 ms
+Simulation completed
+Simulation Memory Usage: 120176 KB (Peak: 173524 KB)
+Simulation CPU Usage: 370 ms

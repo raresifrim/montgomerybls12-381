@@ -270,7 +270,7 @@ module mont_mult384_pipe_stage_first #(
     assign a_o = a_oreg;
     assign b_o = b_oreg;
     
-    assign ap_ready = current_state == START;
+    assign ap_ready = current_state == NEXT_STAGE;
     assign ap_done = r_done;
     assign ap_idle = ~ap_start;
     
@@ -741,7 +741,6 @@ module mont_mult384_pipe_stage_last #(
     end
     
     assign result_o = result_reg;
-    assign ap_ready = current_state == START;
     assign ap_done = r_done;
     assign result_valid = r_done;
     

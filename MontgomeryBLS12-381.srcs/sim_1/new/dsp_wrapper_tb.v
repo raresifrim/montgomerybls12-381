@@ -167,6 +167,10 @@ module madd32_tb();
     result_gold = A*B + C;
     #10 A = 32'hCD34_1746; B = 32'hFE29_E427; C = 32'hA1f3_41cB;
     result_gold = A*B + C;
+    #10 A = 32'hCD34_1746; B = 32'hFE29_E427; C = 32'hFFFF_FFFF;
+    result_gold = A*B + C;
+    #10 A = 32'hFFFF_FFFF; B = 32'hFFFF_FFFF; C = 32'hFFFF_FFFF;
+    result_gold = A*B + C;
     #100 $finish;
    end
 
@@ -303,13 +307,21 @@ module madd64_tb();
    always #5 clk = ~clk; 
             
    initial begin
-    #0 clk = 1; ce=0; sclr=1;
+    #0 clk = 1; ce=0; sclr=1; A = 64'h0; B = 64'h0; C = 64'h0;
     //wait 100ns for GSR(Global Set Reset) to be asserted -> this controls the system reset of the DSP in simulation
     #110 sclr = 0; ce = 1; A = 64'h1234_1746_1234_1746; B = 64'hBAF7_6005_BAF7_6005; C = 64'hFFFF_FFFF_FFFF_FFFF;
     result_gold = A*B + C;
     #10 A = 64'h1234_5678_3417_46AB; B = 64'hABCD_9876_AF60_5746; C = 64'h1012_1314_ABCD_7468;
     result_gold = A*B + C;
-    #10 A = 64'hAC3F_BD4E_41c3_4174; B = 64'h87EA_AC64_9E42_71f3; C = 64'hABCD_7468_1012_1314;
+    #10 A = 64'hAC3F_BD4E_41c3_4174; B = 64'h87EA_AC64_9E42_71f3; C = 64'hFFFF_FFFF_FFFF_FFFF;
+    result_gold = A*B + C;
+    #10 A = 64'hFFFF_FFFF_FFFF_FFFF; B = 64'hFFFF_FFFF_FFFF_FFFF; C = 64'hFFFF_FFFF_FFFF_FFFF;
+    result_gold = A*B + C;
+    #10 A = 64'hb9fe_ffff_ffff_aaab; B = 64'hb9fe_ffff_ffff_aaab; C = 64'hb9fe_ffff_ffff_aaab;
+    result_gold = A*B + C;
+    #10 A = 64'h89f3fffcfffcfffd; B = 64'hb9fe_ffff_ffff_aaab; C = 64'hb9fe_ffff_ffff_aaab;
+    result_gold = A*B + C;
+    #10 A = 64'h89f3fffcfffcfffd; B = 64'h89f3fffcfffcfffd; C = 64'hb9fe_ffff_ffff_aaab;
     result_gold = A*B + C;
     #200 $finish;
    end
@@ -373,7 +385,7 @@ module maddcarry64_tb();
    always #5 clk = ~clk; 
             
    initial begin
-    #0 clk = 0; ce = 0; sclr = 1; ap_start = 0; result_gold = 0; CARRY = 0; 
+    #0 clk = 0; ce = 0; sclr = 1; A = 64'h0; B = 64'h0; C = 64'h0; ap_start = 0; result_gold = 0; CARRY = 0; 
     //wait 100ns for GSR(Global Set Reset) to be asserted -> this controls the system reset of the DSP in simulation
     #110 sclr = 0; ce = 1;
     #20 ap_start = 1; A = 64'hF2AB_C746_12AB_C746; B = 64'hF0AF_6005_10AF_6005; C = 64'h0;

@@ -1,0 +1,17636 @@
+// Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+// --------------------------------------------------------------------------------
+// Tool Version: Vivado v.2022.2 (lin64) Build 3671981 Fri Oct 14 04:59:54 MDT 2022
+// Date        : Fri Nov  3 17:32:27 2023
+// Host        : elrond running 64-bit Ubuntu 20.04.5 LTS
+// Command     : write_verilog -mode funcsim -nolib -force -file
+//               /home/rares/Vivado/montgomerybls12-381/MontgomeryBLS12-381.sim/sim_1/synth/func/xsim/madd64_tb_func_synth.v
+// Design      : madd64
+// Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
+//               or synthesized. This netlist cannot be used for SDF annotated simulation.
+// Device      : xcu55c-fsvh2892-2L-e
+// --------------------------------------------------------------------------------
+`timescale 1 ps / 1 ps
+
+module delay_line
+   (DATA_OUT,
+    ce_IBUF,
+    DATA_IN,
+    clk_IBUF_BUFG);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input [16:0]DATA_IN;
+  input clk_IBUF_BUFG;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line_1
+   (DATA_OUT,
+    ce_IBUF,
+    DATA_IN,
+    clk_IBUF_BUFG);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input [16:0]DATA_IN;
+  input clk_IBUF_BUFG;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line_6
+   (DATA_OUT,
+    ce_IBUF,
+    DATA_IN,
+    clk_IBUF_BUFG);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input [16:0]DATA_IN;
+  input clk_IBUF_BUFG;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line_8
+   (DATA_OUT,
+    ce_IBUF,
+    DATA_IN,
+    clk_IBUF_BUFG);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input [16:0]DATA_IN;
+  input clk_IBUF_BUFG;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(DATA_IN[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized0
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [46:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [46:0]DATA_IN;
+
+  wire [46:0]DATA_IN;
+  wire [46:0]DATA_OUT;
+  wire [46:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[17].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[17]),
+        .Q(DATA_OUT[17]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[18].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[18]),
+        .Q(DATA_OUT[18]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[19].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[19]),
+        .Q(DATA_OUT[19]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[20].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[20]),
+        .Q(DATA_OUT[20]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[21].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[21]),
+        .Q(DATA_OUT[21]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[22].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[22]),
+        .Q(DATA_OUT[22]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[23].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[23]),
+        .Q(DATA_OUT[23]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[24].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[24]),
+        .Q(DATA_OUT[24]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[25].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[25]),
+        .Q(DATA_OUT[25]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[26].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[26]),
+        .Q(DATA_OUT[26]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[27].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[27]),
+        .Q(DATA_OUT[27]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[28].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[28]),
+        .Q(DATA_OUT[28]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[29].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[29]),
+        .Q(DATA_OUT[29]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[30].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[30]),
+        .Q(DATA_OUT[30]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[31].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[31]),
+        .Q(DATA_OUT[31]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[32].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[32]),
+        .Q(DATA_OUT[32]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[33].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[33]),
+        .Q(DATA_OUT[33]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[34].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[34]),
+        .Q(DATA_OUT[34]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[35].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[35]),
+        .Q(DATA_OUT[35]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[36].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[36]),
+        .Q(DATA_OUT[36]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[37].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[37]),
+        .Q(DATA_OUT[37]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[38].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[38]),
+        .Q(DATA_OUT[38]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[39].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[39]),
+        .Q(DATA_OUT[39]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[40].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[40]),
+        .Q(DATA_OUT[40]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[41].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[41]),
+        .Q(DATA_OUT[41]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[42].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[42]),
+        .Q(DATA_OUT[42]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[43].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[43]),
+        .Q(DATA_OUT[43]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[44].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[44]),
+        .Q(DATA_OUT[44]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[45].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[45]),
+        .Q(DATA_OUT[45]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[46].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[46]),
+        .Q(DATA_OUT[46]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[17].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[17].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[17]),
+        .Q(SLR_WIRE[17]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[18].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[18].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[18]),
+        .Q(SLR_WIRE[18]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[19].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[19].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[19]),
+        .Q(SLR_WIRE[19]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[20].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[20].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[20]),
+        .Q(SLR_WIRE[20]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[21].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[21].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[21]),
+        .Q(SLR_WIRE[21]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[22].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[22].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[22]),
+        .Q(SLR_WIRE[22]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[23].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[23].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[23]),
+        .Q(SLR_WIRE[23]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[24].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[24].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[24]),
+        .Q(SLR_WIRE[24]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[25].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[25].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[25]),
+        .Q(SLR_WIRE[25]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[26].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[26].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[26]),
+        .Q(SLR_WIRE[26]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[27].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[27].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[27]),
+        .Q(SLR_WIRE[27]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[28].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[28].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[28]),
+        .Q(SLR_WIRE[28]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[29].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[29].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[29]),
+        .Q(SLR_WIRE[29]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[30].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[30].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[30]),
+        .Q(SLR_WIRE[30]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[31].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[31].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[31]),
+        .Q(SLR_WIRE[31]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[32].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[32].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[32]),
+        .Q(SLR_WIRE[32]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[33].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[33].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[33]),
+        .Q(SLR_WIRE[33]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[34].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[34].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[34]),
+        .Q(SLR_WIRE[34]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[35].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[35].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[35]),
+        .Q(SLR_WIRE[35]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[36].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[36].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[36]),
+        .Q(SLR_WIRE[36]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[37].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[37].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[37]),
+        .Q(SLR_WIRE[37]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[38].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[38].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[38]),
+        .Q(SLR_WIRE[38]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[39].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[39].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[39]),
+        .Q(SLR_WIRE[39]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[40].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[40].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[40]),
+        .Q(SLR_WIRE[40]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[41].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[41].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[41]),
+        .Q(SLR_WIRE[41]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[42].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[42].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[42]),
+        .Q(SLR_WIRE[42]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[43].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[43].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[43]),
+        .Q(SLR_WIRE[43]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[44].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[44].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[44]),
+        .Q(SLR_WIRE[44]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[45].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[45].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[45]),
+        .Q(SLR_WIRE[45]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[46].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[46].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[46]),
+        .Q(SLR_WIRE[46]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayC2/genblk2 " *) 
+  (* srl_name = "\delayC2/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized1
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA4/genblk2 " *) 
+  (* srl_name = "\delayA4/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized10
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA12/genblk2 " *) 
+  (* srl_name = "\delayA12/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized10_0
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB12/genblk2 " *) 
+  (* srl_name = "\delayB12/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized11
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA13/genblk2 " *) 
+  (* srl_name = "\delayA13/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized12
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [12:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [12:0]DATA_IN;
+
+  wire [12:0]DATA_IN;
+  wire [12:0]DATA_OUT;
+  wire [12:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB13/genblk2 " *) 
+  (* srl_name = "\delayB13/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized13
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA14/genblk2 " *) 
+  (* srl_name = "\delayA14/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized13_9
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP3/genblk2 " *) 
+  (* srl_name = "\delayP3/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized14
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [12:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [12:0]DATA_IN;
+
+  wire [12:0]DATA_IN;
+  wire [12:0]DATA_OUT;
+  wire [12:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA15/genblk2 " *) 
+  (* srl_name = "\delayA15/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized15
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB15/genblk2 " *) 
+  (* srl_name = "\delayB15/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized16
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [12:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [12:0]DATA_IN;
+
+  wire [12:0]DATA_IN;
+  wire [12:0]DATA_OUT;
+  wire [12:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB16/genblk2 " *) 
+  (* srl_name = "\delayB16/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized17
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP10/genblk2 " *) 
+  (* srl_name = "\delayP10/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized18
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP1/genblk2 " *) 
+  (* srl_name = "\delayP1/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized1_7
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP13/genblk2 " *) 
+  (* srl_name = "\delayP13/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized2
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA5/genblk2 " *) 
+  (* srl_name = "\delayA5/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized2_2
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB5/genblk2 " *) 
+  (* srl_name = "\delayB5/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized3
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA6/genblk2 " *) 
+  (* srl_name = "\delayA6/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized3_3
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB6/genblk2 " *) 
+  (* srl_name = "\delayB6/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized4
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [12:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [12:0]DATA_IN;
+
+  wire [12:0]DATA_IN;
+  wire [12:0]DATA_OUT;
+  wire [12:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB7/genblk2 " *) 
+  (* srl_name = "\delayB7/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized5
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA8/genblk2 " *) 
+  (* srl_name = "\delayA8/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized5_4
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB8/genblk2 " *) 
+  (* srl_name = "\delayB8/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b0),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized6
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA9/genblk2 " *) 
+  (* srl_name = "\delayA9/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized6_5
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB9/genblk2 " *) 
+  (* srl_name = "\delayB9/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized7
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [12:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [12:0]DATA_IN;
+
+  wire [12:0]DATA_IN;
+  wire [12:0]DATA_OUT;
+  wire [12:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayA10/genblk2 " *) 
+  (* srl_name = "\delayA10/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized8
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB10/genblk2 " *) 
+  (* srl_name = "\delayB10/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b1),
+        .A1(1'b1),
+        .A2(1'b1),
+        .A3(1'b0),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized9
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayB11/genblk2 " *) 
+  (* srl_name = "\delayB11/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* ORIG_REF_NAME = "delay_line" *) 
+module delay_line__parameterized9_10
+   (DATA_OUT,
+    ce_IBUF,
+    clk_IBUF_BUFG,
+    DATA_IN);
+  output [16:0]DATA_OUT;
+  input ce_IBUF;
+  input clk_IBUF_BUFG;
+  input [16:0]DATA_IN;
+
+  wire [16:0]DATA_IN;
+  wire [16:0]DATA_OUT;
+  wire [16:0]SLR_WIRE;
+  wire ce_IBUF;
+  wire clk_IBUF_BUFG;
+
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[0].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[0]),
+        .Q(DATA_OUT[0]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[10].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[10]),
+        .Q(DATA_OUT[10]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[11].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[11]),
+        .Q(DATA_OUT[11]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[12].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[12]),
+        .Q(DATA_OUT[12]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[13].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[13]),
+        .Q(DATA_OUT[13]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[14].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[14]),
+        .Q(DATA_OUT[14]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[15].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[15]),
+        .Q(DATA_OUT[15]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[16].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[16]),
+        .Q(DATA_OUT[16]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[1].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[1]),
+        .Q(DATA_OUT[1]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[2].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[2]),
+        .Q(DATA_OUT[2]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[3].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[3]),
+        .Q(DATA_OUT[3]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[4].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[4]),
+        .Q(DATA_OUT[4]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[5].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[5]),
+        .Q(DATA_OUT[5]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[6].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[6]),
+        .Q(DATA_OUT[6]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[7].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[7]),
+        .Q(DATA_OUT[7]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[8].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[8]),
+        .Q(DATA_OUT[8]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  FDRE #(
+    .INIT(1'b0),
+    .IS_C_INVERTED(1'b0),
+    .IS_D_INVERTED(1'b0),
+    .IS_R_INVERTED(1'b0)) 
+    \genblk1[9].FDRE_inst 
+       (.C(clk_IBUF_BUFG),
+        .CE(ce_IBUF),
+        .D(SLR_WIRE[9]),
+        .Q(DATA_OUT[9]),
+        .R(1'b0));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[0].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[0].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[0]),
+        .Q(SLR_WIRE[0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[10].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[10].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[10]),
+        .Q(SLR_WIRE[10]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[11].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[11].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[11]),
+        .Q(SLR_WIRE[11]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[12].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[12].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[12]),
+        .Q(SLR_WIRE[12]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[13].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[13].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[13]),
+        .Q(SLR_WIRE[13]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[14].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[14].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[14]),
+        .Q(SLR_WIRE[14]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[15].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[15].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[15]),
+        .Q(SLR_WIRE[15]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[16].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[16].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[16]),
+        .Q(SLR_WIRE[16]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[1].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[1].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[1]),
+        .Q(SLR_WIRE[1]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[2].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[2].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[2]),
+        .Q(SLR_WIRE[2]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[3].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[3].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[3]),
+        .Q(SLR_WIRE[3]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[4].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[4].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[4]),
+        .Q(SLR_WIRE[4]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[5].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[5].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[5]),
+        .Q(SLR_WIRE[5]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[6].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[6].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[6]),
+        .Q(SLR_WIRE[6]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[7].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[7].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[7]),
+        .Q(SLR_WIRE[7]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[8].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[8].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[8]),
+        .Q(SLR_WIRE[8]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* srl_bus_name = "\delayP6/genblk2 " *) 
+  (* srl_name = "\delayP6/genblk2[9].SRL16E_inst " *) 
+  SRL16E #(
+    .INIT(16'h0000),
+    .IS_CLK_INVERTED(1'b0)) 
+    \genblk2[9].SRL16E_inst 
+       (.A0(1'b0),
+        .A1(1'b0),
+        .A2(1'b0),
+        .A3(1'b1),
+        .CE(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D(DATA_IN[9]),
+        .Q(SLR_WIRE[9]));
+endmodule
+
+(* NotValidForBitStream *)
+module madd64
+   (clk,
+    ce,
+    sclr,
+    A,
+    B,
+    C,
+    P);
+  input clk;
+  input ce;
+  input sclr;
+  input [63:0]A;
+  input [63:0]B;
+  input [63:0]C;
+  output [127:0]P;
+
+  wire [63:0]A;
+  wire [12:0]A10;
+  wire [16:0]A12;
+  wire [16:0]A13;
+  wire [16:0]A14;
+  wire [12:0]A15;
+  wire [16:0]A3;
+  wire [16:0]A4;
+  wire [16:0]A5;
+  wire [16:0]A6;
+  wire [16:0]A8;
+  wire [16:0]A9;
+  wire [29:0]ACOUT1;
+  wire [29:0]ACOUT10;
+  wire [29:0]ACOUT15;
+  wire [29:0]ACOUT6;
+  wire [63:0]A_IBUF;
+  wire [63:0]B;
+  wire [16:0]B10;
+  wire [16:0]B11;
+  wire [16:0]B12;
+  wire [12:0]B13;
+  wire [16:0]B15;
+  wire [12:0]B16;
+  wire [16:0]B3;
+  wire [16:0]B5;
+  wire [16:0]B6;
+  wire [12:0]B7;
+  wire [16:0]B8;
+  wire [16:0]B9;
+  wire [17:0]BCOUT13;
+  wire [17:0]BCOUT3;
+  wire [17:0]BCOUT3_add;
+  wire [63:0]B_IBUF;
+  wire [63:0]C;
+  wire [16:0]C1;
+  wire [46:0]C2;
+  wire [63:0]C_IBUF;
+  wire [127:0]P;
+  wire [16:0]P1;
+  wire [16:0]P10;
+  wire [16:0]P13;
+  wire [16:0]P15;
+  wire [16:0]P3;
+  wire [16:0]P6;
+  wire [47:0]PCOUT1;
+  wire [47:0]PCOUT10;
+  wire [47:0]PCOUT11;
+  wire [47:0]PCOUT12;
+  wire [47:0]PCOUT13;
+  wire [47:0]PCOUT14;
+  wire [47:0]PCOUT15;
+  wire [47:0]PCOUT2;
+  wire [47:0]PCOUT3;
+  wire [47:0]PCOUT3_add;
+  wire [47:0]PCOUT4;
+  wire [47:0]PCOUT5;
+  wire [47:0]PCOUT6;
+  wire [47:0]PCOUT7;
+  wire [47:0]PCOUT8;
+  wire [47:0]PCOUT9;
+  wire [127:0]P_OBUF;
+  wire ce;
+  wire ce_IBUF;
+  wire clk;
+  wire clk_IBUF;
+  wire clk_IBUF_BUFG;
+  wire sclr;
+  wire sclr_IBUF;
+  wire NLW_DSP48E2_inst1_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst1_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst1_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst1_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst1_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst1_UNDERFLOW_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst1_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst1_CARRYOUT_UNCONNECTED;
+  wire [47:17]NLW_DSP48E2_inst1_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst1_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst10_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst10_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst10_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst10_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst10_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst10_UNDERFLOW_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst10_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst10_CARRYOUT_UNCONNECTED;
+  wire [47:17]NLW_DSP48E2_inst10_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst10_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst11_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst11_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst11_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst11_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst11_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst11_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst11_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst11_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst11_CARRYOUT_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst11_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst11_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst12_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst12_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst12_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst12_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst12_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst12_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst12_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst12_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst12_CARRYOUT_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst12_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst12_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst13_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst13_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst13_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst13_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst13_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst13_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst13_ACOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst13_CARRYOUT_UNCONNECTED;
+  wire [47:17]NLW_DSP48E2_inst13_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst13_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst14_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst14_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst14_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst14_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst14_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst14_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst14_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst14_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst14_CARRYOUT_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst14_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst14_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst15_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst15_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst15_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst15_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst15_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst15_UNDERFLOW_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst15_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst15_CARRYOUT_UNCONNECTED;
+  wire [47:17]NLW_DSP48E2_inst15_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst15_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst16_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst16_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst16_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst16_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst16_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst16_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst16_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst16_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst16_CARRYOUT_UNCONNECTED;
+  wire [47:26]NLW_DSP48E2_inst16_P_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst16_PCOUT_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst16_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst2_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst2_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst2_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst2_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst2_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst2_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst2_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst2_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst2_CARRYOUT_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst2_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst2_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst3_ACOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst3_CARRYOUT_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst3_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst3_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_add_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_add_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_add_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_add_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_add_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst3_add_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst3_add_ACOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst3_add_CARRYOUT_UNCONNECTED;
+  wire [47:17]NLW_DSP48E2_inst3_add_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst3_add_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst4_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst4_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst4_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst4_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst4_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst4_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst4_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst4_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst4_CARRYOUT_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst4_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst4_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst5_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst5_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst5_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst5_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst5_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst5_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst5_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst5_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst5_CARRYOUT_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst5_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst5_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst6_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst6_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst6_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst6_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst6_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst6_UNDERFLOW_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst6_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst6_CARRYOUT_UNCONNECTED;
+  wire [47:17]NLW_DSP48E2_inst6_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst6_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst7_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst7_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst7_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst7_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst7_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst7_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst7_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst7_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst7_CARRYOUT_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst7_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst7_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst8_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst8_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst8_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst8_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst8_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst8_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst8_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst8_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst8_CARRYOUT_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst8_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst8_XOROUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst9_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst9_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_DSP48E2_inst9_OVERFLOW_UNCONNECTED;
+  wire NLW_DSP48E2_inst9_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst9_PATTERNDETECT_UNCONNECTED;
+  wire NLW_DSP48E2_inst9_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_DSP48E2_inst9_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_DSP48E2_inst9_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_DSP48E2_inst9_CARRYOUT_UNCONNECTED;
+  wire [47:0]NLW_DSP48E2_inst9_P_UNCONNECTED;
+  wire [7:0]NLW_DSP48E2_inst9_XOROUT_UNCONNECTED;
+
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[0]_inst 
+       (.I(A[0]),
+        .O(A_IBUF[0]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[10]_inst 
+       (.I(A[10]),
+        .O(A_IBUF[10]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[11]_inst 
+       (.I(A[11]),
+        .O(A_IBUF[11]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[12]_inst 
+       (.I(A[12]),
+        .O(A_IBUF[12]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[13]_inst 
+       (.I(A[13]),
+        .O(A_IBUF[13]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[14]_inst 
+       (.I(A[14]),
+        .O(A_IBUF[14]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[15]_inst 
+       (.I(A[15]),
+        .O(A_IBUF[15]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[16]_inst 
+       (.I(A[16]),
+        .O(A_IBUF[16]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[17]_inst 
+       (.I(A[17]),
+        .O(A_IBUF[17]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[18]_inst 
+       (.I(A[18]),
+        .O(A_IBUF[18]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[19]_inst 
+       (.I(A[19]),
+        .O(A_IBUF[19]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[1]_inst 
+       (.I(A[1]),
+        .O(A_IBUF[1]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[20]_inst 
+       (.I(A[20]),
+        .O(A_IBUF[20]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[21]_inst 
+       (.I(A[21]),
+        .O(A_IBUF[21]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[22]_inst 
+       (.I(A[22]),
+        .O(A_IBUF[22]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[23]_inst 
+       (.I(A[23]),
+        .O(A_IBUF[23]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[24]_inst 
+       (.I(A[24]),
+        .O(A_IBUF[24]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[25]_inst 
+       (.I(A[25]),
+        .O(A_IBUF[25]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[26]_inst 
+       (.I(A[26]),
+        .O(A_IBUF[26]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[27]_inst 
+       (.I(A[27]),
+        .O(A_IBUF[27]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[28]_inst 
+       (.I(A[28]),
+        .O(A_IBUF[28]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[29]_inst 
+       (.I(A[29]),
+        .O(A_IBUF[29]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[2]_inst 
+       (.I(A[2]),
+        .O(A_IBUF[2]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[30]_inst 
+       (.I(A[30]),
+        .O(A_IBUF[30]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[31]_inst 
+       (.I(A[31]),
+        .O(A_IBUF[31]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[32]_inst 
+       (.I(A[32]),
+        .O(A_IBUF[32]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[33]_inst 
+       (.I(A[33]),
+        .O(A_IBUF[33]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[34]_inst 
+       (.I(A[34]),
+        .O(A_IBUF[34]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[35]_inst 
+       (.I(A[35]),
+        .O(A_IBUF[35]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[36]_inst 
+       (.I(A[36]),
+        .O(A_IBUF[36]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[37]_inst 
+       (.I(A[37]),
+        .O(A_IBUF[37]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[38]_inst 
+       (.I(A[38]),
+        .O(A_IBUF[38]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[39]_inst 
+       (.I(A[39]),
+        .O(A_IBUF[39]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[3]_inst 
+       (.I(A[3]),
+        .O(A_IBUF[3]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[40]_inst 
+       (.I(A[40]),
+        .O(A_IBUF[40]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[41]_inst 
+       (.I(A[41]),
+        .O(A_IBUF[41]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[42]_inst 
+       (.I(A[42]),
+        .O(A_IBUF[42]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[43]_inst 
+       (.I(A[43]),
+        .O(A_IBUF[43]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[44]_inst 
+       (.I(A[44]),
+        .O(A_IBUF[44]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[45]_inst 
+       (.I(A[45]),
+        .O(A_IBUF[45]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[46]_inst 
+       (.I(A[46]),
+        .O(A_IBUF[46]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[47]_inst 
+       (.I(A[47]),
+        .O(A_IBUF[47]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[48]_inst 
+       (.I(A[48]),
+        .O(A_IBUF[48]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[49]_inst 
+       (.I(A[49]),
+        .O(A_IBUF[49]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[4]_inst 
+       (.I(A[4]),
+        .O(A_IBUF[4]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[50]_inst 
+       (.I(A[50]),
+        .O(A_IBUF[50]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[51]_inst 
+       (.I(A[51]),
+        .O(A_IBUF[51]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[52]_inst 
+       (.I(A[52]),
+        .O(A_IBUF[52]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[53]_inst 
+       (.I(A[53]),
+        .O(A_IBUF[53]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[54]_inst 
+       (.I(A[54]),
+        .O(A_IBUF[54]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[55]_inst 
+       (.I(A[55]),
+        .O(A_IBUF[55]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[56]_inst 
+       (.I(A[56]),
+        .O(A_IBUF[56]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[57]_inst 
+       (.I(A[57]),
+        .O(A_IBUF[57]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[58]_inst 
+       (.I(A[58]),
+        .O(A_IBUF[58]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[59]_inst 
+       (.I(A[59]),
+        .O(A_IBUF[59]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[5]_inst 
+       (.I(A[5]),
+        .O(A_IBUF[5]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[60]_inst 
+       (.I(A[60]),
+        .O(A_IBUF[60]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[61]_inst 
+       (.I(A[61]),
+        .O(A_IBUF[61]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[62]_inst 
+       (.I(A[62]),
+        .O(A_IBUF[62]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[63]_inst 
+       (.I(A[63]),
+        .O(A_IBUF[63]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[6]_inst 
+       (.I(A[6]),
+        .O(A_IBUF[6]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[7]_inst 
+       (.I(A[7]),
+        .O(A_IBUF[7]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[8]_inst 
+       (.I(A[8]),
+        .O(A_IBUF[8]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \A_IBUF[9]_inst 
+       (.I(A[9]),
+        .O(A_IBUF[9]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[0]_inst 
+       (.I(B[0]),
+        .O(B_IBUF[0]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[10]_inst 
+       (.I(B[10]),
+        .O(B_IBUF[10]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[11]_inst 
+       (.I(B[11]),
+        .O(B_IBUF[11]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[12]_inst 
+       (.I(B[12]),
+        .O(B_IBUF[12]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[13]_inst 
+       (.I(B[13]),
+        .O(B_IBUF[13]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[14]_inst 
+       (.I(B[14]),
+        .O(B_IBUF[14]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[15]_inst 
+       (.I(B[15]),
+        .O(B_IBUF[15]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[16]_inst 
+       (.I(B[16]),
+        .O(B_IBUF[16]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[17]_inst 
+       (.I(B[17]),
+        .O(B_IBUF[17]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[18]_inst 
+       (.I(B[18]),
+        .O(B_IBUF[18]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[19]_inst 
+       (.I(B[19]),
+        .O(B_IBUF[19]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[1]_inst 
+       (.I(B[1]),
+        .O(B_IBUF[1]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[20]_inst 
+       (.I(B[20]),
+        .O(B_IBUF[20]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[21]_inst 
+       (.I(B[21]),
+        .O(B_IBUF[21]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[22]_inst 
+       (.I(B[22]),
+        .O(B_IBUF[22]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[23]_inst 
+       (.I(B[23]),
+        .O(B_IBUF[23]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[24]_inst 
+       (.I(B[24]),
+        .O(B_IBUF[24]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[25]_inst 
+       (.I(B[25]),
+        .O(B_IBUF[25]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[26]_inst 
+       (.I(B[26]),
+        .O(B_IBUF[26]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[27]_inst 
+       (.I(B[27]),
+        .O(B_IBUF[27]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[28]_inst 
+       (.I(B[28]),
+        .O(B_IBUF[28]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[29]_inst 
+       (.I(B[29]),
+        .O(B_IBUF[29]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[2]_inst 
+       (.I(B[2]),
+        .O(B_IBUF[2]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[30]_inst 
+       (.I(B[30]),
+        .O(B_IBUF[30]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[31]_inst 
+       (.I(B[31]),
+        .O(B_IBUF[31]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[32]_inst 
+       (.I(B[32]),
+        .O(B_IBUF[32]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[33]_inst 
+       (.I(B[33]),
+        .O(B_IBUF[33]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[34]_inst 
+       (.I(B[34]),
+        .O(B_IBUF[34]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[35]_inst 
+       (.I(B[35]),
+        .O(B_IBUF[35]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[36]_inst 
+       (.I(B[36]),
+        .O(B_IBUF[36]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[37]_inst 
+       (.I(B[37]),
+        .O(B_IBUF[37]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[38]_inst 
+       (.I(B[38]),
+        .O(B_IBUF[38]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[39]_inst 
+       (.I(B[39]),
+        .O(B_IBUF[39]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[3]_inst 
+       (.I(B[3]),
+        .O(B_IBUF[3]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[40]_inst 
+       (.I(B[40]),
+        .O(B_IBUF[40]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[41]_inst 
+       (.I(B[41]),
+        .O(B_IBUF[41]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[42]_inst 
+       (.I(B[42]),
+        .O(B_IBUF[42]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[43]_inst 
+       (.I(B[43]),
+        .O(B_IBUF[43]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[44]_inst 
+       (.I(B[44]),
+        .O(B_IBUF[44]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[45]_inst 
+       (.I(B[45]),
+        .O(B_IBUF[45]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[46]_inst 
+       (.I(B[46]),
+        .O(B_IBUF[46]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[47]_inst 
+       (.I(B[47]),
+        .O(B_IBUF[47]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[48]_inst 
+       (.I(B[48]),
+        .O(B_IBUF[48]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[49]_inst 
+       (.I(B[49]),
+        .O(B_IBUF[49]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[4]_inst 
+       (.I(B[4]),
+        .O(B_IBUF[4]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[50]_inst 
+       (.I(B[50]),
+        .O(B_IBUF[50]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[51]_inst 
+       (.I(B[51]),
+        .O(B_IBUF[51]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[52]_inst 
+       (.I(B[52]),
+        .O(B_IBUF[52]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[53]_inst 
+       (.I(B[53]),
+        .O(B_IBUF[53]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[54]_inst 
+       (.I(B[54]),
+        .O(B_IBUF[54]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[55]_inst 
+       (.I(B[55]),
+        .O(B_IBUF[55]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[56]_inst 
+       (.I(B[56]),
+        .O(B_IBUF[56]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[57]_inst 
+       (.I(B[57]),
+        .O(B_IBUF[57]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[58]_inst 
+       (.I(B[58]),
+        .O(B_IBUF[58]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[59]_inst 
+       (.I(B[59]),
+        .O(B_IBUF[59]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[5]_inst 
+       (.I(B[5]),
+        .O(B_IBUF[5]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[60]_inst 
+       (.I(B[60]),
+        .O(B_IBUF[60]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[61]_inst 
+       (.I(B[61]),
+        .O(B_IBUF[61]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[62]_inst 
+       (.I(B[62]),
+        .O(B_IBUF[62]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[63]_inst 
+       (.I(B[63]),
+        .O(B_IBUF[63]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[6]_inst 
+       (.I(B[6]),
+        .O(B_IBUF[6]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[7]_inst 
+       (.I(B[7]),
+        .O(B_IBUF[7]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[8]_inst 
+       (.I(B[8]),
+        .O(B_IBUF[8]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \B_IBUF[9]_inst 
+       (.I(B[9]),
+        .O(B_IBUF[9]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[0]_inst 
+       (.I(C[0]),
+        .O(C_IBUF[0]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[10]_inst 
+       (.I(C[10]),
+        .O(C_IBUF[10]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[11]_inst 
+       (.I(C[11]),
+        .O(C_IBUF[11]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[12]_inst 
+       (.I(C[12]),
+        .O(C_IBUF[12]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[13]_inst 
+       (.I(C[13]),
+        .O(C_IBUF[13]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[14]_inst 
+       (.I(C[14]),
+        .O(C_IBUF[14]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[15]_inst 
+       (.I(C[15]),
+        .O(C_IBUF[15]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[16]_inst 
+       (.I(C[16]),
+        .O(C_IBUF[16]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[17]_inst 
+       (.I(C[17]),
+        .O(C_IBUF[17]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[18]_inst 
+       (.I(C[18]),
+        .O(C_IBUF[18]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[19]_inst 
+       (.I(C[19]),
+        .O(C_IBUF[19]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[1]_inst 
+       (.I(C[1]),
+        .O(C_IBUF[1]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[20]_inst 
+       (.I(C[20]),
+        .O(C_IBUF[20]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[21]_inst 
+       (.I(C[21]),
+        .O(C_IBUF[21]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[22]_inst 
+       (.I(C[22]),
+        .O(C_IBUF[22]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[23]_inst 
+       (.I(C[23]),
+        .O(C_IBUF[23]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[24]_inst 
+       (.I(C[24]),
+        .O(C_IBUF[24]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[25]_inst 
+       (.I(C[25]),
+        .O(C_IBUF[25]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[26]_inst 
+       (.I(C[26]),
+        .O(C_IBUF[26]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[27]_inst 
+       (.I(C[27]),
+        .O(C_IBUF[27]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[28]_inst 
+       (.I(C[28]),
+        .O(C_IBUF[28]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[29]_inst 
+       (.I(C[29]),
+        .O(C_IBUF[29]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[2]_inst 
+       (.I(C[2]),
+        .O(C_IBUF[2]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[30]_inst 
+       (.I(C[30]),
+        .O(C_IBUF[30]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[31]_inst 
+       (.I(C[31]),
+        .O(C_IBUF[31]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[32]_inst 
+       (.I(C[32]),
+        .O(C_IBUF[32]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[33]_inst 
+       (.I(C[33]),
+        .O(C_IBUF[33]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[34]_inst 
+       (.I(C[34]),
+        .O(C_IBUF[34]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[35]_inst 
+       (.I(C[35]),
+        .O(C_IBUF[35]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[36]_inst 
+       (.I(C[36]),
+        .O(C_IBUF[36]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[37]_inst 
+       (.I(C[37]),
+        .O(C_IBUF[37]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[38]_inst 
+       (.I(C[38]),
+        .O(C_IBUF[38]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[39]_inst 
+       (.I(C[39]),
+        .O(C_IBUF[39]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[3]_inst 
+       (.I(C[3]),
+        .O(C_IBUF[3]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[40]_inst 
+       (.I(C[40]),
+        .O(C_IBUF[40]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[41]_inst 
+       (.I(C[41]),
+        .O(C_IBUF[41]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[42]_inst 
+       (.I(C[42]),
+        .O(C_IBUF[42]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[43]_inst 
+       (.I(C[43]),
+        .O(C_IBUF[43]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[44]_inst 
+       (.I(C[44]),
+        .O(C_IBUF[44]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[45]_inst 
+       (.I(C[45]),
+        .O(C_IBUF[45]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[46]_inst 
+       (.I(C[46]),
+        .O(C_IBUF[46]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[47]_inst 
+       (.I(C[47]),
+        .O(C_IBUF[47]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[48]_inst 
+       (.I(C[48]),
+        .O(C_IBUF[48]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[49]_inst 
+       (.I(C[49]),
+        .O(C_IBUF[49]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[4]_inst 
+       (.I(C[4]),
+        .O(C_IBUF[4]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[50]_inst 
+       (.I(C[50]),
+        .O(C_IBUF[50]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[51]_inst 
+       (.I(C[51]),
+        .O(C_IBUF[51]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[52]_inst 
+       (.I(C[52]),
+        .O(C_IBUF[52]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[53]_inst 
+       (.I(C[53]),
+        .O(C_IBUF[53]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[54]_inst 
+       (.I(C[54]),
+        .O(C_IBUF[54]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[55]_inst 
+       (.I(C[55]),
+        .O(C_IBUF[55]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[56]_inst 
+       (.I(C[56]),
+        .O(C_IBUF[56]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[57]_inst 
+       (.I(C[57]),
+        .O(C_IBUF[57]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[58]_inst 
+       (.I(C[58]),
+        .O(C_IBUF[58]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[59]_inst 
+       (.I(C[59]),
+        .O(C_IBUF[59]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[5]_inst 
+       (.I(C[5]),
+        .O(C_IBUF[5]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[60]_inst 
+       (.I(C[60]),
+        .O(C_IBUF[60]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[61]_inst 
+       (.I(C[61]),
+        .O(C_IBUF[61]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[62]_inst 
+       (.I(C[62]),
+        .O(C_IBUF[62]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[63]_inst 
+       (.I(C[63]),
+        .O(C_IBUF[63]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[6]_inst 
+       (.I(C[6]),
+        .O(C_IBUF[6]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[7]_inst 
+       (.I(C[7]),
+        .O(C_IBUF[7]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[8]_inst 
+       (.I(C[8]),
+        .O(C_IBUF[8]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    \C_IBUF[9]_inst 
+       (.I(C[9]),
+        .O(C_IBUF[9]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(1),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(1),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(1),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst1
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A_IBUF[16:0]}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(ACOUT1),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B_IBUF[16:0]}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst1_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,C1}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst1_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst1_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(1'b0),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(1'b0),
+        .CEB2(ce_IBUF),
+        .CEC(ce_IBUF),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst1_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b1,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst1_OVERFLOW_UNCONNECTED),
+        .P({NLW_DSP48E2_inst1_P_UNCONNECTED[47:17],P1}),
+        .PATTERNBDETECT(NLW_DSP48E2_inst1_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst1_PATTERNDETECT_UNCONNECTED),
+        .PCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .PCOUT(PCOUT1),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(sclr_IBUF),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst1_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst1_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(2),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst10
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A10}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(ACOUT10),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B10}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst10_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst10_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst10_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst10_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst10_OVERFLOW_UNCONNECTED),
+        .P({NLW_DSP48E2_inst10_P_UNCONNECTED[47:17],P10}),
+        .PATTERNBDETECT(NLW_DSP48E2_inst10_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst10_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT9),
+        .PCOUT(PCOUT10),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst10_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst10_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(1),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("CASCADE"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst11
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACIN(ACOUT10),
+        .ACOUT(NLW_DSP48E2_inst11_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B11}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst11_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst11_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst11_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(1'b0),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst11_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst11_OVERFLOW_UNCONNECTED),
+        .P(NLW_DSP48E2_inst11_P_UNCONNECTED[47:0]),
+        .PATTERNBDETECT(NLW_DSP48E2_inst11_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst11_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT10),
+        .PCOUT(PCOUT11),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst11_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst11_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst12
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A12}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(NLW_DSP48E2_inst12_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B12}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst12_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst12_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst12_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst12_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst12_OVERFLOW_UNCONNECTED),
+        .P(NLW_DSP48E2_inst12_P_UNCONNECTED[47:0]),
+        .PATTERNBDETECT(NLW_DSP48E2_inst12_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst12_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT11),
+        .PCOUT(PCOUT12),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst12_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst12_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(2),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst13
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A13}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(NLW_DSP48E2_inst13_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,1'b0,1'b0,1'b0,1'b0,B13}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(BCOUT13),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst13_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst13_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst13_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst13_OVERFLOW_UNCONNECTED),
+        .P({NLW_DSP48E2_inst13_P_UNCONNECTED[47:17],P13}),
+        .PATTERNBDETECT(NLW_DSP48E2_inst13_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst13_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT12),
+        .PCOUT(PCOUT13),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst13_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst13_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(1),
+    .B_INPUT("CASCADE"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst14
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A14}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(NLW_DSP48E2_inst14_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCIN(BCOUT13),
+        .BCOUT(NLW_DSP48E2_inst14_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst14_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst14_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(1'b0),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst14_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst14_OVERFLOW_UNCONNECTED),
+        .P(NLW_DSP48E2_inst14_P_UNCONNECTED[47:0]),
+        .PATTERNBDETECT(NLW_DSP48E2_inst14_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst14_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT13),
+        .PCOUT(PCOUT14),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst14_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst14_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(2),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst15
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A15}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(ACOUT15),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B15}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst15_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst15_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst15_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst15_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst15_OVERFLOW_UNCONNECTED),
+        .P({NLW_DSP48E2_inst15_P_UNCONNECTED[47:17],P15}),
+        .PATTERNBDETECT(NLW_DSP48E2_inst15_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst15_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT14),
+        .PCOUT(PCOUT15),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst15_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst15_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(1),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("CASCADE"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst16
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACIN(ACOUT15),
+        .ACOUT(NLW_DSP48E2_inst16_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,1'b0,1'b0,1'b0,1'b0,B16}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst16_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst16_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst16_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(1'b0),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst16_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst16_OVERFLOW_UNCONNECTED),
+        .P({NLW_DSP48E2_inst16_P_UNCONNECTED[47:26],P_OBUF[127:102]}),
+        .PATTERNBDETECT(NLW_DSP48E2_inst16_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst16_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT15),
+        .PCOUT(NLW_DSP48E2_inst16_PCOUT_UNCONNECTED[47:0]),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst16_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst16_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(1),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("CASCADE"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst2
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACIN(ACOUT1),
+        .ACOUT(NLW_DSP48E2_inst2_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B_IBUF[33:17]}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst2_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst2_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst2_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(1'b0),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst2_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst2_OVERFLOW_UNCONNECTED),
+        .P(NLW_DSP48E2_inst2_P_UNCONNECTED[47:0]),
+        .PATTERNBDETECT(NLW_DSP48E2_inst2_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst2_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT1),
+        .PCOUT(PCOUT2),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst2_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst2_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(2),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst3
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A3}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(NLW_DSP48E2_inst3_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B3}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(BCOUT3),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst3_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst3_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst3_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst3_OVERFLOW_UNCONNECTED),
+        .P(NLW_DSP48E2_inst3_P_UNCONNECTED[47:0]),
+        .PATTERNBDETECT(NLW_DSP48E2_inst3_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst3_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT2),
+        .PCOUT(PCOUT3),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst3_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst3_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(0),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(0),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(1),
+    .B_INPUT("CASCADE"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(1),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(0),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("NONE"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst3_add
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(NLW_DSP48E2_inst3_add_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCIN(BCOUT3),
+        .BCOUT(BCOUT3_add),
+        .C({1'b0,C2}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst3_add_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst3_add_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(1'b0),
+        .CEA2(1'b0),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(1'b0),
+        .CEB2(ce_IBUF),
+        .CEC(ce_IBUF),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(1'b0),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst3_add_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b0,1'b1,1'b1,1'b1,1'b0,1'b0}),
+        .OVERFLOW(NLW_DSP48E2_inst3_add_OVERFLOW_UNCONNECTED),
+        .P({NLW_DSP48E2_inst3_add_P_UNCONNECTED[47:17],P3}),
+        .PATTERNBDETECT(NLW_DSP48E2_inst3_add_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst3_add_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT3),
+        .PCOUT(PCOUT3_add),
+        .RSTA(1'b0),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(sclr_IBUF),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(1'b0),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst3_add_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst3_add_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(1),
+    .B_INPUT("CASCADE"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst4
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A4}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(NLW_DSP48E2_inst4_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCIN(BCOUT3_add),
+        .BCOUT(NLW_DSP48E2_inst4_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst4_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst4_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(1'b0),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst4_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst4_OVERFLOW_UNCONNECTED),
+        .P(NLW_DSP48E2_inst4_P_UNCONNECTED[47:0]),
+        .PATTERNBDETECT(NLW_DSP48E2_inst4_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst4_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT3_add),
+        .PCOUT(PCOUT4),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst4_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst4_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst5
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A5}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(NLW_DSP48E2_inst5_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B5}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst5_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst5_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst5_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst5_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst5_OVERFLOW_UNCONNECTED),
+        .P(NLW_DSP48E2_inst5_P_UNCONNECTED[47:0]),
+        .PATTERNBDETECT(NLW_DSP48E2_inst5_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst5_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT4),
+        .PCOUT(PCOUT5),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst5_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst5_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(2),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst6
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A6}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(ACOUT6),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B6}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst6_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst6_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst6_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst6_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst6_OVERFLOW_UNCONNECTED),
+        .P({NLW_DSP48E2_inst6_P_UNCONNECTED[47:17],P6}),
+        .PATTERNBDETECT(NLW_DSP48E2_inst6_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst6_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT5),
+        .PCOUT(PCOUT6),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst6_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst6_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(1),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("CASCADE"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst7
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACIN(ACOUT6),
+        .ACOUT(NLW_DSP48E2_inst7_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,1'b0,1'b0,1'b0,1'b0,B7}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst7_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst7_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst7_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(1'b0),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst7_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst7_OVERFLOW_UNCONNECTED),
+        .P(NLW_DSP48E2_inst7_P_UNCONNECTED[47:0]),
+        .PATTERNBDETECT(NLW_DSP48E2_inst7_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst7_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT6),
+        .PCOUT(PCOUT7),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst7_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst7_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst8
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A8}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(NLW_DSP48E2_inst8_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B8}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst8_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst8_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst8_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst8_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst8_OVERFLOW_UNCONNECTED),
+        .P(NLW_DSP48E2_inst8_P_UNCONNECTED[47:0]),
+        .PATTERNBDETECT(NLW_DSP48E2_inst8_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst8_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT7),
+        .PCOUT(PCOUT8),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst8_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst8_XOROUT_UNCONNECTED[7:0]));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  DSP48E2 #(
+    .ACASCREG(1),
+    .ADREG(0),
+    .ALUMODEREG(0),
+    .AMULTSEL("A"),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .AUTORESET_PRIORITY("RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BMULTSEL("B"),
+    .BREG(2),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(0),
+    .INMODEREG(0),
+    .IS_ALUMODE_INVERTED(4'b0000),
+    .IS_CARRYIN_INVERTED(1'b0),
+    .IS_CLK_INVERTED(1'b0),
+    .IS_INMODE_INVERTED(5'b00000),
+    .IS_OPMODE_INVERTED(9'b000000000),
+    .IS_RSTALLCARRYIN_INVERTED(1'b0),
+    .IS_RSTALUMODE_INVERTED(1'b0),
+    .IS_RSTA_INVERTED(1'b0),
+    .IS_RSTB_INVERTED(1'b0),
+    .IS_RSTCTRL_INVERTED(1'b0),
+    .IS_RSTC_INVERTED(1'b0),
+    .IS_RSTD_INVERTED(1'b0),
+    .IS_RSTINMODE_INVERTED(1'b0),
+    .IS_RSTM_INVERTED(1'b0),
+    .IS_RSTP_INVERTED(1'b0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(1),
+    .PATTERN(48'h000000000000),
+    .PREADDINSEL("A"),
+    .PREG(1),
+    .RND(48'h000000000000),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48"),
+    .USE_WIDEXOR("FALSE"),
+    .XORSIMD("XOR24_48_96")) 
+    DSP48E2_inst9
+       (.A({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,A9}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(NLW_DSP48E2_inst9_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({1'b0,B9}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_DSP48E2_inst9_BCOUT_UNCONNECTED[17:0]),
+        .C({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_DSP48E2_inst9_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_DSP48E2_inst9_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(ce_IBUF),
+        .CEA2(ce_IBUF),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(ce_IBUF),
+        .CEB2(ce_IBUF),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(ce_IBUF),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(ce_IBUF),
+        .CEP(ce_IBUF),
+        .CLK(clk_IBUF_BUFG),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_DSP48E2_inst9_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b0,1'b0,1'b0,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_DSP48E2_inst9_OVERFLOW_UNCONNECTED),
+        .P(NLW_DSP48E2_inst9_P_UNCONNECTED[47:0]),
+        .PATTERNBDETECT(NLW_DSP48E2_inst9_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_DSP48E2_inst9_PATTERNDETECT_UNCONNECTED),
+        .PCIN(PCOUT8),
+        .PCOUT(PCOUT9),
+        .RSTA(sclr_IBUF),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(sclr_IBUF),
+        .RSTC(1'b0),
+        .RSTCTRL(sclr_IBUF),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(sclr_IBUF),
+        .RSTP(sclr_IBUF),
+        .UNDERFLOW(NLW_DSP48E2_inst9_UNDERFLOW_UNCONNECTED),
+        .XOROUT(NLW_DSP48E2_inst9_XOROUT_UNCONNECTED[7:0]));
+  OBUF \P_OBUF[0]_inst 
+       (.I(P_OBUF[0]),
+        .O(P[0]));
+  OBUF \P_OBUF[100]_inst 
+       (.I(P_OBUF[100]),
+        .O(P[100]));
+  OBUF \P_OBUF[101]_inst 
+       (.I(P_OBUF[101]),
+        .O(P[101]));
+  OBUF \P_OBUF[102]_inst 
+       (.I(P_OBUF[102]),
+        .O(P[102]));
+  OBUF \P_OBUF[103]_inst 
+       (.I(P_OBUF[103]),
+        .O(P[103]));
+  OBUF \P_OBUF[104]_inst 
+       (.I(P_OBUF[104]),
+        .O(P[104]));
+  OBUF \P_OBUF[105]_inst 
+       (.I(P_OBUF[105]),
+        .O(P[105]));
+  OBUF \P_OBUF[106]_inst 
+       (.I(P_OBUF[106]),
+        .O(P[106]));
+  OBUF \P_OBUF[107]_inst 
+       (.I(P_OBUF[107]),
+        .O(P[107]));
+  OBUF \P_OBUF[108]_inst 
+       (.I(P_OBUF[108]),
+        .O(P[108]));
+  OBUF \P_OBUF[109]_inst 
+       (.I(P_OBUF[109]),
+        .O(P[109]));
+  OBUF \P_OBUF[10]_inst 
+       (.I(P_OBUF[10]),
+        .O(P[10]));
+  OBUF \P_OBUF[110]_inst 
+       (.I(P_OBUF[110]),
+        .O(P[110]));
+  OBUF \P_OBUF[111]_inst 
+       (.I(P_OBUF[111]),
+        .O(P[111]));
+  OBUF \P_OBUF[112]_inst 
+       (.I(P_OBUF[112]),
+        .O(P[112]));
+  OBUF \P_OBUF[113]_inst 
+       (.I(P_OBUF[113]),
+        .O(P[113]));
+  OBUF \P_OBUF[114]_inst 
+       (.I(P_OBUF[114]),
+        .O(P[114]));
+  OBUF \P_OBUF[115]_inst 
+       (.I(P_OBUF[115]),
+        .O(P[115]));
+  OBUF \P_OBUF[116]_inst 
+       (.I(P_OBUF[116]),
+        .O(P[116]));
+  OBUF \P_OBUF[117]_inst 
+       (.I(P_OBUF[117]),
+        .O(P[117]));
+  OBUF \P_OBUF[118]_inst 
+       (.I(P_OBUF[118]),
+        .O(P[118]));
+  OBUF \P_OBUF[119]_inst 
+       (.I(P_OBUF[119]),
+        .O(P[119]));
+  OBUF \P_OBUF[11]_inst 
+       (.I(P_OBUF[11]),
+        .O(P[11]));
+  OBUF \P_OBUF[120]_inst 
+       (.I(P_OBUF[120]),
+        .O(P[120]));
+  OBUF \P_OBUF[121]_inst 
+       (.I(P_OBUF[121]),
+        .O(P[121]));
+  OBUF \P_OBUF[122]_inst 
+       (.I(P_OBUF[122]),
+        .O(P[122]));
+  OBUF \P_OBUF[123]_inst 
+       (.I(P_OBUF[123]),
+        .O(P[123]));
+  OBUF \P_OBUF[124]_inst 
+       (.I(P_OBUF[124]),
+        .O(P[124]));
+  OBUF \P_OBUF[125]_inst 
+       (.I(P_OBUF[125]),
+        .O(P[125]));
+  OBUF \P_OBUF[126]_inst 
+       (.I(P_OBUF[126]),
+        .O(P[126]));
+  OBUF \P_OBUF[127]_inst 
+       (.I(P_OBUF[127]),
+        .O(P[127]));
+  OBUF \P_OBUF[12]_inst 
+       (.I(P_OBUF[12]),
+        .O(P[12]));
+  OBUF \P_OBUF[13]_inst 
+       (.I(P_OBUF[13]),
+        .O(P[13]));
+  OBUF \P_OBUF[14]_inst 
+       (.I(P_OBUF[14]),
+        .O(P[14]));
+  OBUF \P_OBUF[15]_inst 
+       (.I(P_OBUF[15]),
+        .O(P[15]));
+  OBUF \P_OBUF[16]_inst 
+       (.I(P_OBUF[16]),
+        .O(P[16]));
+  OBUF \P_OBUF[17]_inst 
+       (.I(P_OBUF[17]),
+        .O(P[17]));
+  OBUF \P_OBUF[18]_inst 
+       (.I(P_OBUF[18]),
+        .O(P[18]));
+  OBUF \P_OBUF[19]_inst 
+       (.I(P_OBUF[19]),
+        .O(P[19]));
+  OBUF \P_OBUF[1]_inst 
+       (.I(P_OBUF[1]),
+        .O(P[1]));
+  OBUF \P_OBUF[20]_inst 
+       (.I(P_OBUF[20]),
+        .O(P[20]));
+  OBUF \P_OBUF[21]_inst 
+       (.I(P_OBUF[21]),
+        .O(P[21]));
+  OBUF \P_OBUF[22]_inst 
+       (.I(P_OBUF[22]),
+        .O(P[22]));
+  OBUF \P_OBUF[23]_inst 
+       (.I(P_OBUF[23]),
+        .O(P[23]));
+  OBUF \P_OBUF[24]_inst 
+       (.I(P_OBUF[24]),
+        .O(P[24]));
+  OBUF \P_OBUF[25]_inst 
+       (.I(P_OBUF[25]),
+        .O(P[25]));
+  OBUF \P_OBUF[26]_inst 
+       (.I(P_OBUF[26]),
+        .O(P[26]));
+  OBUF \P_OBUF[27]_inst 
+       (.I(P_OBUF[27]),
+        .O(P[27]));
+  OBUF \P_OBUF[28]_inst 
+       (.I(P_OBUF[28]),
+        .O(P[28]));
+  OBUF \P_OBUF[29]_inst 
+       (.I(P_OBUF[29]),
+        .O(P[29]));
+  OBUF \P_OBUF[2]_inst 
+       (.I(P_OBUF[2]),
+        .O(P[2]));
+  OBUF \P_OBUF[30]_inst 
+       (.I(P_OBUF[30]),
+        .O(P[30]));
+  OBUF \P_OBUF[31]_inst 
+       (.I(P_OBUF[31]),
+        .O(P[31]));
+  OBUF \P_OBUF[32]_inst 
+       (.I(P_OBUF[32]),
+        .O(P[32]));
+  OBUF \P_OBUF[33]_inst 
+       (.I(P_OBUF[33]),
+        .O(P[33]));
+  OBUF \P_OBUF[34]_inst 
+       (.I(P_OBUF[34]),
+        .O(P[34]));
+  OBUF \P_OBUF[35]_inst 
+       (.I(P_OBUF[35]),
+        .O(P[35]));
+  OBUF \P_OBUF[36]_inst 
+       (.I(P_OBUF[36]),
+        .O(P[36]));
+  OBUF \P_OBUF[37]_inst 
+       (.I(P_OBUF[37]),
+        .O(P[37]));
+  OBUF \P_OBUF[38]_inst 
+       (.I(P_OBUF[38]),
+        .O(P[38]));
+  OBUF \P_OBUF[39]_inst 
+       (.I(P_OBUF[39]),
+        .O(P[39]));
+  OBUF \P_OBUF[3]_inst 
+       (.I(P_OBUF[3]),
+        .O(P[3]));
+  OBUF \P_OBUF[40]_inst 
+       (.I(P_OBUF[40]),
+        .O(P[40]));
+  OBUF \P_OBUF[41]_inst 
+       (.I(P_OBUF[41]),
+        .O(P[41]));
+  OBUF \P_OBUF[42]_inst 
+       (.I(P_OBUF[42]),
+        .O(P[42]));
+  OBUF \P_OBUF[43]_inst 
+       (.I(P_OBUF[43]),
+        .O(P[43]));
+  OBUF \P_OBUF[44]_inst 
+       (.I(P_OBUF[44]),
+        .O(P[44]));
+  OBUF \P_OBUF[45]_inst 
+       (.I(P_OBUF[45]),
+        .O(P[45]));
+  OBUF \P_OBUF[46]_inst 
+       (.I(P_OBUF[46]),
+        .O(P[46]));
+  OBUF \P_OBUF[47]_inst 
+       (.I(P_OBUF[47]),
+        .O(P[47]));
+  OBUF \P_OBUF[48]_inst 
+       (.I(P_OBUF[48]),
+        .O(P[48]));
+  OBUF \P_OBUF[49]_inst 
+       (.I(P_OBUF[49]),
+        .O(P[49]));
+  OBUF \P_OBUF[4]_inst 
+       (.I(P_OBUF[4]),
+        .O(P[4]));
+  OBUF \P_OBUF[50]_inst 
+       (.I(P_OBUF[50]),
+        .O(P[50]));
+  OBUF \P_OBUF[51]_inst 
+       (.I(P_OBUF[51]),
+        .O(P[51]));
+  OBUF \P_OBUF[52]_inst 
+       (.I(P_OBUF[52]),
+        .O(P[52]));
+  OBUF \P_OBUF[53]_inst 
+       (.I(P_OBUF[53]),
+        .O(P[53]));
+  OBUF \P_OBUF[54]_inst 
+       (.I(P_OBUF[54]),
+        .O(P[54]));
+  OBUF \P_OBUF[55]_inst 
+       (.I(P_OBUF[55]),
+        .O(P[55]));
+  OBUF \P_OBUF[56]_inst 
+       (.I(P_OBUF[56]),
+        .O(P[56]));
+  OBUF \P_OBUF[57]_inst 
+       (.I(P_OBUF[57]),
+        .O(P[57]));
+  OBUF \P_OBUF[58]_inst 
+       (.I(P_OBUF[58]),
+        .O(P[58]));
+  OBUF \P_OBUF[59]_inst 
+       (.I(P_OBUF[59]),
+        .O(P[59]));
+  OBUF \P_OBUF[5]_inst 
+       (.I(P_OBUF[5]),
+        .O(P[5]));
+  OBUF \P_OBUF[60]_inst 
+       (.I(P_OBUF[60]),
+        .O(P[60]));
+  OBUF \P_OBUF[61]_inst 
+       (.I(P_OBUF[61]),
+        .O(P[61]));
+  OBUF \P_OBUF[62]_inst 
+       (.I(P_OBUF[62]),
+        .O(P[62]));
+  OBUF \P_OBUF[63]_inst 
+       (.I(P_OBUF[63]),
+        .O(P[63]));
+  OBUF \P_OBUF[64]_inst 
+       (.I(P_OBUF[64]),
+        .O(P[64]));
+  OBUF \P_OBUF[65]_inst 
+       (.I(P_OBUF[65]),
+        .O(P[65]));
+  OBUF \P_OBUF[66]_inst 
+       (.I(P_OBUF[66]),
+        .O(P[66]));
+  OBUF \P_OBUF[67]_inst 
+       (.I(P_OBUF[67]),
+        .O(P[67]));
+  OBUF \P_OBUF[68]_inst 
+       (.I(P_OBUF[68]),
+        .O(P[68]));
+  OBUF \P_OBUF[69]_inst 
+       (.I(P_OBUF[69]),
+        .O(P[69]));
+  OBUF \P_OBUF[6]_inst 
+       (.I(P_OBUF[6]),
+        .O(P[6]));
+  OBUF \P_OBUF[70]_inst 
+       (.I(P_OBUF[70]),
+        .O(P[70]));
+  OBUF \P_OBUF[71]_inst 
+       (.I(P_OBUF[71]),
+        .O(P[71]));
+  OBUF \P_OBUF[72]_inst 
+       (.I(P_OBUF[72]),
+        .O(P[72]));
+  OBUF \P_OBUF[73]_inst 
+       (.I(P_OBUF[73]),
+        .O(P[73]));
+  OBUF \P_OBUF[74]_inst 
+       (.I(P_OBUF[74]),
+        .O(P[74]));
+  OBUF \P_OBUF[75]_inst 
+       (.I(P_OBUF[75]),
+        .O(P[75]));
+  OBUF \P_OBUF[76]_inst 
+       (.I(P_OBUF[76]),
+        .O(P[76]));
+  OBUF \P_OBUF[77]_inst 
+       (.I(P_OBUF[77]),
+        .O(P[77]));
+  OBUF \P_OBUF[78]_inst 
+       (.I(P_OBUF[78]),
+        .O(P[78]));
+  OBUF \P_OBUF[79]_inst 
+       (.I(P_OBUF[79]),
+        .O(P[79]));
+  OBUF \P_OBUF[7]_inst 
+       (.I(P_OBUF[7]),
+        .O(P[7]));
+  OBUF \P_OBUF[80]_inst 
+       (.I(P_OBUF[80]),
+        .O(P[80]));
+  OBUF \P_OBUF[81]_inst 
+       (.I(P_OBUF[81]),
+        .O(P[81]));
+  OBUF \P_OBUF[82]_inst 
+       (.I(P_OBUF[82]),
+        .O(P[82]));
+  OBUF \P_OBUF[83]_inst 
+       (.I(P_OBUF[83]),
+        .O(P[83]));
+  OBUF \P_OBUF[84]_inst 
+       (.I(P_OBUF[84]),
+        .O(P[84]));
+  OBUF \P_OBUF[85]_inst 
+       (.I(P_OBUF[85]),
+        .O(P[85]));
+  OBUF \P_OBUF[86]_inst 
+       (.I(P_OBUF[86]),
+        .O(P[86]));
+  OBUF \P_OBUF[87]_inst 
+       (.I(P_OBUF[87]),
+        .O(P[87]));
+  OBUF \P_OBUF[88]_inst 
+       (.I(P_OBUF[88]),
+        .O(P[88]));
+  OBUF \P_OBUF[89]_inst 
+       (.I(P_OBUF[89]),
+        .O(P[89]));
+  OBUF \P_OBUF[8]_inst 
+       (.I(P_OBUF[8]),
+        .O(P[8]));
+  OBUF \P_OBUF[90]_inst 
+       (.I(P_OBUF[90]),
+        .O(P[90]));
+  OBUF \P_OBUF[91]_inst 
+       (.I(P_OBUF[91]),
+        .O(P[91]));
+  OBUF \P_OBUF[92]_inst 
+       (.I(P_OBUF[92]),
+        .O(P[92]));
+  OBUF \P_OBUF[93]_inst 
+       (.I(P_OBUF[93]),
+        .O(P[93]));
+  OBUF \P_OBUF[94]_inst 
+       (.I(P_OBUF[94]),
+        .O(P[94]));
+  OBUF \P_OBUF[95]_inst 
+       (.I(P_OBUF[95]),
+        .O(P[95]));
+  OBUF \P_OBUF[96]_inst 
+       (.I(P_OBUF[96]),
+        .O(P[96]));
+  OBUF \P_OBUF[97]_inst 
+       (.I(P_OBUF[97]),
+        .O(P[97]));
+  OBUF \P_OBUF[98]_inst 
+       (.I(P_OBUF[98]),
+        .O(P[98]));
+  OBUF \P_OBUF[99]_inst 
+       (.I(P_OBUF[99]),
+        .O(P[99]));
+  OBUF \P_OBUF[9]_inst 
+       (.I(P_OBUF[9]),
+        .O(P[9]));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    ce_IBUF_inst
+       (.I(ce),
+        .O(ce_IBUF));
+  (* XILINX_LEGACY_PRIM = "BUFG" *) 
+  (* XILINX_TRANSFORM_PINMAP = "VCC:CE" *) 
+  BUFGCE #(
+    .CE_TYPE("ASYNC"),
+    .SIM_DEVICE("ULTRASCALE_PLUS"),
+    .STARTUP_SYNC("FALSE")) 
+    clk_IBUF_BUFG_inst
+       (.CE(1'b1),
+        .I(clk_IBUF),
+        .O(clk_IBUF_BUFG));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    clk_IBUF_inst
+       (.I(clk),
+        .O(clk_IBUF));
+  delay_line__parameterized7 delayA10
+       (.DATA_IN(A_IBUF[63:51]),
+        .DATA_OUT(A10),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized10 delayA12
+       (.DATA_IN(A_IBUF[50:34]),
+        .DATA_OUT(A12),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized11 delayA13
+       (.DATA_IN(A_IBUF[33:17]),
+        .DATA_OUT(A13),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized13 delayA14
+       (.DATA_IN(A_IBUF[50:34]),
+        .DATA_OUT(A14),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized14 delayA15
+       (.DATA_IN(A_IBUF[63:51]),
+        .DATA_OUT(A15),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line delayA3
+       (.DATA_IN(A_IBUF[33:17]),
+        .DATA_OUT(A3),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized1 delayA4
+       (.DATA_IN(A_IBUF[50:34]),
+        .DATA_OUT(A4),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized2 delayA5
+       (.DATA_IN(A_IBUF[33:17]),
+        .DATA_OUT(A5),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized3 delayA6
+       (.DATA_IN(A_IBUF[16:0]),
+        .DATA_OUT(A6),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized5 delayA8
+       (.DATA_IN(A_IBUF[33:17]),
+        .DATA_OUT(A8),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized6 delayA9
+       (.DATA_IN(A_IBUF[50:34]),
+        .DATA_OUT(A9),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized8 delayB10
+       (.DATA_IN(B_IBUF[16:0]),
+        .DATA_OUT(B10),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized9 delayB11
+       (.DATA_IN(B_IBUF[33:17]),
+        .DATA_OUT(B11),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized10_0 delayB12
+       (.DATA_IN(B_IBUF[50:34]),
+        .DATA_OUT(B12),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized12 delayB13
+       (.DATA_IN(B_IBUF[63:51]),
+        .DATA_OUT(B13),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized15 delayB15
+       (.DATA_IN(B_IBUF[50:34]),
+        .DATA_OUT(B15),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized16 delayB16
+       (.DATA_IN(B_IBUF[63:51]),
+        .DATA_OUT(B16),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line_1 delayB3
+       (.DATA_IN(B_IBUF[16:0]),
+        .DATA_OUT(B3),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized2_2 delayB5
+       (.DATA_IN(B_IBUF[33:17]),
+        .DATA_OUT(B5),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized3_3 delayB6
+       (.DATA_IN(B_IBUF[50:34]),
+        .DATA_OUT(B6),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized4 delayB7
+       (.DATA_IN(B_IBUF[63:51]),
+        .DATA_OUT(B7),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized5_4 delayB8
+       (.DATA_IN(B_IBUF[50:34]),
+        .DATA_OUT(B8),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized6_5 delayB9
+       (.DATA_IN(B_IBUF[33:17]),
+        .DATA_OUT(B9),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line_6 delayC1
+       (.DATA_IN(C_IBUF[16:0]),
+        .DATA_OUT(C1),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized0 delayC2
+       (.DATA_IN(C_IBUF[63:17]),
+        .DATA_OUT(C2),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized18 delayP1
+       (.DATA_IN(P1),
+        .DATA_OUT(P_OBUF[16:0]),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized17 delayP10
+       (.DATA_IN(P10),
+        .DATA_OUT(P_OBUF[67:51]),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized1_7 delayP13
+       (.DATA_IN(P13),
+        .DATA_OUT(P_OBUF[84:68]),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line_8 delayP15
+       (.DATA_IN(P15),
+        .DATA_OUT(P_OBUF[101:85]),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized13_9 delayP3
+       (.DATA_IN(P3),
+        .DATA_OUT(P_OBUF[33:17]),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  delay_line__parameterized9_10 delayP6
+       (.DATA_IN(P6),
+        .DATA_OUT(P_OBUF[50:34]),
+        .ce_IBUF(ce_IBUF),
+        .clk_IBUF_BUFG(clk_IBUF_BUFG));
+  IBUF #(
+    .CCIO_EN("TRUE")) 
+    sclr_IBUF_inst
+       (.I(sclr),
+        .O(sclr_IBUF));
+endmodule
+`ifndef GLBL
+`define GLBL
+`timescale  1 ps / 1 ps
+
+module glbl ();
+
+    parameter ROC_WIDTH = 100000;
+    parameter TOC_WIDTH = 0;
+    parameter GRES_WIDTH = 10000;
+    parameter GRES_START = 10000;
+
+//--------   STARTUP Globals --------------
+    wire GSR;
+    wire GTS;
+    wire GWE;
+    wire PRLD;
+    wire GRESTORE;
+    tri1 p_up_tmp;
+    tri (weak1, strong0) PLL_LOCKG = p_up_tmp;
+
+    wire PROGB_GLBL;
+    wire CCLKO_GLBL;
+    wire FCSBO_GLBL;
+    wire [3:0] DO_GLBL;
+    wire [3:0] DI_GLBL;
+   
+    reg GSR_int;
+    reg GTS_int;
+    reg PRLD_int;
+    reg GRESTORE_int;
+
+//--------   JTAG Globals --------------
+    wire JTAG_TDO_GLBL;
+    wire JTAG_TCK_GLBL;
+    wire JTAG_TDI_GLBL;
+    wire JTAG_TMS_GLBL;
+    wire JTAG_TRST_GLBL;
+
+    reg JTAG_CAPTURE_GLBL;
+    reg JTAG_RESET_GLBL;
+    reg JTAG_SHIFT_GLBL;
+    reg JTAG_UPDATE_GLBL;
+    reg JTAG_RUNTEST_GLBL;
+
+    reg JTAG_SEL1_GLBL = 0;
+    reg JTAG_SEL2_GLBL = 0 ;
+    reg JTAG_SEL3_GLBL = 0;
+    reg JTAG_SEL4_GLBL = 0;
+
+    reg JTAG_USER_TDO1_GLBL = 1'bz;
+    reg JTAG_USER_TDO2_GLBL = 1'bz;
+    reg JTAG_USER_TDO3_GLBL = 1'bz;
+    reg JTAG_USER_TDO4_GLBL = 1'bz;
+
+    assign (strong1, weak0) GSR = GSR_int;
+    assign (strong1, weak0) GTS = GTS_int;
+    assign (weak1, weak0) PRLD = PRLD_int;
+    assign (strong1, weak0) GRESTORE = GRESTORE_int;
+
+    initial begin
+	GSR_int = 1'b1;
+	PRLD_int = 1'b1;
+	#(ROC_WIDTH)
+	GSR_int = 1'b0;
+	PRLD_int = 1'b0;
+    end
+
+    initial begin
+	GTS_int = 1'b1;
+	#(TOC_WIDTH)
+	GTS_int = 1'b0;
+    end
+
+    initial begin 
+	GRESTORE_int = 1'b0;
+	#(GRES_START);
+	GRESTORE_int = 1'b1;
+	#(GRES_WIDTH);
+	GRESTORE_int = 1'b0;
+    end
+
+endmodule
+`endif

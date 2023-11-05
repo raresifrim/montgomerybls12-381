@@ -1,0 +1,7 @@
+Running: xsim.dir/madd64_tb_behav/xsimk -simmode gui -wdb madd64_tb_behav.wdb -simrunnum 0 -socket 41147
+Design successfully loaded
+Design Loading Memory Usage: 34328 KB (Peak: 34328 KB)
+Design Loading CPU Usage: 50 ms
+Simulation completed
+Simulation Memory Usage: 120684 KB (Peak: 173596 KB)
+Simulation CPU Usage: 130 ms

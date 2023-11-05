@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xcu55c-fsvh2892-2L-e" LaunchTime="1693820659" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/mont_mult384_dsp64.dcp">
-  <File Type="VDS-TIMING-PB" Name="mont_mult384_dsp_pipe_timing_summary_synth.pb"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="mont_mult384_dsp_pipe_timing_summary_synth.rpt"/>
-  <File Type="RDS-DCP" Name="mont_mult384_dsp_pipe.dcp"/>
-  <File Type="RDS-UTIL-PB" Name="mont_mult384_dsp_pipe_utilization_synth.pb"/>
-  <File Type="RDS-UTIL" Name="mont_mult384_dsp_pipe_utilization_synth.rpt"/>
-  <File Type="RDS-PROPCONSTRS" Name="mont_mult384_dsp_pipe_drc_synth.rpt"/>
-  <File Type="RDS-RDS" Name="mont_mult384_dsp_pipe.vds"/>
-  <File Type="REPORTS-TCL" Name="mont_mult384_dsp_pipe_reports.tcl"/>
-  <File Type="PA-TCL" Name="mont_mult384_dsp_pipe.tcl"/>
+<GenRun Id="synth_1" LaunchPart="xcu55c-fsvh2892-2L-e" LaunchTime="1699163658" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/mont_mult384_dsp64.dcp">
+  <File Type="VDS-TIMING-PB" Name="mont_mult384_dsp64_rp_timing_summary_synth.pb"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="mont_mult384_dsp64_rp_timing_summary_synth.rpt"/>
+  <File Type="RDS-DCP" Name="mont_mult384_dsp64_rp.dcp"/>
+  <File Type="RDS-UTIL-PB" Name="mont_mult384_dsp64_rp_utilization_synth.pb"/>
+  <File Type="RDS-UTIL" Name="mont_mult384_dsp64_rp_utilization_synth.rpt"/>
+  <File Type="RDS-PROPCONSTRS" Name="mont_mult384_dsp64_rp_drc_synth.rpt"/>
+  <File Type="RDS-RDS" Name="mont_mult384_dsp64_rp.vds"/>
+  <File Type="REPORTS-TCL" Name="mont_mult384_dsp64_rp_reports.tcl"/>
+  <File Type="PA-TCL" Name="mont_mult384_dsp64_rp.tcl"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/new/dsp_wrapper.v">
@@ -146,7 +146,7 @@
     </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="mont_mult384_dsp_pipe"/>
+      <Option Name="TopModule" Val="mont_mult384_dsp64_rp"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">
