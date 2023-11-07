@@ -259,9 +259,9 @@ module mont_mult384_dsp32_rs(
                     limb_c <= 0;
                    for(i=0; i<13; i=i+1)
                         temp[i] <= 0;
-                    for(i=0; i<12; i=i+1)
+                   for(i=0; i<12; i=i+1)
                         areg[i] <= a[i*32 +: 32];
-                    for(i=0; i<12; i=i+1)
+                   for(i=0; i<12; i=i+1)
                         breg[i] <= b[i*32 +: 32];
                     creg <= 0;
                     dreg <= 0;
@@ -380,8 +380,8 @@ endmodule
 	"II":"641"
 },
 "rtl_resource_usage":{
-	"FF":"1546",
-	"LUT":"1011",
+	"FF":"1556",
+	"LUT":"955",
 	"BRAM":"1",
 	"URAM":"0",
 	"DSP":"5"
@@ -398,7 +398,7 @@ module mont_mult384_dsp32_bram(
     );
     
     //Modulus prime defined as constant for now
-    localparam [383:0] N = 384'h1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab;
+    //localparam [383:0] N = 384'h1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab;
     localparam [31:0] N_prime = 32'hfffcfffd;
     
     //FSM states
@@ -435,7 +435,8 @@ module mont_mult384_dsp32_bram(
     );
     
     reg  [383:0] result_reg = 0;
-    reg  [383:0] areg = 0, breg = 0;
+    reg [31:0] areg [11:0]; 
+    reg [31:0] breg [11:0]; 
     reg  [2:0] current_state = 0;
     reg  [4:0] counter_i = 0; //reg used for main loop counting
     reg  [4:0] counter_j = 0; //reg used for input loop counting
@@ -444,11 +445,22 @@ module mont_mult384_dsp32_bram(
     reg  [31:0] m = 0; //reg that holds N_prime multiplication
     integer i=0;
     
-    //comb logic for calculating temp mem address
-    wire [4:0] i_plus_k; assign i_plus_k = counter_i + counter_k;
-    wire [4:0] i_plus_j; assign i_plus_j = counter_i + counter_j;
-    wire [8:0] i_shift_32; assign i_shift_32 = counter_i << 5;
-    wire [8:0] j_shift_32; assign j_shift_32 = counter_j_delayed << 5;
+     //we store our modulus in a separate rom memory
+    (*rom_style = "distributed" *) reg [31:0] N [11:0];
+    initial begin
+       N[0]  = 32'hffff_aaab;
+       N[1]  = 32'hb9fe_ffff;
+       N[2]  = 32'hb153_ffff;
+       N[3]  = 32'h1eab_fffe;
+       N[4]  = 32'hf6b0_f624;
+       N[5]  = 32'h6730_d2a0;
+       N[6]  = 32'hf385_12bf; 
+       N[7]  = 32'h6477_4b84;
+       N[8]  = 32'h434b_acd7;
+       N[9]  = 32'h4b1b_a7b6;
+       N[10] = 32'h397f_e69a; 
+       N[11] = 32'h1a01_11ea;
+    end
     
     //will use only one karatsuba multiplier to process each word serial
     reg m_start = 0;
@@ -505,26 +517,27 @@ module mont_mult384_dsp32_bram(
         end
         
         LOOP_1: begin
-            addrb   <= (counter_j == 5'd13) ? {4'b0, counter_i} : {4'b0, i_plus_j}; 
+            addrb   <= (counter_j == 5'd13) ? 9'b0 : {4'b0, (counter_j+1'b1)}; 
             m_start <= (counter_j < 5'd14);
             enb     <= (counter_j < 5'd14); 
             
             if(counter_j_delayed < 5'd12 && counter_j > 5'd1) begin //push all words one by one into the pipeline
-                limb_a <= areg >> j_shift_32;
-                limb_b <= breg >> i_shift_32;
+                limb_a <= areg[counter_j_delayed];
+                limb_b <= breg[counter_i];
                 limb_c <= doutb[31:0]; //temp[i_plus_j];
             end
-            else if(counter_j_delayed == 5'd12) begin //now send 0 as inputs to get last carry for extra temp
-                limb_a <= 0;
-                limb_b <= 0;
-                limb_c <= doutb[31:0];
-            end
+            //else if(counter_j_delayed == 5'd12) begin //now send 0 as inputs to get last carry for extra temp
+            //    limb_a <= 0;
+            //    limb_b <= 0;
+            //    limb_c <= doutb[31:0];
+            //end
             else if(counter_j_delayed == 5'd13) begin //after all inputs are sent, we send the inputs for calculating m
                 limb_a <= doutb[31:0]; //temp[counter_i];
                 limb_b <= N_prime;
                 limb_c <= 0;
             end
             else begin //send 0 to clear all registers for next loop
+                 //this should also cover the case for counter_j_delayed == 5'd12
                  limb_a <= 0;
                  limb_b <= 0;
                  limb_c <= 0;
@@ -532,7 +545,7 @@ module mont_mult384_dsp32_bram(
             
             
             if(counter_k < 5'd13 && m_done) begin
-                 addra <= {4'b0, i_plus_k}; 
+                 addra <= {4'b0, counter_k}; 
                  dina  <= {32'b0, limb_result};
                  wea   <= 1'b1;
             end 
@@ -546,11 +559,11 @@ module mont_mult384_dsp32_bram(
         LOOP_2: begin
             m_start <= (counter_j < 5'd13);
             enb     <= (counter_j < 5'd13);
-            addrb   <= {4'b0, i_plus_j};  
+            addrb   <= {4'b0, counter_j};  
             
             if(counter_j_delayed < 5'd12 && counter_j > 5'd1) begin //push all words one by one into the pipeline
                 limb_a <= m;
-                limb_b <= N >> j_shift_32;
+                limb_b <= N[counter_j_delayed];
                 limb_c <= doutb[31:0]; //temp[i_plus_j];
             end
             else if(counter_j_delayed == 5'd12) begin //now send 0 as inputs to get last carry for extra temp
@@ -566,7 +579,7 @@ module mont_mult384_dsp32_bram(
             
            
             if(counter_k < 5'd13 && m_done) begin
-                addra <= {4'b0, i_plus_k}; 
+                addra <= {4'b0, counter_k}; 
                 dina  <= {32'b0, limb_result};
                 wea   <= 1'b1;
             end
@@ -582,11 +595,11 @@ module mont_mult384_dsp32_bram(
              limb_b  <= 0;
              limb_c  <= 0;
              wea     <= (counter_j < 5'd13);
-             addra   <= {4'b0, counter_j + 5'd12}; 
+             addra   <= {4'b0, counter_j+1'b1}; 
              dina    <= 0;
              m_start <= 0;
              enb     <= (counter_j < 5'd13);
-             addrb   <= {4'b0, counter_j + 5'd12}; 
+             addrb   <= {4'b0, counter_j+1'b1}; 
         end
         
         default: begin
@@ -610,9 +623,11 @@ module mont_mult384_dsp32_bram(
             counter_i     <= 0;
             counter_j     <= 0;
             counter_k     <= 0;
-            areg          <= 0;
-            breg          <= 0;
             m             <= 0;
+            for(i=0; i<12; i=i+1)
+                areg[i] <= 0;
+            for(i=0; i<12; i=i+1)
+                breg[i] <= 0;
         end
         else if(ap_ce)
             case(current_state) //start algorithm on active ap_start and reset everything
@@ -621,9 +636,11 @@ module mont_mult384_dsp32_bram(
                     counter_i     <= 0;
                     counter_j     <= 0;
                     counter_k     <= 0;
-                    areg          <= a;
-                    breg          <= b;
                     m             <= 0;
+                    for(i=0; i<12; i=i+1)
+                        areg[i] <= a[i*32 +: 32];
+                    for(i=0; i<12; i=i+1)
+                        breg[i] <= b[i*32 +: 32];
                 end
             
                 LOOP_1: begin //this is the first inner loop of the algorithm

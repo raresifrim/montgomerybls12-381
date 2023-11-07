@@ -161,8 +161,8 @@ endmodule
 	"II":"494"
 },
 "rtl_resource_usage":{
-	"FF":"2572",
-	"LUT":"1659",
+	"FF":"2585",
+	"LUT":"1724",
 	"BRAM":"0",
 	"URAM":"0",
 	"DSP":"19"
@@ -393,7 +393,7 @@ module mont_mult384_dsp64_bram(
     );
     
     //Modulus prime defined as constant for now
-    localparam [383:0] N = 384'h1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab;
+    //localparam [383:0] N = 384'h1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab;
     localparam [63:0] N_prime = 64'h89f3fffcfffcfffd;
     
     //FSM states
@@ -430,7 +430,8 @@ module mont_mult384_dsp64_bram(
     );
     
     reg [383:0] result_reg = 0;
-    reg [383:0] areg = 0, breg = 0;
+    reg [63:0] areg [5:0]; 
+    reg [63:0] breg [5:0]; 
     reg [2:0] current_state = 0;
     reg [4:0] counter_i = 0; //reg used for main loop counting
     reg [4:0] counter_j = 0; //reg used for input loop counting
@@ -439,11 +440,16 @@ module mont_mult384_dsp64_bram(
     reg [63:0] m = 0; //reg that holds N_prime multiplication
     integer i=0;
     
-    //comb logic for calculating temp mem address
-    wire [4:0] i_plus_k; assign i_plus_k = counter_i + counter_k;
-    wire [4:0] i_plus_j; assign i_plus_j = counter_i + counter_j;
-    wire [8:0] i_shift_64; assign i_shift_64 = counter_i << 6;
-    wire [8:0] j_shift_64; assign j_shift_64 = counter_j_delayed << 6;
+    //we store our modulus in a separate rom memory
+    (*rom_style = "distributed" *) reg [63:0] N [5:0];
+    initial begin
+       N[0] = 64'hb9fe_ffff_ffff_aaab;
+       N[1] = 64'h1eab_fffe_b153_ffff;
+       N[2] = 64'h6730_d2a0_f6b0_f624; 
+       N[3] = 64'h6477_4b84_f385_12bf;
+       N[4] = 64'h4b1b_a7b6_434b_acd7; 
+       N[5] = 64'h1a01_11ea_397f_e69a;
+    end
     
     //will use only one karatsuba multiplier to process each word serial
     reg m_start = 0;
@@ -500,26 +506,28 @@ module mont_mult384_dsp64_bram(
         end
         
         LOOP_1: begin
-            addrb   <= (counter_j == 5'd7) ? {4'b0, counter_i} : {4'b0, i_plus_j}; 
-            m_start <= (counter_j < 5'd7) || (counter_k == 5'd1);
+            addrb   <= (counter_j == 5'd7) ? 9'b0 : {4'b0, (counter_j + 1'b1)}; 
+            m_start <= (counter_i < 5'd6 && counter_j < 5'd7) || (counter_k == 5'd1);
             enb     <= (counter_j < 5'd7) || (counter_k == 5'd1); 
             
             if(counter_j_delayed < 5'd6 && counter_j > 5'd1) begin //push all words one by one into the pipeline
-                limb_a <= areg >> j_shift_64;
-                limb_b <= breg >> i_shift_64;
+                limb_a <= areg[counter_j_delayed];
+                limb_b <= breg[counter_i];
                 limb_c <= doutb; //temp[i_plus_j];
             end
-            else if(counter_j_delayed == 5'd6) begin //now send 0 as inputs to get last carry for extra temp
-                limb_a <= 0;
-                limb_b <= 0;
-                limb_c <= doutb;
-            end
+            //else if(counter_j_delayed == 5'd6) begin //now send 0 as inputs to get last carry for extra temp
+            //    limb_a <= 0;
+            //    limb_b <= 0;
+            //    limb_c <= 0;
+            //end
             else if(counter_k == 5'd4) begin //after all inputs are sent, we send the inputs for calculating m
                 limb_a <= doutb; //temp[counter_i];
                 limb_b <= N_prime;
                 limb_c <= 0;
+
             end
             else begin //send 0 to clear all registers for next loop
+                 //this should also cover the case for counter_j_delayed == 5'd6
                  limb_a <= 0;
                  limb_b <= 0;
                  limb_c <= 0;
@@ -527,7 +535,7 @@ module mont_mult384_dsp64_bram(
             
             
             if(counter_k < 5'd7 && m_done) begin
-                 addra <= {4'b0, i_plus_k}; 
+                 addra <= {4'b0, counter_k}; 
                  dina  <= limb_result;
                  wea   <= 1'b1;
             end 
@@ -541,11 +549,11 @@ module mont_mult384_dsp64_bram(
         LOOP_2: begin
             m_start <= (counter_j < 5'd7);
             enb     <= (counter_j < 5'd7);
-            addrb   <= {4'b0, i_plus_j};  
+            addrb   <= {4'b0, counter_j};  
             
             if(counter_j_delayed < 5'd6 && counter_j > 5'd1) begin //push all words one by one into the pipeline
                 limb_a <= m;
-                limb_b <= N >> j_shift_64;
+                limb_b <= N[counter_j_delayed];
                 limb_c <= doutb; //temp[i_plus_j];
             end
             else if(counter_j_delayed == 5'd6) begin //now send 0 as inputs to get last carry for extra temp
@@ -561,7 +569,7 @@ module mont_mult384_dsp64_bram(
             
            
             if(counter_k < 5'd7 && m_done) begin
-                addra <= {4'b0, i_plus_k}; 
+                addra <= {4'b0, counter_k}; 
                 dina  <= limb_result;
                 wea   <= 1'b1;
             end
@@ -577,11 +585,11 @@ module mont_mult384_dsp64_bram(
              limb_b  <= 0;
              limb_c  <= 0;
              wea     <= (counter_j < 5'd7);
-             addra   <= {4'b0, counter_j + 5'd6}; 
+             addra   <= {4'b0, counter_j + 1'b1}; 
              dina    <= 0;
              m_start <= 0;
              enb     <= (counter_j < 5'd17);
-             addrb   <= {4'b0, counter_j + 5'd6}; 
+             addrb   <= {4'b0, counter_j + 1'b1}; 
         end
         
         default: begin
@@ -605,9 +613,11 @@ module mont_mult384_dsp64_bram(
             counter_i     <= 0;
             counter_j     <= 0;
             counter_k     <= 0;
-            areg          <= 0;
-            breg          <= 0;
             m             <= 0;
+            for(i=0; i<6; i=i+1)
+                areg[i] <= 0;
+            for(i=0; i<6; i=i+1)
+                breg[i] <= 0;
         end
         else if(ap_ce)
             case(current_state) //start algorithm on active ap_start and reset everything
@@ -616,9 +626,11 @@ module mont_mult384_dsp64_bram(
                     counter_i     <= 0;
                     counter_j     <= 0;
                     counter_k     <= 0;
-                    areg          <= a;
-                    breg          <= b;
                     m             <= 0;
+                    for(i=0; i<6; i=i+1)
+                        areg[i] <= a[i*64 +: 64];
+                    for(i=0; i<6; i=i+1)
+                        breg[i] <= b[i*64 +: 64];
                 end
             
                 LOOP_1: begin //this is the first inner loop of the algorithm
